@@ -1,19 +1,33 @@
 :root {
-    --bg: #0d1117;
-    --card: rgba(255, 255, 255, .04);
-    --card-border: rgba(255, 255, 255, .08);
-    --text: #f5f7fa;
-    --muted: #b8c2d3;
-    --accent: #5eead4;
-    --shadow: 0 10px 40px rgba(0, 0, 0, .35);
-    --radius: 18px;
-    --transition: all .28s cubic-bezier(.4, 0, .2, 1);
+    --bg: #f6f4ee;
+    --card: #faf8f5;
+    --card-border: #2a323d;
+    --text: #2a323d;
+    --muted: #5c6775;
+    --accent: #c2410c; /* red pen accent */
+    --secondary: #2563eb; /* ballpoint blue ink accent */
+    --shadow: 4px 4px 0px #2a323d;
+    --radius: 5px 9px 5px 11px / 8px 6px 9px 6px; /* organic hand-drawn edges */
+    --transition: all .24s cubic-bezier(.4, 0, .2, 1);
+    --power-on-color: rgba(194, 65, 12, 0.85);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+/* Global Typography Overrides */
+h1, h2, h3, h4, h5, h6,
+.logo, .nav-links a, .btn, .availability-badge, .eyebrow,
+.section-tag, .project-badge, .project-stack, .skill-group-label,
+.silkscreen-label, .m2-label, .m2-title, .oled-pcb-header, .oled-info, .rst-btn, .rst-btn-mini {
+    font-family: 'Share Tech Mono', monospace !important;
+}
+
+.lcd-boot-screen, .floating-lcd-meter, .oled-display, .cpu-markings {
+    font-family: 'VT323', monospace !important;
 }
 
 html {
@@ -23,10 +37,205 @@ html {
     overflow-x: hidden;
 }
 
+/* Power on overlay styled as a green character LCD screen */
+#power-on-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(18, 20, 26, 0.88); /* Translucent dark mask to reveal traces underneath */
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    pointer-events: auto;
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Boot masking system to hide text/cards during BIOS power-on */
+body.boot-hidden .navbar,
+body.boot-hidden .hero-text,
+body.boot-hidden .board-layout,
+body.boot-hidden footer,
+body.boot-hidden .section,
+body.boot-hidden .floating-lcd-meter {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.navbar,
+.hero-text,
+.board-layout,
+footer,
+.section,
+.floating-lcd-meter {
+    transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lcd-boot-screen {
+    width: 280px;
+    padding: 18px 24px;
+    background: #8cb954; /* green LCD backlight */
+    border: 5px solid #2a323d; /* retro plastic bezel frame */
+    border-radius: 4px;
+    box-shadow: 
+        inset 0 0 20px rgba(0, 0, 0, 0.35),
+        0 10px 30px rgba(0, 0, 0, 0.6);
+    font-family: 'Space Grotesk', Courier, monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #122803; /* dark pixels text */
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-sizing: border-box;
+}
+
+.lcd-line-1, .lcd-line-2 {
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    min-height: 1.2em;
+}
+
+@keyframes blink {
+    to { visibility: hidden; }
+}
+
+.boot-progress-bar {
+    width: 140px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 2px;
+    margin-top: 18px;
+    overflow: hidden;
+}
+
+.boot-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: fillProgress 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fillProgress {
+    to { width: 100%; }
+}
+
+/* Data movement on scroll effect */
+.section {
+    position: relative;
+    overflow: visible; /* Ensure margin reset switches are visible */
+}
+
+.section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(122, 139, 156, 0.15) 15%,
+        var(--accent) 50%,
+        rgba(122, 139, 156, 0.15) 85%,
+        transparent
+    );
+    transform: translateX(-100%);
+    animation: dataFlow 2s linear infinite;
+    animation-play-state: paused;
+    animation-delay: calc(var(--scroll-progress, 0) * -2s);
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes dataFlow {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* CPU Socket Motif in Hero (Sketched Chip) */
+.cpu-socket {
+    position: relative;
+    padding: 24px;
+    background: var(--card);
+    border: 2.5px solid var(--card-border);
+    border-radius: 12px 14px 10px 15px / 13px 12px 15px 11px; /* hand-sketched shape */
+    box-shadow: var(--shadow);
+    display: inline-block;
+    margin: 0 auto;
+    z-index: 2;
+    transition: var(--transition);
+}
+
+.cpu-socket:hover {
+    border-color: var(--accent);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--card-border);
+}
+
+.cpu-pin1-indicator {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 8px 8px 0 0;
+    border-color: var(--accent) transparent transparent transparent;
+    z-index: 4;
+}
+
+.cpu-markings {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    pointer-events: none;
+    letter-spacing: 0.5px;
+    z-index: 3;
+    background: var(--bg);
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1.5px solid var(--card-border);
+    transition: var(--transition);
+}
+
+.cpu-socket:hover .cpu-markings {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
 body {
     background: var(--bg);
+    /* Vintage graph paper grid layout */
+    background-image: 
+        linear-gradient(to right, rgba(42, 50, 61, 0.04) 1.2px, transparent 1.2px),
+        linear-gradient(to bottom, rgba(42, 50, 61, 0.04) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
     color: var(--text);
-    font-family: "Plus Jakarta Sans", sans-serif;
+    font-family: 'Courier Prime', Courier, monospace;
+    font-size: 92%;
     line-height: 1.62;
     overflow-x: hidden;
     width: 100%;
@@ -36,9 +245,10 @@ body::before {
     content: "";
     position: fixed;
     inset: 0;
+    /* Soft pencil/marker smears across the notebook page */
     background:
-        radial-gradient(circle at 20% 30%, rgba(94, 234, 212, .06), transparent 40%),
-        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, .06), transparent 40%);
+        radial-gradient(circle at 20% 30%, rgba(194, 65, 12, .025), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(37, 99, 235, .025), transparent 45%);
     z-index: -1;
     pointer-events: none;
 }
@@ -60,18 +270,19 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 1.4rem;
+    padding: 0.9rem 1.4rem;
     position: sticky;
     top: 1rem;
     z-index: 1000;
-    backdrop-filter: blur(16px);
-    background: rgba(13, 17, 23, .85);
-    border: 1px solid rgba(255, 255, 255, .06);
-    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    background: rgba(250, 248, 245, 0.92);
+    border: 2px solid var(--card-border);
+    border-radius: 6px 9px 5px 8px / 7px 5px 8px 6px;
     margin: 1rem auto 2.5rem;
     width: 100%;
     max-width: calc(100% - 2rem);
     box-sizing: border-box;
+    box-shadow: var(--shadow);
 }
 
 .nav-links {
@@ -122,16 +333,26 @@ a {
     height: 420px;
     top: -120px;
     right: -120px;
-    background: radial-gradient(circle, rgba(94, 234, 212, .12), transparent 70%);
+    background: radial-gradient(circle, rgba(226, 184, 122, .06), transparent 70%);
     z-index: -1;
     pointer-events: none;
+}
+
+.network-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.75;
 }
 
 .availability-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(94, 234, 212, .12);
+    background: rgba(226, 184, 122, .08);
     color: var(--accent);
     padding: .45rem .95rem;
     border-radius: 999px;
@@ -166,30 +387,37 @@ a {
 }
 
 .btn {
-    padding: .95rem 1.45rem;
-    border-radius: 14px;
+    padding: .85rem 1.35rem;
+    border: 2px solid var(--card-border);
+    border-radius: 4px;
     font-weight: 700;
     text-decoration: none;
     transition: var(--transition);
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 3px 3px 0px var(--card-border);
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--accent), #60a5fa);
-    color: #081018;
+    background: var(--accent);
+    color: #fff;
 }
 
 .btn-primary:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(94, 234, 212, .2);
+    transform: translate(-1px, -1px);
+    box-shadow: 4.5px 4.5px 0px var(--card-border);
 }
 
 .btn-secondary {
-    border: 1px solid rgba(255, 255, 255, .12);
-    background: rgba(255, 255, 255, .03);
+    border: 2px solid var(--card-border);
+    background: var(--bg);
     color: var(--text);
+}
+
+.btn-secondary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4.5px 4.5px 0px var(--card-border);
 }
 
 /* HERO IMAGE */
@@ -197,59 +425,391 @@ a {
     position: relative;
 }
 
-.profile-frame {
+/* SSD1306 OLED DISPLAY PANEL MODULE (Scaled up 20% to 332px) */
+.oled-display {
     position: relative;
-    overflow: hidden;
-    border-radius: 28px;
-    border: 1px solid rgba(255, 255, 255, .08);
-    background: #161b22;
-    aspect-ratio: 4 / 4.5;
+    padding: 24px 14px 14px 14px;
+    background: #1d4ed8; /* Blue PCB Board */
+    border: 3.5px solid var(--card-border);
+    border-radius: 6px;
     box-shadow: var(--shadow);
-}
-
-.profile-frame::after {
-    content: "BUILD • LEARN • SHIP";
-    position: absolute;
-    left: 18px;
-    bottom: 18px;
+    width: 332px;
+    max-width: 100%;
+    margin: 0 auto;
     z-index: 2;
-    font-size: .72rem;
-    letter-spacing: 2px;
-    font-weight: 700;
-    color: rgba(255, 255, 255, .78);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* Inner double line trace around PCB */
+    box-shadow: var(--shadow), inset 0 0 0 2px #1d4ed8, inset 0 0 0 3.5px #93c5fd;
 }
 
-.profile-frame img {
+.oled-display:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--card-border), inset 0 0 0 2px #1d4ed8, inset 0 0 0 3.5px #93c5fd;
+}
+
+/* 4 I2C Gold Pinheaders at the top */
+.oled-pcb-header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: absolute;
+    top: 4px;
+    left: 20px;
+    right: 20px;
+    height: 16px;
+}
+
+.oled-pin {
+    width: 7px;
+    height: 7px;
+    background: #f59e0b; /* Gold solder joint */
+    border-radius: 50%;
+    border: 1px solid var(--card-border);
+    position: relative;
+}
+
+.oled-pin::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #000; /* pin hole */
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pin-lbl {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.44rem;
+    font-weight: 700;
+    color: #eff6ff;
+    letter-spacing: 0.2px;
+}
+
+/* The screen frame bezel (usually black on SSD1306 panels) */
+.oled-screen-frame {
+    position: relative;
+    background: #000;
+    border: 2.5px solid var(--card-border);
+    border-radius: 4px;
+    padding: 4px;
+    aspect-ratio: 128 / 64; /* 128x64 display proportion */
+    overflow: hidden;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.85);
+}
+
+.oled-screen-glass {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.oled-photo {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform .8s ease;
+    /* Cyan/Blue monochrome OLED pixel glow filter */
+    filter: grayscale(100%) brightness(1.05) contrast(1.4) sepia(100%) hue-rotate(185deg) saturate(500%);
+    opacity: 0.95;
+    display: block;
+    transition: transform 0.6s ease;
 }
 
-.hero-visual:hover .profile-frame img {
-    transform: scale(1.04);
+.oled-display:hover .oled-photo {
+    transform: scale(1.06);
 }
 
-.floating-panel {
+/* PCB Footer & Mt Holes */
+.oled-pcb-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.58rem;
+    color: #eff6ff;
+    padding: 0 4px;
+}
+
+.oled-info {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.55rem;
+    opacity: 0.85;
+}
+
+.oled-mount-hole {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #94a3b8; /* silver mounting ring */
+    border: 1px solid var(--card-border);
+    position: relative;
+}
+
+.oled-mount-hole::after {
+    content: "";
     position: absolute;
-    max-width: 240px;
-    padding: 1rem;
-    border-radius: 16px;
-    background: rgba(17, 24, 39, .88);
-    border: 1px solid rgba(255, 255, 255, .08);
-    backdrop-filter: blur(16px);
+    width: 4px;
+    height: 4px;
+    background: #000;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* RESET BUTTONS (ESP32 TACTILE SWITCHES) */
+.rst-btn {
+    padding: 4px 10px;
+    background: #dc2626; /* bright red */
+    color: #fff !important;
+    border: 2px solid var(--card-border);
+    border-radius: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px var(--card-border);
+    transition: transform 0.1s, box-shadow 0.1s;
+    height: fit-content;
+    margin-left: 10px;
+}
+
+.rst-btn:active {
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 0.5px 0.5px 0px var(--card-border);
+}
+
+.rst-btn-mini {
+    padding: 2px 6px;
+    background: #ef4444; /* red button cap */
+    color: #fff !important;
+    border: 1.5px solid var(--card-border);
+    border-radius: 2px;
+    font-size: 0.55rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 1px 1px 0px var(--card-border);
+    transition: transform 0.05s, box-shadow 0.05s;
+    height: fit-content;
+}
+
+.rst-btn-mini:active {
+    transform: translate(1px, 1px);
+    box-shadow: 0px 0px 0px var(--card-border);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+}
+
+/* OLED Glitch State */
+.oled-glitch {
+    animation: oledShake 0.08s infinite !important;
+}
+
+.oled-glitch .crt-static-overlay {
+    opacity: 0.95;
+}
+
+@keyframes oledShake {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-3px, 1.5px) scale(0.98); }
+    66% { transform: translate(3px, -1.5px) scale(1.02); }
+}
+
+.board-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.expansion-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: min(332px, 100%);
+    box-sizing: border-box;
+}
+
+.m2-module {
+    background-color: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 5px 8px 4px 6px / 6px 4px 8px 5px;
+    padding: 10px 38px 10px 24px; /* clearance for screw on right */
+    position: relative;
+    overflow: visible;
     box-shadow: var(--shadow);
-    z-index: 3;
+    display: flex;
+    align-items: center;
+    min-height: 68px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: var(--transition);
 }
 
-.panel-top {
-    top: -25px;
-    left: -35px;
+.m2-module:hover {
+    border-color: var(--accent);
+    box-shadow: 6px 6px 0px var(--card-border);
+    transform: translate(-2px, -2px);
 }
 
-.panel-bottom {
-    bottom: -25px;
-    right: -35px;
+.m2-connector {
+    width: 4px;
+    height: 36px;
+    background: repeating-linear-gradient(to bottom,
+        var(--accent) 0px,
+        var(--accent) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.m2-module:hover .m2-connector {
+    opacity: 1;
+}
+
+.m2-screw {
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid var(--card-border);
+    border-radius: 50%;
+    background: #e8e4db;
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: inset 1px 1px 2px rgba(0,0,0,0.15);
+    transition: var(--transition);
+}
+
+.m2-module:hover .m2-screw {
+    background: #dc2626; /* hot node */
+}
+
+.m2-screw::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 6px;
+    background: var(--card-border);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.m2-sticker {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 24px); /* Leave room for screw */
+    position: relative;
+    z-index: 2;
+}
+
+.m2-label {
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.58rem;
+    color: var(--accent);
+    opacity: 0.65;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+    transition: color 0.3s ease;
+}
+
+.m2-module:hover .m2-label {
+    opacity: 0.9;
+}
+
+.m2-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1px;
+}
+
+.m2-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.2;
+}
+
+/* Page shell vertical bus lines (Desktop only) */
+@media (min-width: 981px) {
+    .page-shell {
+        position: relative;
+        padding-left: 45px;
+    }
+    
+    /* Double line vertical bus (Pencil sketched ink lines) */
+    .page-shell::after {
+        content: "";
+        position: absolute;
+        top: 80px;
+        bottom: 40px;
+        left: 15px;
+        width: 8px;
+        border-left: 1.2px solid rgba(42, 50, 61, 0.14);
+        border-right: 1.2px solid rgba(42, 50, 61, 0.14);
+        pointer-events: none;
+        z-index: 1;
+    }
+    
+    /* Scroll-linked blue pen ink pulse down the bus */
+    .page-shell::before {
+        content: "";
+        position: absolute;
+        top: 80px;
+        bottom: 40px;
+        left: 15px;
+        width: 8px;
+        background: linear-gradient(to bottom,
+            transparent,
+            rgba(37, 99, 235, 0.25) 30%,
+            var(--secondary) 50%,
+            rgba(37, 99, 235, 0.25) 70%,
+            transparent
+        );
+        background-size: 8px 800px;
+        background-repeat: repeat-y;
+        background-position-y: calc(var(--scroll-y, 0) * -1.2px);
+        pointer-events: none;
+        z-index: 2;
+        opacity: 0.8;
+    }
+    
+    /* Horizontal connectors branching from main bus to sections */
+    .section::after {
+        content: "";
+        position: absolute;
+        top: 3.2rem;
+        left: -30px;
+        width: 30px;
+        height: 1px;
+        background: linear-gradient(90deg, 
+            rgba(42, 50, 61, 0.25), 
+            rgba(42, 50, 61, 0.05)
+        );
+        pointer-events: none;
+    }
 }
 
 /* SECTIONS */
@@ -304,59 +864,278 @@ a {
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 
-/* CARDS */
-.spotlight-card,
+/* CARDS - Motherboard Hardware Module Style */
 .project-card,
+.spotlight-card,
 .contact-card,
 .skill-group {
-    background: var(--card);
-    border: 1px solid var(--card-border);
+    position: relative;
+    overflow: visible; /* Allow metal leads to protrude */
+    background-color: #eae7df; /* dim offline base */
+    border: 2px solid rgba(42, 50, 61, 0.15);
     border-radius: var(--radius);
-    padding: 1.15rem;
-    transition: var(--transition);
-    backdrop-filter: blur(18px);
+    padding: 1.6rem 1.4rem;
+    opacity: 0.65;
+    /* Inner double line wire trace */
+    box-shadow: 0px 0px 0px transparent, inset 0 0 0 3px #eae7df, inset 0 0 0 5px rgba(42, 50, 61, 0.1);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.8s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.24s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Powered on state - 700-800ms light-up */
+.project-card.powered-on,
+.spotlight-card.powered-on,
+.contact-card.powered-on,
+.skill-group.powered-on {
+    opacity: 1;
+    background-color: var(--card);
+    border-color: var(--card-border);
+    box-shadow: var(--shadow), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--card-border);
+}
+
+.project-card > *,
+.spotlight-card > *,
+.contact-card > *,
+.skill-group > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* 1. PROJECT CARDS - RAM Stick / Sketched Expansion Module */
 .project-card {
     display: flex;
     flex-direction: column;
     gap: .9rem;
-    overflow: hidden;
-    position: relative;
+    border-radius: 4px 10px 4px 9px / 7px 5px 8px 6px; /* slightly hand-drawn look */
 }
 
-.project-card::before {
+/* Sketched connection pins at the bottom */
+.project-card::after {
     content: "";
     position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg,
-            rgba(94, 234, 212, .04),
-            transparent 40%);
+    bottom: 4px;
+    left: 12%;
+    right: 12%;
+    height: 5px;
+    background: repeating-linear-gradient(90deg,
+        var(--secondary) 0px,
+        var(--secondary) 3px,
+        transparent 3px,
+        transparent 7px
+    );
     opacity: 0;
-    pointer-events: none;
-    transition: .35s ease;
-}
-
-.project-card>* {
-    position: relative;
+    transition: opacity 0.8s ease, background 0.8s ease;
     z-index: 1;
 }
+.project-card.powered-on::after {
+    opacity: 0.8;
+}
 
-.project-card:hover::before {
+.project-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--card-border), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--card-border);
+}
+
+.project-card:hover::after {
+    background: var(--accent);
     opacity: 1;
 }
 
 .featured-project {
-    border-color: rgba(94, 234, 212, .3);
-    background: rgba(94, 234, 212, .02);
+    border-color: rgba(42, 50, 61, 0.22);
+}
+.featured-project.powered-on {
+    border-color: var(--accent);
+    box-shadow: 4px 4px 0px var(--accent), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--accent);
+}
+.featured-project.powered-on:hover {
+    box-shadow: 6px 6px 0px var(--accent), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--accent);
 }
 
-.project-card:hover,
-.spotlight-card:hover,
-.contact-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(94, 234, 212, .3);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, .4);
+/* 2. SPOTLIGHT / ABOUT CARDS - Integrated Circuit (IC) Package style */
+.spotlight-card {
+    border-radius: 6px 5px 6px 7px / 5px 6px 5px 6px;
+    background-image: none;
+    transition: var(--transition), opacity 0.8s ease, background-color 0.8s ease;
+}
+.spotlight-card.powered-on {
+    /* Orientation dot (Pin 1) sketched in top-left */
+    background-image: radial-gradient(circle at 18px 18px, var(--accent) 3.5px, transparent 4.5px);
+    background-repeat: no-repeat;
+}
+
+/* Left Protruding Pins */
+.spotlight-card::before {
+    content: "";
+    position: absolute;
+    top: 20%;
+    bottom: 20%;
+    left: -8px;
+    width: 6px;
+    background: repeating-linear-gradient(to bottom,
+        var(--card-border) 0px,
+        var(--card-border) 3px,
+        transparent 3px,
+        transparent 12px
+    );
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity 0.8s ease, background 0.3s ease;
+}
+.spotlight-card.powered-on::before {
+    opacity: 0.75;
+}
+
+/* Right Protruding Pins */
+.spotlight-card::after {
+    content: "";
+    position: absolute;
+    top: 20%;
+    bottom: 20%;
+    right: -8px;
+    width: 6px;
+    background: repeating-linear-gradient(to bottom,
+        var(--card-border) 0px,
+        var(--card-border) 3px,
+        transparent 3px,
+        transparent 12px
+    );
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity 0.8s ease, background 0.3s ease;
+}
+.spotlight-card.powered-on::after {
+    opacity: 0.75;
+}
+
+.spotlight-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--card-border), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--card-border);
+}
+
+.spotlight-card:hover::before,
+.spotlight-card:hover::after {
+    background: repeating-linear-gradient(to bottom,
+        var(--accent) 0px,
+        var(--accent) 3px,
+        transparent 3px,
+        transparent 12px
+    );
+    opacity: 1;
+}
+
+/* 3. SKILL GROUPS - Protoboard / Breadboard Module Shape */
+.skill-group {
+    border-radius: 8px 8px 8px 8px / 6px 6px 6px 6px;
+    background-image: none;
+}
+.skill-group.powered-on {
+    /* Grid of prototyping holes */
+    background-image: radial-gradient(circle, rgba(42, 50, 61, 0.08) 1.5px, transparent 2px);
+    background-size: 16px 16px;
+    background-position: 8px 8px;
+}
+
+/* Connection strip at the bottom */
+.skill-group::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 15%;
+    right: 15%;
+    height: 5px;
+    background: repeating-linear-gradient(90deg,
+        var(--secondary) 0px,
+        var(--secondary) 2.5px,
+        transparent 2.5px,
+        transparent 6px
+    );
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0.8s ease, background 0.3s ease;
+}
+.skill-group.powered-on::after {
+    opacity: 0.75;
+}
+
+.skill-group:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--card-border), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--card-border);
+}
+
+.skill-group:hover::after {
+    background: var(--accent);
+    opacity: 1;
+}
+
+/* Silkscreen component markings */
+.silkscreen-label {
+    position: absolute;
+    bottom: 6px;
+    right: 12px;
+    font-family: monospace;
+    font-size: 0.58rem;
+    color: var(--muted);
+    opacity: 0.5;
+    letter-spacing: 0.5px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+    transition: color 0.2s ease;
+}
+
+.project-card:hover .silkscreen-label,
+.spotlight-card:hover .silkscreen-label,
+.skill-group:hover .silkscreen-label {
+    color: var(--accent);
+    opacity: 0.8;
+}
+
+/* Copper Test Pads for interactive short-circuit glitches (20% bigger) */
+.test-pad {
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 9px;
+    background: #f59e0b; /* copper color */
+    border: 1.5px solid var(--card-border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+    font-size: 0.52rem;
+    font-weight: 900;
+    color: var(--card-border);
+    box-shadow: 1px 1px 0px var(--card-border);
+    transition: var(--transition);
+    user-select: none;
+    z-index: 10;
+}
+
+.test-pad:hover {
+    background: #dc2626; /* shorts out - warning red */
+    transform: scale(1.1);
+    color: #fff;
+}
+
+/* Glitch styling applied when clicked */
+.short-circuit-active {
+    animation: shake 0.12s infinite !important;
+    background-color: #fef08a !important; /* flashes yellow */
+    border-color: #dc2626 !important;
+    box-shadow: 2px 2px 0px #dc2626 !important;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-2px, 1px) rotate(-0.5deg); }
+    40% { transform: translate(1px, -2px) rotate(0.5deg); }
+    60% { transform: translate(-1px, 2px) rotate(-0.5deg); }
+    80% { transform: translate(2px, -1px) rotate(0.5deg); }
 }
 
 .spotlight-label,
@@ -365,13 +1144,18 @@ a {
     color: var(--accent);
     font-size: .82rem;
     font-weight: 700;
-    margin-bottom: .8rem;
+    margin-bottom: .4rem;
     display: inline-block;
+    position: relative;
+    z-index: 2;
 }
 
 .project-desc {
     color: var(--muted);
     flex-grow: 1;
+    position: relative;
+    z-index: 2;
+    font-size: 0.95rem;
 }
 
 .project-topline {
@@ -379,6 +1163,16 @@ a {
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+    padding-right: 70px; /* clear absolute test pad at top right */
+}
+
+/* Header clearance zones to prevent test-pad overlapping */
+.spotlight-card h3,
+.skill-group-label,
+.contact-card span {
+    padding-right: 70px;
 }
 
 .project-stack {
@@ -392,42 +1186,157 @@ a {
     gap: 1.2rem;
     margin-top: auto;
     position: relative;
-    z-index: 2;
+    z-index: 3;
 }
 
 .project-links a {
-    color: var(--accent);
+    color: var(--secondary);
     font-weight: 600;
+    font-size: 0.92rem;
 }
 
 .project-links a:hover {
     text-decoration: underline;
+    color: var(--accent);
 }
 
-/* SKILLS */
+/* SKILLS - SOIC Chip Aesthetics */
 .skill-list {
     display: flex;
     flex-wrap: wrap;
-    gap: .7rem;
+    gap: 0.9rem;
+    padding: 0.4rem 0 0.8rem;
+    position: relative;
+    z-index: 2;
 }
 
 .skill-list span {
-    background: rgba(255, 255, 255, .05);
-    border: 1px solid rgba(255, 255, 255, .06);
-    padding: .65rem .95rem;
-    border-radius: 999px;
-    font-size: .9rem;
+    background: var(--bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: 3px;
+    padding: 0.55rem 0.95rem;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.88rem;
+    color: var(--text);
+    position: relative;
+    transition: var(--transition);
+    box-shadow: 2px 2px 0px var(--card-border);
+}
+
+/* IC Chip metal pins */
+.skill-list span::before,
+.skill-list span::after {
+    content: "";
+    position: absolute;
+    top: 18%;
+    bottom: 18%;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom,
+        var(--card-border) 0px,
+        var(--card-border) 2px,
+        transparent 2px,
+        transparent 5px
+    );
     transition: var(--transition);
 }
 
-.skill-list span:hover {
-    background: rgba(94, 234, 212, .1);
-    border-color: rgba(94, 234, 212, .2);
+.skill-list span::before {
+    left: -2.5px;
 }
+
+.skill-list span::after {
+    right: -2.5px;
+}
+
+.skill-list span:hover {
+    background: #fff;
+    border-color: var(--accent);
+    box-shadow: 3px 3px 0px var(--accent);
+    color: var(--accent);
+}
+
+.skill-list span:hover::before,
+.skill-list span:hover::after {
+    background: repeating-linear-gradient(to bottom,
+        var(--accent) 0px,
+        var(--accent) 2px,
+        transparent 2px,
+        transparent 5px
+    );
+}
+
+/* Floating Nokia 5110 style LCD Scroll Progress Meter */
+.floating-lcd-meter {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    width: 165px;
+    background: #8cb954; /* Green backlit LCD screen */
+    border: 3.5px solid #2a323d; /* Steel frame casing */
+    border-radius: 2px;
+    box-shadow: 
+        inset 0 0 10px rgba(0, 0, 0, 0.25),
+        4px 4px 0px rgba(42, 50, 61, 0.85);
+    font-family: monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #122803;
+    padding: 8px 10px;
+    z-index: 9999;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.lcd-glass {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-shadow: 0.5px 0.5px 0px rgba(255,255,255,0.2);
+}
+
+.lcd-screws {
+    position: absolute;
+    inset: 1px;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    height: calc(100% - 2px);
+}
+
+.lcd-screw {
+    font-size: 0.5rem;
+    color: rgba(18, 40, 3, 0.4);
+    line-height: 1;
+}
+
+.lcd-screw.tl { align-self: flex-start; }
+.lcd-screw.tr { align-self: flex-start; }
+.lcd-screw.bl { align-self: flex-end; }
+.lcd-screw.br { align-self: flex-end; }
 
 /* CONTACT */
 .contact-card {
     text-decoration: none;
+    background-color: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 4px 6px 4px 6px / 6px 4px 6px 4px;
+    padding: 1.4rem;
+    position: relative;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border-bottom: 4px solid var(--card-border); /* solder line */
+}
+
+.contact-card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed rgba(42, 50, 61, 0.12);
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 0;
+    transition: var(--transition);
 }
 
 .contact-card span {
@@ -441,6 +1350,17 @@ a {
     transition: var(--transition);
 }
 
+.contact-card:hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--card-border);
+    border-bottom-color: var(--accent);
+    box-shadow: 6px 6px 0px var(--card-border);
+}
+
+.contact-card:hover::before {
+    border-color: var(--accent);
+}
+
 .contact-card:hover strong {
     color: var(--accent);
 }
@@ -449,7 +1369,7 @@ a {
 footer {
     padding: 2.5rem 0 3rem;
     text-align: center;
-    color: rgba(255, 255, 255, .55);
+    color: var(--muted);
     font-size: .92rem;
 }
 
@@ -458,10 +1378,6 @@ footer {
     .hero {
         grid-template-columns: 1fr;
         gap: 2.5rem;
-    }
-
-    .floating-panel {
-        display: none;
     }
 
     .hero::before {
@@ -481,10 +1397,11 @@ footer {
         top: 100%;
         left: 1rem;
         right: 1rem;
-        background: #0d1117;
+        background: var(--card);
         padding: 1.4rem;
-        border-radius: 16px;
-        border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: 6px 9px 5px 8px / 7px 5px 8px 6px;
+        border: 2px solid var(--card-border);
+        box-shadow: var(--shadow);
         gap: 1rem;
         max-width: calc(100% - 2rem);
     }
@@ -518,5 +1435,120 @@ footer {
 
     .navbar {
         padding: 1rem 1.2rem;
+    }
+
+    .floating-lcd-meter {
+        display: none;
+    }
+}
+
+/* PCB Tactile Switch Components */
+.pcb-tactile-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    padding: 2px 4px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.switch-metal-base {
+    width: 14px;
+    height: 14px;
+    background: #94a3b8; /* silver metal casing */
+    border: 1.5px solid var(--card-border);
+    border-radius: 2px;
+    position: relative;
+    box-shadow: 1px 1px 0px rgba(0,0,0,0.25);
+    display: inline-block;
+}
+
+.switch-plunger {
+    width: 8px;
+    height: 8px;
+    background: #ef4444; /* red tactile cap */
+    border-radius: 50%;
+    border: 1px solid var(--card-border);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: inset 1px 1px 0px rgba(255,255,255,0.3);
+    transition: transform 0.05s;
+}
+
+.pcb-tactile-switch:active .switch-plunger {
+    transform: translate(-50%, -50%) scale(0.8);
+    box-shadow: inset -1px -1px 0px rgba(0,0,0,0.25);
+}
+
+.switch-label {
+    font-size: 0.52rem;
+    font-weight: 700;
+    color: inherit;
+    letter-spacing: 0.2px;
+}
+
+/* Margin Tactile Reset Switches (Desktop vertical margin line) */
+@media (min-width: 981px) {
+    .margin-rst-switch {
+        position: absolute;
+        left: -58px; /* shifted left to clear space for headers */
+        top: 3.2rem;
+        z-index: 10;
+        display: flex;
+        flex-direction: row-reverse; /* text label on left, tactile button on right */
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+        background: #f6f4ee; /* blends with page body background */
+        padding: 3px;
+        border-radius: 3px;
+        border: 1.2px solid var(--card-border);
+        box-shadow: 2px 2px 0px var(--card-border);
+        transition: transform 0.1s, box-shadow 0.1s;
+    }
+    
+    .margin-rst-switch:active {
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0px var(--card-border);
+    }
+
+    .margin-rst-switch .switch-metal-base {
+        width: 12px;
+        height: 12px;
+        background: #94a3b8;
+        border: 1.2px solid var(--card-border);
+        border-radius: 2px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .margin-rst-switch .switch-plunger {
+        width: 6px;
+        height: 6px;
+        background: #ef4444;
+        border-radius: 50%;
+        border: 1px solid var(--card-border);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .margin-rst-switch .switch-label {
+        font-size: 0.48rem;
+        color: var(--text);
+        font-weight: 700;
+    }
+}
+
+@media (max-width: 980px) {
+    .margin-rst-switch {
+        display: none; /* Hide from tablet/mobile viewports to preserve screen space */
     }
 }

@@ -14,13 +14,20 @@
     <meta property="og:type" content="website" />
 
     <link rel="stylesheet" href="styles.css" />
-    <link rel="shortcut icon" type="image/png" href="7867852.png" />
+    <link rel="shortcut icon" type="image/jpeg" href="favicon.jpg" />
     <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Share+Tech+Mono&family=VT323&display=swap"
         rel="stylesheet" />
 </head>
 
-<body>
+<body class="boot-hidden">
+    <div id="power-on-overlay">
+        <div class="lcd-boot-screen">
+            <div class="lcd-line-1">> PN-BIOS V3.00</div>
+            <div class="lcd-line-2">> INITIALIZING...</div>
+        </div>
+    </div>
+
     <div class="page-shell">
 
         <!-- NAVBAR -->
@@ -30,14 +37,22 @@
                 <span class="logo-text">Prajwal Navada G P</span>
             </a>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#about">About</a></li>
-                <li><a href="#journey">Journey</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#achievements">Achievements</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+            <div class="nav-controls">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#journey">Journey</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="pcb-tactile-switch" onclick="triggerGlobalReset()" title="Global Reset (ESP32 style)" style="margin-left: 10px;">
+                    <span class="switch-metal-base">
+                        <span class="switch-plunger"></span>
+                    </span>
+                    <span class="switch-label">RST</span>
+                </div>
+            </div>
 
             <div class="hamburger" id="hamburger">
                 <span></span>
@@ -54,11 +69,11 @@
                 </div>
                 <p class="eyebrow">Software Engineer • Systems & Embedded Developer</p>
                 <h1>
-                    Building local-first software, distributed applications, and intelligent edge solutions.
+                    Building local-first systems and distributed software.
                 </h1>
                 <p class="hero-description">
-                    Second-year Computer Science student (CGPA 9.2) with experience across software engineering,
-                    TinyML-powered embedded systems, distributed applications, and real-time platforms.
+                    Third-year Computer Science student (CGPA 9.2) with experience across software engineering,
+                    embedded systems, distributed applications, and real-time platforms.
                     Strong foundation in C/C++, Linux, Networking, Operating Systems, and scalable software architecture.
                 </p>
                 <div class="hero-actions">
@@ -70,16 +85,61 @@
             </div>
 
             <div class="hero-visual">
-                <div class="profile-frame">
-                    <img src="profile.jpg" alt="Prajwal Navada G P" loading="eager" />
-                </div>
-                <div class="floating-panel panel-top">
-                    <span>Currently Building</span>
-                    <strong>Mini Redis + Unix-based Shell · Active Builds</strong>
-                </div>
-                <div class="floating-panel panel-bottom">
-                    <span>Focused On</span>
-                    <strong>Linux · Networking · Embedded Systems</strong>
+                <canvas id="networkCanvas" class="network-canvas"></canvas>
+                <div class="board-layout">
+                    <!-- SSD1306 I2C OLED Screen Module -->
+                    <div class="oled-display cpu-socket">
+                        <div class="oled-pcb-header">
+                            <span class="oled-pin"><span class="pin-lbl">GND</span></span>
+                            <span class="oled-pin"><span class="pin-lbl">VCC</span></span>
+                            <span class="oled-pin"><span class="pin-lbl">SCL</span></span>
+                            <span class="oled-pin"><span class="pin-lbl">SDA</span></span>
+                        </div>
+                        <div class="oled-screen-frame">
+                            <div class="oled-screen-glass">
+                                <div class="crt-scanlines"></div>
+                                <div class="crt-static-overlay"></div>
+                                <img src="profile.jpg" alt="Prajwal Navada G P" class="oled-photo" loading="eager" />
+                            </div>
+                        </div>
+                        <div class="oled-pcb-footer">
+                            <div class="oled-info">
+                                <span>SSD1306 OLED</span>
+                                <span>I2C ADDR: 0x3C</span>
+                            </div>
+                            <div class="pcb-tactile-switch" onclick="triggerMonitorReset()" title="Reset OLED Monitor">
+                                <span class="switch-metal-base">
+                                    <span class="switch-plunger"></span>
+                                </span>
+                                <span class="switch-label">RST</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expansion M.2 Modules -->
+                    <div class="expansion-slots">
+                        <div class="m2-module">
+                            <div class="m2-connector"></div>
+                            <div class="m2-sticker">
+                                <span class="m2-label">SYS_BUILD_01 // ACTIVE</span>
+                                <strong class="m2-title">Currently Building</strong>
+                                <p class="m2-desc">Mini Redis + Unix Shell</p>
+                            </div>
+                            <div class="m2-screw"></div>
+                            <div class="test-pad" onclick="triggerShortCircuit(this)">TP1</div>
+                        </div>
+
+                        <div class="m2-module">
+                            <div class="m2-connector"></div>
+                            <div class="m2-sticker">
+                                <span class="m2-label">SYS_FOCUS_02 // SYSTEM</span>
+                                <strong class="m2-title">Focused On</strong>
+                                <p class="m2-desc">Linux · Networking · Embedded</p>
+                            </div>
+                            <div class="m2-screw"></div>
+                            <div class="test-pad" onclick="triggerShortCircuit(this)">TP2</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -91,24 +151,36 @@
                     <span class="spotlight-label">SYSTEMS</span>
                     <h3>Distributed + real-time applications</h3>
                     <p>Built synchronized platforms, low-latency communication systems, and scalable backend architectures.</p>
+                    <span class="silkscreen-label">SYS-MOD-01</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_VCC</div>
                 </article>
 
                 <article class="spotlight-card">
                     <span class="spotlight-label">EMBEDDED</span>
                     <h3>ESP32 + TinyML engineering</h3>
                     <p>Designed embedded intelligence pipelines involving sensor fusion, MQTT telemetry, and on-device inference.</p>
+                    <span class="silkscreen-label">SYS-MOD-02</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_GND</div>
                 </article>
 
                 <article class="spotlight-card">
                     <span class="spotlight-label">SOFTWARE ENGINEERING</span>
                     <h3>Strong engineering foundations</h3>
                     <p>C/C++, Linux, Networking, Operating Systems, database design, APIs, and scalable software architecture.</p>
+                    <span class="silkscreen-label">SYS-MOD-03</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_CLK</div>
                 </article>
             </div>
         </section>
 
         <!-- ABOUT -->
         <section id="about" class="section">
+            <div class="margin-rst-switch" onclick="triggerGlobalReset()" title="Reset ESP32 board">
+                <span class="switch-metal-base">
+                    <span class="switch-plunger"></span>
+                </span>
+                <span class="switch-label">RST</span>
+            </div>
             <div class="section-heading">
                 <p class="section-tag">About</p>
                 <h2>
@@ -124,6 +196,8 @@
                         Building local-first software, distributed applications,
                         embedded systems, networking projects, and intelligent edge solutions.
                     </p>
+                    <span class="silkscreen-label">CORE-SEM-01</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_TX</div>
                 </article>
 
                 <article class="spotlight-card">
@@ -132,14 +206,18 @@
                         Focused on production-grade systems, maintainable architectures,
                         performance optimization, and solving real operational problems.
                     </p>
+                    <span class="silkscreen-label">CORE-PRC-02</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_RX</div>
                 </article>
 
                 <article class="spotlight-card">
                     <h3>Academic Foundation</h3>
                     <p>
-                        Second-year CSE student at Dr. H.N. National College of Engineering
+                        Third-year CSE student at Dr. H.N. National College of Engineering
                         with CGPA 9.2 and strong foundations in core computer science subjects.
                     </p>
+                    <span class="silkscreen-label">CORE-ACA-03</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_RST</div>
                 </article>
             </div>
         </section>
@@ -155,16 +233,23 @@
                 <p>Bachelor of Engineering in Computer Science & Engineering · Visvesvaraya Technological University</p>
                 <br>
                 <p>2024 – 2028 · CGPA: 9.2</p>
+                <span class="silkscreen-label">EDU-VTU-01</span>
+                <div class="test-pad" onclick="triggerShortCircuit(this)">TP_EDU</div>
             </article>
         </section>
 
         <!-- PROJECTS -->
         <section id="projects" class="section">
+            <div class="margin-rst-switch" onclick="triggerGlobalReset()" title="Reset ESP32 board">
+                <span class="switch-metal-base">
+                    <span class="switch-plunger"></span>
+                </span>
+                <span class="switch-label">RST</span>
+            </div>
             <div class="section-heading">
                 <p class="section-tag">Projects</p>
                 <h2>Systems, software, and embedded solutions built from idea to deployment.</h2>
-            </div>
-            <div class="project-grid">
+                   <div class="project-grid">
                 <article class="project-card featured-project">
                     <div class="project-topline">
                         <span class="project-badge">Featured</span>
@@ -179,6 +264,8 @@
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/mini-redis" target="_blank" rel="noreferrer">View on GitHub →</a>
                     </div>
+                    <span class="silkscreen-label">PRJ-MN-REDIS-01</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_REDIS</div>
                 </article>
 
                 <article class="project-card featured-project">
@@ -195,6 +282,25 @@
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/mini-shell" target="_blank" rel="noreferrer">View on GitHub →</a>
                     </div>
+                    <span class="silkscreen-label">PRJ-MN-SHELL-02</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_SHELL</div>
+                </article>
+
+                <article class="project-card featured-project">
+                    <div class="project-topline">
+                        <span class="project-badge">Featured</span>
+                        <span class="project-stack">C · POSIX · select() · Non-blocking I/O · Linux</span>
+                    </div>
+                    <h3>Mini-HTTP — Concurrent HTTP Server</h3>
+                    <p class="project-desc">
+                        Concurrent HTTP/1.1 server written in C using select() for I/O multiplexing. Parses requests, serves static files, and handles multiple clients without threads. Built incrementally to understand the event loop, partial reads, and connection lifecycle.
+                        Supports persistent connections / keep-alive. Clean separation between the event loop and request handling. Handles partial reads correctly.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/Nerdtrovert/http-server" target="_blank" rel="noreferrer">View on GitHub →</a>
+                    </div>
+                    <span class="silkscreen-label">PRJ-MN-HTTP-03</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_HTTP</div>
                 </article>
 
                 <article class="project-card featured-project">
@@ -204,14 +310,14 @@
                     </div>
                     <h3>EdgeAI-Predict — TinyML Predictive Maintenance</h3>
                     <p class="project-desc">
-                        Complete TinyML pipeline deployed directly on ESP32 for real-time anomaly detection using
-                        vibration and environmental data.
-                        Includes MQTT integration, ThingsBoard dashboards, trend prediction, and intelligent actuator
-                        control.
+                        Built a TinyML pipeline on ESP32 for real-time anomaly detection using vibration and sensor data.
+                        Includes MQTT telemetry, ThingsBoard dashboarding, and simple trend prediction.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/esp32-predictive-maintenance" target="_blank" rel="noreferrer">GitHub →</a>
                     </div>
+                    <span class="silkscreen-label">PRJ-EDGE-AI-04</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_EDGE</div>
                 </article>
 
                 <article class="project-card featured-project">
@@ -229,6 +335,8 @@
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/multimedia-hall" target="_blank" rel="noreferrer">GitHub →</a>
                     </div>
+                    <span class="silkscreen-label">PRJ-AUDIT-SYS-05</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_HALL</div>
                 </article>
 
                 <article class="project-card featured-project">
@@ -246,6 +354,8 @@
                         <a href="https://github.com/Nerdtrovert/base" target="_blank" rel="noreferrer">GitHub →</a>
                         <a href="https://base-workspace.onrender.com" target="_blank" rel="noreferrer">Live Demo →</a>
                     </div>
+                    <span class="silkscreen-label">PRJ-BASE-WRK-06</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_BASE</div>
                 </article>
 
                 <article class="project-card">
@@ -259,10 +369,11 @@
                         JWT authentication, streak scoring, and anti-cheat mechanisms.
                     </p>
                     <div class="project-links">
-                        <a href="https://github.com/Nerdtrovert/quiz-platform" target="_blank" rel="noreferrer">GitHub
-                            →</a>
+                        <a href="https://github.com/Nerdtrovert/quiz-platform" target="_blank" rel="noreferrer">GitHub →</a>
                         <a href="https://qurio-nhol.onrender.com/" target="_blank" rel="noreferrer">Live Demo →</a>
                     </div>
+                    <span class="silkscreen-label">PRJ-QUIZ-LIVE-07</span>
+                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_QUIZ</div>
                 </article>
 
             </div>
@@ -270,6 +381,12 @@
 
         <!-- SKILLS -->
         <section id="skills" class="section">
+            <div class="margin-rst-switch" onclick="triggerGlobalReset()" title="Reset ESP32 board">
+                <span class="switch-metal-base">
+                    <span class="switch-plunger"></span>
+                </span>
+                <span class="switch-label">RST</span>
+            </div>
             <div class="section-heading">
                 <p class="section-tag">Skills</p>
                 <h2>Systems, embedded, and software technologies I build with.</h2>
@@ -285,6 +402,7 @@
                         <span>Operating Systems</span>
                         <span>POSIX Sockets</span>
                     </div>
+                    <span class="silkscreen-label">MEM-BANK-00</span>
                 </div>
 
                 <div class="skill-group">
@@ -296,6 +414,7 @@
                         <span>Sensor Fusion</span>
                         <span>ThingsBoard</span>
                     </div>
+                    <span class="silkscreen-label">MEM-BANK-01</span>
                 </div>
 
                 <div class="skill-group">
@@ -308,6 +427,7 @@
                         <span>Socket.IO</span>
                         <span>JWT</span>
                     </div>
+                    <span class="silkscreen-label">MEM-BANK-02</span>
                 </div>
 
                 <div class="skill-group">
@@ -320,6 +440,7 @@
                         <span>Fuse.js</span>
                         <span>PWA</span>
                     </div>
+                    <span class="silkscreen-label">MEM-BANK-03</span>
                 </div>
             </div>
         </section>
@@ -339,6 +460,7 @@
                         Local-First Architecture, Embedded Software Development,
                         and Distributed Systems.
                     </p>
+                    <span class="silkscreen-label">EXEC-FOCUS</span>
                 </article>
 
                 <article class="spotlight-card">
@@ -347,6 +469,7 @@
                         RTOS, Embedded Linux, Device Drivers,
                         Low-Level Systems, Real-Time Computing.
                     </p>
+                    <span class="silkscreen-label">EXEC-NEXT</span>
                 </article>
             </div>
         </section>
@@ -361,12 +484,14 @@
                 <article class="spotlight-card">
                     <h3>NPTEL Elite + Gold</h3>
                     <p>Programming in Java — IIT Kharagpur.</p>
+                    <span class="silkscreen-label">ACH-NPTEL-01</span>
                 </article>
                 <article class="spotlight-card">
                     <h3>Leadership</h3>
                     <p>
                         Led 3+ engineering project teams across software and embedded systems.
                     </p>
+                    <span class="silkscreen-label">ACH-LEAD-02</span>
                 </article>
                 <article class="spotlight-card">
                     <h3>Technical Competitions</h3>
@@ -374,6 +499,7 @@
                         Active participant in analytical and technical competitions,
                         consistently ranking among top performers.
                     </p>
+                    <span class="silkscreen-label">ACH-COMP-03</span>
                 </article>
             </div>
         </section>
@@ -388,15 +514,18 @@
                 <a class="contact-card" href="mailto:prajwalnavada74@gmail.com">
                     <span>Email</span>
                     <strong>prajwalnavada74@gmail.com</strong>
+                    <span class="silkscreen-label">PORT-SMTP</span>
                 </a>
                 <a class="contact-card" href="https://www.linkedin.com/in/prajwal-navada-g-p-387891292/"
                     target="_blank">
                     <span>LinkedIn</span>
                     <strong>Prajwal Navada G P</strong>
+                    <span class="silkscreen-label">PORT-LINK</span>
                 </a>
                 <a class="contact-card" href="https://github.com/Nerdtrovert/" target="_blank">
                     <span>GitHub</span>
                     <strong>@Nerdtrovert</strong>
+                    <span class="silkscreen-label">PORT-GIT</span>
                 </a>
             </div>
         </section>
@@ -411,6 +540,10 @@
     </div>
 
     <script>
+        // Global variables for canvas scoping
+        let startSchematicAnimation = () => {};
+        let schematicProgress = 0;
+
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('navLinks');
 
@@ -425,7 +558,587 @@
                 hamburger.classList.remove('active');
             });
         });
+
+        // Power on sequence
+        const powerOnOverlay = document.getElementById('power-on-overlay');
+        const lcdLine1 = document.querySelector('.lcd-line-1');
+        const lcdLine2 = document.querySelector('.lcd-line-2');
+        if (powerOnOverlay && lcdLine1 && lcdLine2) {
+            const phases = [
+                { l1: "> POWER: SUCCESSFUL", l2: "> INITIALIZING...", delay: 50 },
+                { l1: "> CONNECTING BUS..", l2: "> WIRES: ROUTING", delay: 500 },
+                { l1: "> CONNECTED TO HOST", l2: "> RX_DATA: 4096B..", delay: 1000 },
+                { l1: "> DECOMPRESSING DATA", l2: "> DATA PACKETS OK", delay: 1500 },
+                { l1: "> ROUTING SCHEMATIC", l2: "> TRACES: ENABLING", delay: 2000 },
+                { l1: "> CORES ENABLED: 4/4", l2: "> BOOT COMPLETED!", delay: 2700 }
+            ];
+            
+            phases.forEach(phase => {
+                setTimeout(() => {
+                    lcdLine1.textContent = phase.l1;
+                    lcdLine2.textContent = phase.l2;
+                    
+                    // Trigger canvas wire drawing while the BIOS screen is still active!
+                    if (phase.l1 === "> ROUTING SCHEMATIC") {
+                        startSchematicAnimation();
+                    }
+                }, phase.delay);
+            });
+ 
+            // Remove overlay after power on animation completes
+            setTimeout(() => {
+                powerOnOverlay.style.opacity = '0';
+                document.body.classList.remove('boot-hidden'); // Fade page text/cards in!
+                
+                // Surge power to cards now that connection is established
+                triggerCardPowerSurge();
+                
+                setTimeout(() => {
+                    powerOnOverlay.style.display = 'none';
+                    // Start background power hiccup monitoring loop
+                    startPowerHiccups();
+                }, 1200); // Match the 1.2s CSS transition
+            }, 3200); // ~3.2s total boot sequence
+        }
+
+        // Hand-drawn circuit schematic simulation in hero section
+        const canvas = document.getElementById('networkCanvas');
+        const socketEl = document.querySelector('.cpu-socket');
+        
+        if (canvas && socketEl) {
+            const ctx = canvas.getContext('2d');
+            const traces = [];
+
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+                generateSchematic();
+            }
+
+            function generateSchematic() {
+                traces.length = 0;
+                const socketRect = socketEl.getBoundingClientRect();
+                const canvasRect = canvas.getBoundingClientRect();
+
+                const socketX = socketRect.left - canvasRect.left + socketRect.width / 2;
+                const socketY = socketRect.top - canvasRect.top + socketRect.height / 2;
+                const sw = socketRect.width;
+                const sh = socketRect.height;
+
+                // Trace 1: Left VCC Line with Resistor
+                traces.push({
+                    type: 'resistor',
+                    label: 'R1 (10K)',
+                    points: [
+                        { x: socketX - sw/2 + 5, y: socketY - 30 },
+                        { x: socketX - sw/2 - 40, y: socketY - 30 },
+                        { x: socketX - sw/2 - 40, y: socketY - 100 },
+                        { x: socketX - sw/2 - 120, y: socketY - 100 }
+                    ],
+                    compIndex: 1,
+                    particles: [],
+                    timer: Math.random() * 80
+                });
+
+                // Trace 2: Right Signal Line with LED
+                traces.push({
+                    type: 'led',
+                    label: 'D1 (LED)',
+                    points: [
+                        { x: socketX + sw/2 - 5, y: socketY + 20 },
+                        { x: socketX + sw/2 + 50, y: socketY + 20 },
+                        { x: socketX + sw/2 + 50, y: socketY + 80 },
+                        { x: socketX + sw/2 + 130, y: socketY + 80 }
+                    ],
+                    compIndex: 1,
+                    particles: [],
+                    timer: Math.random() * 80
+                });
+
+                // Trace 3: Top Capacitor Line
+                traces.push({
+                    type: 'capacitor',
+                    label: 'C1 (10uF)',
+                    points: [
+                        { x: socketX - 40, y: socketY - sh/2 + 5 },
+                        { x: socketX - 40, y: socketY - sh/2 - 55 },
+                        { x: socketX - 130, y: socketY - sh/2 - 55 }
+                    ],
+                    compIndex: 0,
+                    particles: [],
+                    timer: Math.random() * 80
+                });
+
+                // Trace 4: Simple line with GND node
+                traces.push({
+                    type: 'wire',
+                    label: 'GND',
+                    points: [
+                        { x: socketX + 40, y: socketY - sh/2 + 5 },
+                        { x: socketX + 40, y: socketY - sh/2 - 60 },
+                        { x: socketX + 110, y: socketY - sh/2 - 60 }
+                    ],
+                    compIndex: -1,
+                    particles: [],
+                    timer: Math.random() * 80
+                });
+            }
+
+            function drawSchematicComponent(type, label, x, y, isHorizontal) {
+                ctx.strokeStyle = 'var(--text)';
+                ctx.lineWidth = 1.6;
+                ctx.save();
+                ctx.translate(x, y);
+                if (!isHorizontal) ctx.rotate(Math.PI / 2);
+
+                ctx.beginPath();
+                if (type === 'resistor') {
+                    // Hand-sketched zigzag style
+                    ctx.moveTo(-25, 0);
+                    ctx.lineTo(-12, 0);
+                    ctx.lineTo(-9, -5);
+                    ctx.lineTo(-5, 5);
+                    ctx.lineTo(-1, -5);
+                    ctx.lineTo(3, 5);
+                    ctx.lineTo(7, -5);
+                    ctx.lineTo(10, 5);
+                    ctx.lineTo(12, 0);
+                    ctx.lineTo(25, 0);
+                } else if (type === 'capacitor') {
+                    ctx.moveTo(-20, 0);
+                    ctx.lineTo(-4, 0);
+                    ctx.moveTo(-4, -8);
+                    ctx.lineTo(-4, 8);
+                    ctx.moveTo(4, -8);
+                    ctx.lineTo(4, 8);
+                    ctx.moveTo(4, 0);
+                    ctx.lineTo(20, 0);
+                } else if (type === 'led') {
+                    ctx.moveTo(-20, 0);
+                    ctx.lineTo(-6, 0);
+                    // Triangle
+                    ctx.moveTo(-6, -6);
+                    ctx.lineTo(6, 0);
+                    ctx.lineTo(-6, 6);
+                    ctx.closePath();
+                    // Line
+                    ctx.moveTo(6, -6);
+                    ctx.lineTo(6, 6);
+                    ctx.moveTo(6, 0);
+                    ctx.lineTo(20, 0);
+                    // Emission arrows
+                    ctx.moveTo(0, -6);
+                    ctx.lineTo(4, -10);
+                    ctx.moveTo(2, -4);
+                    ctx.lineTo(6, -8);
+                }
+                ctx.stroke();
+                
+                ctx.font = "0.62rem monospace";
+                ctx.fillStyle = "var(--secondary)";
+                ctx.textAlign = "center";
+                ctx.fillText(label, 0, -12);
+                ctx.restore();
+            }
+
+            function sketchLine(x1, y1, x2, y2) {
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                const mx = (x1 + x2) / 2 + (Math.random() - 0.5) * 1.5;
+                const my = (y1 + y2) / 2 + (Math.random() - 0.5) * 1.5;
+                ctx.lineTo(mx, my);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+            }
+
+            startSchematicAnimation = function() {
+                // Recalculate coordinates based on active, fully-reflowed browser layout geometry
+                resizeCanvas();
+                
+                schematicProgress = 0;
+                let startTime = null;
+                const duration = 2000; // 2.0 seconds to route all wires
+                
+                function step(timestamp) {
+                    if (!startTime) startTime = timestamp;
+                    const elapsed = timestamp - startTime;
+                    schematicProgress = Math.min(elapsed / duration, 1);
+                    if (schematicProgress < 1) {
+                        requestAnimationFrame(step);
+                    }
+                }
+                requestAnimationFrame(step);
+            };
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                traces.forEach(trace => {
+                    ctx.strokeStyle = 'rgba(42, 50, 61, 0.65)'; // Higher contrast dark gray wire trace
+                    ctx.lineWidth = 1.6; // Bolder lines
+
+                    const segments = trace.points.length - 1;
+                    const targetProgress = schematicProgress * segments;
+
+                    for (let i = 0; i < segments; i++) {
+                        if (i > targetProgress) continue; // Not reached yet
+
+                        const p0 = trace.points[i];
+                        const p1 = trace.points[i + 1];
+
+                        let xEnd = p1.x;
+                        let yEnd = p1.y;
+
+                        // If this segment is currently drawing/growing
+                        const isGrowing = (i === Math.floor(targetProgress));
+                        if (isGrowing) {
+                            const factor = targetProgress - i;
+                            xEnd = p0.x + (p1.x - p0.x) * factor;
+                            yEnd = p0.y + (p1.y - p0.y) * factor;
+                        }
+
+                        if (i === trace.compIndex) {
+                            // Only draw component if segment is fully reached
+                            if (!isGrowing) {
+                                const mx = (p0.x + p1.x) / 2;
+                                const my = (p0.y + p1.y) / 2;
+                                const angle = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+                                const hx1 = mx - Math.cos(angle) * 20;
+                                const hy1 = my - Math.sin(angle) * 20;
+                                const hx2 = mx + Math.cos(angle) * 20;
+                                const hy2 = my + Math.sin(angle) * 20;
+
+                                sketchLine(p0.x, p0.y, hx1, hy1);
+                                sketchLine(hx2, hy2, p1.x, p1.y);
+                                drawSchematicComponent(trace.type, trace.label, mx, my, Math.abs(p1.x - p0.x) > Math.abs(p1.y - p0.y));
+                            } else {
+                                sketchLine(p0.x, p0.y, xEnd, yEnd);
+                            }
+                        } else {
+                            sketchLine(p0.x, p0.y, xEnd, yEnd);
+                        }
+                    }
+
+                    // Solder joints/terminals (end point appears only when fully drawn)
+                    const startPt = trace.points[0];
+                    ctx.fillStyle = 'var(--secondary)';
+                    ctx.beginPath();
+                    ctx.arc(startPt.x, startPt.y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    if (schematicProgress >= 1) {
+                        const endPt = trace.points[trace.points.length - 1];
+                        ctx.beginPath();
+                        ctx.arc(endPt.x, endPt.y, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+
+                    // Particles flow only when connection is fully established
+                    if (schematicProgress >= 1) {
+                        trace.timer += 0.45;
+                        if (trace.timer > 80) {
+                            const dataPackets = ["0", "1", "TX", "RX", "0x3C", "0x5A", "CLK", "DAT"];
+                            trace.particles.push({
+                                segment: 0,
+                                progress: 0,
+                                speed: 0.012 + Math.random() * 0.01,
+                                val: dataPackets[Math.floor(Math.random() * dataPackets.length)]
+                            });
+                            trace.timer = 0;
+                        }
+
+                        for (let p = trace.particles.length - 1; p >= 0; p--) {
+                            const part = trace.particles[p];
+                            part.progress += part.speed;
+
+                            if (part.progress >= 1) {
+                                part.progress = 0;
+                                part.segment++;
+                            }
+
+                            if (part.segment >= trace.points.length - 1) {
+                                trace.particles.splice(p, 1);
+                                continue;
+                            }
+
+                            const p0 = trace.points[part.segment];
+                            const p1 = trace.points[part.segment + 1];
+
+                            // Skip electron while going through component body
+                            if (part.segment === trace.compIndex && part.progress > 0.25 && part.progress < 0.75) {
+                                continue;
+                            }
+
+                            const px = p0.x + (p1.x - p0.x) * part.progress;
+                            const py = p0.y + (p1.y - p0.y) * part.progress;
+
+                            // Draw data packet text instead of plain dot
+                            ctx.font = "bold 0.5rem 'Share Tech Mono', monospace";
+                            ctx.fillStyle = 'var(--accent)';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(part.val, px, py);
+                        }
+                    }
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animate();
+        }
+
+        // Surge power to all card components sequentially (700-800ms total cascade)
+        function triggerCardPowerSurge() {
+            const cards = document.querySelectorAll('.project-card, .spotlight-card, .skill-group, .contact-card, .m2-module');
+            cards.forEach(card => card.classList.remove('powered-on'));
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('powered-on');
+                }, index * 90);
+            });
+        }
+
+        // Global Reset (like pressing RST button on ESP32/Arduino)
+        function triggerGlobalReset() {
+            const overlay = document.getElementById('power-on-overlay');
+            if (overlay) {
+                const lcdLine1 = document.querySelector('.lcd-line-1');
+                const lcdLine2 = document.querySelector('.lcd-line-2');
+                if (lcdLine1 && lcdLine2) {
+                    lcdLine1.textContent = "> POWER: SUCCESSFUL";
+                    lcdLine2.textContent = "> REBOOTING VCC...";
+                }
+                
+                // Show boot screen, hide all layout text/cards, and reset canvas wire progress
+                overlay.style.display = 'flex';
+                overlay.style.opacity = '1';
+                document.body.classList.add('boot-hidden');
+                
+                schematicProgress = 0;
+                
+                const cards = document.querySelectorAll('.project-card, .spotlight-card, .skill-group, .contact-card, .m2-module');
+                cards.forEach(card => card.classList.remove('powered-on'));
+                
+                const oled = document.querySelector('.oled-display');
+                if (oled) oled.classList.add('oled-glitch');
+
+                // Boot loading phases
+                setTimeout(() => {
+                    lcdLine1.textContent = "> CONNECTED TO HOST";
+                    lcdLine2.textContent = "> RX_DATA: 4096B..";
+                }, 500);
+
+                setTimeout(() => {
+                    lcdLine1.textContent = "> ROUTING SCHEMATIC";
+                    lcdLine2.textContent = "> TRACES: ENABLING";
+                    // Trigger canvas wire drawing while reboot overlay is still on screen!
+                    startSchematicAnimation();
+                }, 1000);
+
+                setTimeout(() => {
+                    lcdLine1.textContent = "> CORES ENABLED: 4/4";
+                    lcdLine2.textContent = "> BOOT COMPLETED!";
+                }, 1600);
+
+                setTimeout(() => {
+                    overlay.style.opacity = '0';
+                    if (oled) oled.classList.remove('oled-glitch');
+                    document.body.classList.remove('boot-hidden'); // Reveal layout!
+                    
+                    // Surge power to cards
+                    triggerCardPowerSurge();
+                    
+                    setTimeout(() => {
+                        overlay.style.display = 'none';
+                    }, 1200); // Match CSS transition
+                }, 2100);
+            }
+        }
+
+        // Local Monitor Reset (resets only the OLED display, not the whole page)
+        function triggerMonitorReset() {
+            const oled = document.querySelector('.oled-display');
+            if (oled) {
+                oled.classList.add('oled-glitch');
+                const oledPhoto = oled.querySelector('.oled-photo');
+                const staticOverlay = oled.querySelector('.crt-static-overlay');
+                
+                // Stage 1: Display color bars at full opacity, shake screen, hide photo
+                if (staticOverlay) {
+                    staticOverlay.style.background = ''; // reset to color bars
+                    staticOverlay.style.opacity = '0.95';
+                }
+                if (oledPhoto) {
+                    oledPhoto.style.opacity = '0';
+                }
+                
+                // Stage 2: Stop major shake, switch color bars to snowy noise static
+                setTimeout(() => {
+                    if (staticOverlay) {
+                        staticOverlay.style.background = 'repeating-radial-gradient(circle, #eff6ff, #000 2px, #eff6ff 4px)';
+                    }
+                    oled.classList.remove('oled-glitch');
+                }, 500);
+
+                // Stage 3: Fade static out, sweep picture back in with high contrast reconstruction
+                setTimeout(() => {
+                    if (staticOverlay) {
+                        staticOverlay.style.opacity = '0';
+                    }
+                    if (oledPhoto) {
+                        oledPhoto.style.opacity = '1';
+                        oledPhoto.style.filter = 'grayscale(100%) contrast(3) brightness(1.8)';
+                    }
+                }, 900);
+
+                // Stage 4: Settle back to stable monochrome I2C cyan pixels
+                setTimeout(() => {
+                    if (oledPhoto) {
+                        oledPhoto.style.filter = ''; // returns to CSS default filter
+                    }
+                }, 1400);
+            }
+        }
+
+        // Short-circuit interactive glitch logic (local component fault)
+        function triggerShortCircuit(btn) {
+            const card = btn.closest('.project-card, .spotlight-card, .skill-group, .m2-module');
+            if (card) {
+                card.classList.add('short-circuit-active');
+                
+                // Trigger OLED display screen glitch
+                const oled = document.querySelector('.oled-display');
+                if (oled) {
+                    oled.classList.add('oled-glitch');
+                }
+                
+                // Jumble the text contents temporarily
+                const texts = card.querySelectorAll('h3, p, span, strong, a, .m2-title, .m2-desc, .project-desc');
+                const originalTexts = [];
+                texts.forEach((el, idx) => {
+                    originalTexts[idx] = el.textContent;
+                    el.textContent = scrambleText(el.textContent);
+                });
+                
+                setTimeout(() => {
+                    card.classList.remove('short-circuit-active');
+                    if (oled) {
+                        oled.classList.remove('oled-glitch');
+                    }
+                    texts.forEach((el, idx) => {
+                        el.textContent = originalTexts[idx];
+                    });
+                }, 850);
+            }
+        }
+
+        function scrambleText(text) {
+            const chars = "10XZ_!?#$&%+=<>[]//";
+            return text.split('').map(c => {
+                if (c === ' ' || c === '\n') return c;
+                return Math.random() > 0.45 ? chars[Math.floor(Math.random() * chars.length)] : c;
+            }).join('');
+        }
+
+        // Data movement on scroll - sets page-level scroll-y and per-section progress
+        document.addEventListener('scroll', function() {
+            const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+            document.documentElement.style.setProperty('--scroll-y', scrollPosition + 'px');
+
+            // Update floating LCD progress meter
+            const totalScrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPct = totalScrollable > 0 ? Math.round((scrollPosition / totalScrollable) * 100) : 0;
+            const lcdScrollVal = document.getElementById('lcd-scroll');
+            if (lcdScrollVal) {
+                lcdScrollVal.textContent = String(scrollPct).padStart(2, '0');
+            }
+
+            const lcdTemp = document.getElementById('lcd-temp');
+            if (lcdTemp) {
+                const tempVal = (24.8 + Math.sin(scrollPosition / 350) * 0.7).toFixed(1);
+                lcdTemp.textContent = tempVal;
+            }
+
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                
+                // Triggers pulse exactly when section passes viewport center
+                const scrollProgress = (scrollPosition - sectionTop + window.innerHeight / 1.5) / sectionHeight;
+
+                if (scrollProgress > 0 && scrollProgress < 1) {
+                    section.style.setProperty('--scroll-progress', scrollProgress);
+                } else {
+                    section.style.removeProperty('--scroll-progress');
+                }
+            });
+        });
+
+        // Background power hiccup monitoring loop (loose breadboard jumper wire simulation)
+        function startPowerHiccups() {
+            setInterval(() => {
+                // Only trigger if the overlay is hidden (system is running)
+                const overlay = document.getElementById('power-on-overlay');
+                if (overlay && overlay.style.display !== 'none') return;
+                
+                // 35% chance of hiccup every 14 seconds
+                if (Math.random() > 0.35) return;
+                
+                const cards = document.querySelectorAll('.project-card, .spotlight-card, .skill-group, .m2-module');
+                if (cards.length === 0) return;
+                
+                // Pick a random card component
+                const randomCard = cards[Math.floor(Math.random() * cards.length)];
+                
+                // Trigger power hiccup: lose VCC, shake, and scramble logic registers
+                randomCard.classList.remove('powered-on');
+                randomCard.classList.add('short-circuit-active');
+                
+                const texts = randomCard.querySelectorAll('h3, p, span, strong, a, .m2-title, .m2-desc, .project-desc');
+                const originalTexts = [];
+                texts.forEach((el, idx) => {
+                    originalTexts[idx] = el.textContent;
+                    el.textContent = scrambleText(el.textContent);
+                });
+                
+                // 40% chance the main OLED monitor also flickers in sympathy with the voltage drop
+                const oled = document.querySelector('.oled-display');
+                const triggerOled = (Math.random() > 0.6);
+                if (triggerOled && oled) oled.classList.add('oled-glitch');
+                
+                // Auto-recover after 850ms (VCC power rail settles back to 5V)
+                setTimeout(() => {
+                    randomCard.classList.remove('short-circuit-active');
+                    randomCard.classList.add('powered-on');
+                    if (triggerOled && oled) oled.classList.remove('oled-glitch');
+                    
+                    texts.forEach((el, idx) => {
+                        el.textContent = originalTexts[idx];
+                    });
+                }, 850);
+            }, 14000); // Check power stability every 14 seconds
+        }
     </script>
+
+    <!-- Floating Nokia-style character LCD scroll progress meter -->
+    <div class="floating-lcd-meter">
+        <div class="lcd-glass">
+            <div class="lcd-row">SCROLL PROG: <span id="lcd-scroll">00</span>%</div>
+            <div class="lcd-row">VCC:5.0V TMP:<span id="lcd-temp">24.8</span>C</div>
+        </div>
+        <div class="lcd-screws">
+            <span class="lcd-screw tl">+</span>
+            <span class="lcd-screw tr">+</span>
+            <span class="lcd-screw bl">+</span>
+            <span class="lcd-screw br">+</span>
+        </div>
+    </div>
 </body>
 
 </html>
