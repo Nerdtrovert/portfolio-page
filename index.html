@@ -14,7 +14,7 @@
     <meta property="og:type" content="website" />
 
     <link rel="stylesheet" href="styles.css" />
-    <link rel="shortcut icon" type="image/jpeg" href="favicon.jpg" />
+    <link rel="icon" type="image/png" href="favicon.png" />
     <link
         href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Share+Tech+Mono&family=VT323&display=swap"
         rel="stylesheet" />
@@ -33,7 +33,7 @@
         <!-- NAVBAR -->
         <nav class="navbar">
             <a href="#home" class="logo">
-                <span class="logo-mark">PN</span>
+                <img src="logo.png" class="logo-img" alt="Logo" />
                 <span class="logo-text">Prajwal Navada G P</span>
             </a>
 
@@ -67,14 +67,12 @@
                 <div class="availability-badge">
                     <span>●</span> Open to Software Engineering, Systems & Embedded Internships
                 </div>
-                <p class="eyebrow">Software Engineer • Systems & Embedded Developer</p>
+                <p class="eyebrow">Software Engineer · Systems & Embedded Developer</p>
                 <h1>
-                    Building local-first systems and distributed software.
+                    I build systems software and embedded projects from scratch — mostly to understand how they actually work.
                 </h1>
                 <p class="hero-description">
-                    Third-year Computer Science student (CGPA 9.2) with experience across software engineering,
-                    embedded systems, distributed applications, and real-time platforms.
-                    Strong foundation in C/C++, Linux, Networking, Operating Systems, and scalable software architecture.
+                    Third-year CSE student (CGPA 9.2). I spend most of my time on Linux, systems programming, and embedded work — writing things like a Mini-Redis, a Unix shell, and a concurrent HTTP server in C, plus some TinyML on ESP32. I like understanding why something works, not just making it work.
                 </p>
                 <div class="hero-actions">
                     <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -87,31 +85,35 @@
             <div class="hero-visual">
                 <canvas id="networkCanvas" class="network-canvas"></canvas>
                 <div class="board-layout">
-                    <!-- SSD1306 I2C OLED Screen Module -->
+                    <!-- Retro Vintage CRT Monitor -->
                     <div class="oled-display cpu-socket">
-                        <div class="oled-pcb-header">
-                            <span class="oled-pin"><span class="pin-lbl">GND</span></span>
-                            <span class="oled-pin"><span class="pin-lbl">VCC</span></span>
-                            <span class="oled-pin"><span class="pin-lbl">SCL</span></span>
-                            <span class="oled-pin"><span class="pin-lbl">SDA</span></span>
-                        </div>
-                        <div class="oled-screen-frame">
+                        <div class="retro-monitor-wrapper">
+                            <img src="retro_monitor.png" alt="Retro Monitor" class="retro-monitor-casing" />
                             <div class="oled-screen-glass">
+                                <div class="screen-mode-osd">MODE: CRT-GREEN</div>
                                 <div class="crt-scanlines"></div>
                                 <div class="crt-static-overlay"></div>
-                                <img src="profile.jpg" alt="Prajwal Navada G P" class="oled-photo" loading="eager" />
+                                <img src="profile.jpg" alt="Prajwal Navada G P" class="oled-photo mode-green" loading="eager" />
                             </div>
                         </div>
                         <div class="oled-pcb-footer">
                             <div class="oled-info">
-                                <span>SSD1306 OLED</span>
-                                <span>I2C ADDR: 0x3C</span>
+                                <span>VINTAGE CRT</span>
+                                <span>SYSTEMS CORE</span>
                             </div>
-                            <div class="pcb-tactile-switch" onclick="triggerMonitorReset()" title="Reset OLED Monitor">
-                                <span class="switch-metal-base">
-                                    <span class="switch-plunger"></span>
-                                </span>
-                                <span class="switch-label">RST</span>
+                            <div class="pcb-buttons" style="display: flex; gap: 8px; align-items: center;">
+                                <div class="pcb-tactile-switch" onclick="cycleMonitorMode()" title="Cycle Display Mode">
+                                    <span class="switch-metal-base">
+                                        <span class="switch-plunger" style="background: #2563eb;"></span>
+                                    </span>
+                                    <span class="switch-label">MODE</span>
+                                </div>
+                                <div class="pcb-tactile-switch" onclick="triggerMonitorReset()" title="Reset Monitor">
+                                    <span class="switch-metal-base">
+                                        <span class="switch-plunger"></span>
+                                    </span>
+                                    <span class="switch-label">RST</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -121,24 +123,29 @@
                         <div class="m2-module">
                             <div class="m2-connector"></div>
                             <div class="m2-sticker">
-                                <span class="m2-label">SYS_BUILD_01 // ACTIVE</span>
+                                <span class="m2-label">CURRENT_BUILD // ACTIVE</span>
                                 <strong class="m2-title">Currently Building</strong>
                                 <p class="m2-desc">Mini Redis + Unix Shell</p>
                             </div>
                             <div class="m2-screw"></div>
-                            <div class="test-pad" onclick="triggerShortCircuit(this)">TP1</div>
+                            <div class="test-pad" >TP1</div>
                         </div>
 
                         <div class="m2-module">
                             <div class="m2-connector"></div>
                             <div class="m2-sticker">
-                                <span class="m2-label">SYS_FOCUS_02 // SYSTEM</span>
+                                <span class="m2-label">CORE_FOCUS // SYSTEM</span>
                                 <strong class="m2-title">Focused On</strong>
                                 <p class="m2-desc">Linux · Networking · Embedded</p>
                             </div>
                             <div class="m2-screw"></div>
-                            <div class="test-pad" onclick="triggerShortCircuit(this)">TP2</div>
+                            <div class="test-pad" >TP2</div>
                         </div>
+                    </div>
+                    
+                    <!-- Small lab note authenticity detail -->
+                    <div class="margin-pencil-note">
+                        * Note: Keep I2C traces under 10cm to avoid bus capacitance issues.
                     </div>
                 </div>
             </div>
@@ -152,7 +159,7 @@
                     <h3>Distributed + real-time applications</h3>
                     <p>Built synchronized platforms, low-latency communication systems, and scalable backend architectures.</p>
                     <span class="silkscreen-label">SYS-MOD-01</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_VCC</div>
+                    <div class="test-pad" >TP_VCC</div>
                 </article>
 
                 <article class="spotlight-card">
@@ -160,7 +167,7 @@
                     <h3>ESP32 + TinyML engineering</h3>
                     <p>Designed embedded intelligence pipelines involving sensor fusion, MQTT telemetry, and on-device inference.</p>
                     <span class="silkscreen-label">SYS-MOD-02</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_GND</div>
+                    <div class="test-pad" >TP_GND</div>
                 </article>
 
                 <article class="spotlight-card">
@@ -168,7 +175,7 @@
                     <h3>Strong engineering foundations</h3>
                     <p>C/C++, Linux, Networking, Operating Systems, database design, APIs, and scalable software architecture.</p>
                     <span class="silkscreen-label">SYS-MOD-03</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_CLK</div>
+                    <div class="test-pad" >TP_CLK</div>
                 </article>
             </div>
         </section>
@@ -184,8 +191,7 @@
             <div class="section-heading">
                 <p class="section-tag">About</p>
                 <h2>
-                    Engineering-focused builder with foundations in software systems,
-                    embedded computing, and distributed applications.
+                    I write clean, low-level software, program microcontrollers, and build network apps that run fast and don't break.
                 </h2>
             </div>
 
@@ -193,31 +199,28 @@
                 <article class="spotlight-card">
                     <h3>Software + Embedded Systems</h3>
                     <p>
-                        Building local-first software, distributed applications,
-                        embedded systems, networking projects, and intelligent edge solutions.
+                        Writing system utilities, debugging TCP/UDP sockets, routing breadboard wires, and compiling TinyML models for low-power edge microchips.
                     </p>
                     <span class="silkscreen-label">CORE-SEM-01</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_TX</div>
+                    <div class="test-pad" >TP_TX</div>
                 </article>
 
                 <article class="spotlight-card">
                     <h3>Practical Engineering</h3>
                     <p>
-                        Focused on production-grade systems, maintainable architectures,
-                        performance optimization, and solving real operational problems.
+                        I focus on tools that solve actual bottlenecks—like concurrency patterns, custom database caches, and local-first platforms that work offline.
                     </p>
                     <span class="silkscreen-label">CORE-PRC-02</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_RX</div>
+                    <div class="test-pad" >TP_RX</div>
                 </article>
 
                 <article class="spotlight-card">
                     <h3>Academic Foundation</h3>
                     <p>
-                        Third-year CSE student at Dr. H.N. National College of Engineering
-                        with CGPA 9.2 and strong foundations in core computer science subjects.
+                        Third-year CSE student (CGPA 9.2). I spend class time studying operating systems, internet routing layers, and SQL query compilers.
                     </p>
                     <span class="silkscreen-label">CORE-ACA-03</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_RST</div>
+                    <div class="test-pad" >TP_RST</div>
                 </article>
             </div>
         </section>
@@ -226,15 +229,15 @@
         <section id="education" class="section">
             <div class="section-heading">
                 <p class="section-tag">Education</p>
-                <h2>Strong academic foundation with hands-on project experience.</h2>
+                <h2>Where I study and build system-level experiments.</h2>
             </div>
             <article class="spotlight-card">
                 <h3>Dr. H.N. National College of Engineering</h3>
-                <p>Bachelor of Engineering in Computer Science & Engineering · Visvesvaraya Technological University</p>
+                <p>Bachelor of Engineering in Computer Science & Engineering (affiliated to VTU)</p>
                 <br>
-                <p>2024 – 2028 · CGPA: 9.2</p>
+                <p>Class of 2028 · CGPA: 9.2</p>
                 <span class="silkscreen-label">EDU-VTU-01</span>
-                <div class="test-pad" onclick="triggerShortCircuit(this)">TP_EDU</div>
+                <div class="test-pad" >TP_EDU</div>
             </article>
         </section>
 
@@ -257,17 +260,15 @@
                     </div>
                     <h3>Mini-Redis — In-Memory Key-Value Store</h3>
                     <p class="project-desc">
-                        A C++17 TCP key-value server built from scratch to learn storage, persistence, command
-                        processing, and network programming. Supports core data commands, custom SAVE/LOAD persistence,
-                        and a layered architecture over POSIX sockets.
+                        I built a simplified key-value server in C++17 over raw TCP sockets. The main goal was to understand storage serialization, crash recovery (custom SAVE/LOAD persistence), and how database servers handle commands concurrently without third-party frameworks.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/mini-redis" target="_blank" rel="noreferrer">View on GitHub →</a>
                     </div>
                     <span class="silkscreen-label">PRJ-MN-REDIS-01</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_REDIS</div>
+                    <div class="test-pad" >TP_REDIS</div>
                 </article>
-
+ 
                 <article class="project-card featured-project">
                     <div class="project-topline">
                         <span class="project-badge">Featured</span>
@@ -275,17 +276,15 @@
                     </div>
                     <h3>Mini Shell — Unix-Like Shell</h3>
                     <p class="project-desc">
-                        Built a Unix-like shell in C to understand Linux process management and system programming.
-                        Implements process creation with fork, program execution with execvp, pipelines, output
-                        redirection, built-in commands, and modular parsing.
+                        A custom Unix shell written in C. It handles process creation (fork), execution (execvp), redirection (<, >), and multi-stage pipe cascades (|). Building this taught me exactly how Linux handles file descriptors and job isolation.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/mini-shell" target="_blank" rel="noreferrer">View on GitHub →</a>
                     </div>
                     <span class="silkscreen-label">PRJ-MN-SHELL-02</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_SHELL</div>
+                    <div class="test-pad" >TP_SHELL</div>
                 </article>
-
+ 
                 <article class="project-card featured-project">
                     <div class="project-topline">
                         <span class="project-badge">Featured</span>
@@ -293,16 +292,15 @@
                     </div>
                     <h3>Mini-HTTP — Concurrent HTTP Server</h3>
                     <p class="project-desc">
-                        Concurrent HTTP/1.1 server written in C using select() for I/O multiplexing. Parses requests, serves static files, and handles multiple clients without threads. Built incrementally to understand the event loop, partial reads, and connection lifecycle.
-                        Supports persistent connections / keep-alive. Clean separation between the event loop and request handling. Handles partial reads correctly.
+                        A concurrent HTTP/1.1 server written in C using select() for non-blocking I/O multiplexing. It handles request parsing, persistent keep-alive connections, and serves static files without spawning a thread per client. I built it incrementally to understand event loops and partial TCP reads.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/http-server" target="_blank" rel="noreferrer">View on GitHub →</a>
                     </div>
                     <span class="silkscreen-label">PRJ-MN-HTTP-03</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_HTTP</div>
+                    <div class="test-pad" >TP_HTTP</div>
                 </article>
-
+ 
                 <article class="project-card featured-project">
                     <div class="project-topline">
                         <span class="project-badge">Featured</span>
@@ -310,14 +308,13 @@
                     </div>
                     <h3>EdgeAI-Predict — TinyML Predictive Maintenance</h3>
                     <p class="project-desc">
-                        Built a TinyML pipeline on ESP32 for real-time anomaly detection using vibration and sensor data.
-                        Includes MQTT telemetry, ThingsBoard dashboarding, and simple trend prediction.
+                        A TinyML predictive maintenance pipeline deployed on an ESP32. It captures raw vibration sensor data, runs anomaly detection models directly on-device, and reports warnings via MQTT. Built to explore low-power edge compute limitations.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/esp32-predictive-maintenance" target="_blank" rel="noreferrer">GitHub →</a>
                     </div>
                     <span class="silkscreen-label">PRJ-EDGE-AI-04</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_EDGE</div>
+                    <div class="test-pad" >TP_EDGE</div>
                 </article>
 
                 <article class="project-card featured-project">
@@ -327,37 +324,31 @@
                     </div>
                     <h3>Auditorium Booking System</h3>
                     <p class="project-desc">
-                        A full-stack, role-based booking platform built for three colleges, managing the complete
-                        auditorium reservation workflow from request to approval. It combines a React PWA frontend,
-                        Node.js APIs, MySQL data modeling, and Firebase-powered real-time notifications, with conflict
-                        detection, scheduled cron automation, administrative exports, and distinct user and admin flows.
+                        A database-backed hall booking system I built for three colleges to replace a manual slip-based process. It handles reservations with automatic double-booking prevention, automated email notifications via scheduled crons, and distinct flows for students and administrators.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/multimedia-hall" target="_blank" rel="noreferrer">GitHub →</a>
                     </div>
                     <span class="silkscreen-label">PRJ-AUDIT-SYS-05</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_HALL</div>
+                    <div class="test-pad" >TP_HALL</div>
                 </article>
-
+ 
                 <article class="project-card featured-project">
                     <div class="project-topline">
                         <span class="project-stack">React · IndexedDB · PWA</span>
                     </div>
                     <h3>Base — Local-First Student Workspace</h3>
                     <p class="project-desc">
-                        Offline-first digital workspace acting as a semantic memory layer over existing student workflows.
-                        Base connects notes, tasks, resources, ideas and external links into a unified searchable
-                        workspace while synchronizing through user-owned cloud storage, helping students spend less time
-                        organizing and more time building.
+                        An offline-first student organizer running entirely inside the browser's IndexedDB database. It syncs data through user-owned storage rather than centralized servers. I built it to keep my notes and task boards fast, private, and independent of external server downtimes.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/base" target="_blank" rel="noreferrer">GitHub →</a>
                         <a href="https://base-workspace.onrender.com" target="_blank" rel="noreferrer">Live Demo →</a>
                     </div>
                     <span class="silkscreen-label">PRJ-BASE-WRK-06</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_BASE</div>
+                    <div class="test-pad" >TP_BASE</div>
                 </article>
-
+ 
                 <article class="project-card">
                     <div class="project-topline">
                         <span class="project-badge">Real-Time</span>
@@ -365,15 +356,14 @@
                     </div>
                     <h3>QuizLive — Multiplayer Quiz Platform</h3>
                     <p class="project-desc">
-                        Multiplayer quiz system with sub-100ms updates, normalized database architecture,
-                        JWT authentication, streak scoring, and anti-cheat mechanisms.
+                        A real-time multiplayer quiz game using Socket.IO for sub-100ms synchronization. It features anti-cheat checks on the server-side, JWT authentication, and MySQL database modeling for user score tracking.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/quiz-platform" target="_blank" rel="noreferrer">GitHub →</a>
                         <a href="https://qurio-nhol.onrender.com/" target="_blank" rel="noreferrer">Live Demo →</a>
                     </div>
                     <span class="silkscreen-label">PRJ-QUIZ-LIVE-07</span>
-                    <div class="test-pad" onclick="triggerShortCircuit(this)">TP_QUIZ</div>
+                    <div class="test-pad" >TP_QUIZ</div>
                 </article>
 
             </div>
@@ -449,66 +439,62 @@
         <section id="journey" class="section">
             <div class="section-heading">
                 <p class="section-tag">Journey</p>
-                <h2>Where I'm heading next.</h2>
+                <h2>What I'm hacking on and what's on my study desk next.</h2>
             </div>
-
+ 
             <div class="spotlight-grid">
                 <article class="spotlight-card">
                     <h3>Current Focus</h3>
                     <p>
-                        Linux, Computer Networking, Systems Programming,
-                        Local-First Architecture, Embedded Software Development,
-                        and Distributed Systems.
+                        Getting deep into Linux kernel interactions, debugging network packets with tcpdump, writing socket-level protocols, and keeping system memory footprints tiny.
                     </p>
                     <span class="silkscreen-label">EXEC-FOCUS</span>
                 </article>
-
+ 
                 <article class="spotlight-card">
                     <h3>Exploring Next</h3>
                     <p>
-                        RTOS, Embedded Linux, Device Drivers,
-                        Low-Level Systems, Real-Time Computing.
+                        Writing custom device drivers, experimenting with Real-Time Operating Systems (RTOS), and eventually flashing a custom minimal Linux kernel on a development board.
                     </p>
                     <span class="silkscreen-label">EXEC-NEXT</span>
                 </article>
             </div>
         </section>
-
+ 
         <!-- ACHIEVEMENTS -->
         <section id="achievements" class="section">
             <div class="section-heading">
                 <p class="section-tag">Achievements</p>
-                <h2>Beyond academics and coursework.</h2>
+                <h2>Milestones and benchmarks I've met.</h2>
             </div>
             <div class="spotlight-grid">
                 <article class="spotlight-card">
                     <h3>NPTEL Elite + Gold</h3>
-                    <p>Programming in Java — IIT Kharagpur.</p>
+                    <p>Earned Elite + Gold credentials in NPTEL's Java programming course, administered by IIT Kharagpur.</p>
                     <span class="silkscreen-label">ACH-NPTEL-01</span>
                 </article>
                 <article class="spotlight-card">
-                    <h3>Leadership</h3>
+                    <h3>Project Leadership</h3>
                     <p>
-                        Led 3+ engineering project teams across software and embedded systems.
+                        Guided three project teams through building, testing, and debugging software/embedded board prototypes.
                     </p>
                     <span class="silkscreen-label">ACH-LEAD-02</span>
                 </article>
                 <article class="spotlight-card">
                     <h3>Technical Competitions</h3>
                     <p>
-                        Active participant in analytical and technical competitions,
-                        consistently ranking among top performers.
+                        Hacking in student hackathons and technical contests, focusing on building working prototypes under tight deadlines.
                     </p>
                     <span class="silkscreen-label">ACH-COMP-03</span>
                 </article>
             </div>
         </section>
-
+ 
         <!-- CONTACT -->
         <section id="contact" class="section">
             <div class="section-heading">
                 <p class="section-tag">Contact</p>
-                <h2>Let's connect.</h2>
+                <h2>Drop a packet. Let's connect.</h2>
             </div>
             <div class="contact-grid">
                 <a class="contact-card" href="mailto:prajwalnavada74@gmail.com">
@@ -529,11 +515,10 @@
                 </a>
             </div>
         </section>
-
+ 
         <footer>
             <p>
-                Building local-first software, distributed systems,
-                embedded applications, and intelligent edge solutions.
+                Hacking on systems, networks, and low-level code. Dr. H.N. National College of Engineering (affiliated to VTU).
             </p>
             <p>Designed & built by Prajwal Navada G P.</p>
         </footer>
@@ -557,6 +542,13 @@
                 navLinks.classList.remove('active');
                 hamburger.classList.remove('active');
             });
+        });
+
+        // Delegated event listener for test pads
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('test-pad')) {
+                triggerShortCircuit(e.target);
+            }
         });
 
         // Power on sequence
@@ -960,13 +952,86 @@
             }
         }
 
-        // Local Monitor Reset (resets only the OLED display, not the whole page)
+        // Display Modes configuration for Vintage Monitor
+        const monitorModes = [
+            { name: 'CRT-GREEN', className: 'mode-green', labelColor: '#4ade80' },
+            { name: 'NEGATIVE', className: 'mode-negative', labelColor: '#f43f5e' },
+            { name: 'COLOUR', className: 'mode-color', labelColor: '#a855f7' },
+            { name: 'ARTIST', className: 'mode-artist', labelColor: '#f97316' },
+            { name: 'B&W', className: 'mode-bw', labelColor: '#cbd5e1' }
+        ];
+        let currentMonitorModeIdx = 0;
+
+        function cycleMonitorMode() {
+            const oled = document.querySelector('.oled-display');
+            if (!oled) return;
+            
+            const oledPhoto = oled.querySelector('.oled-photo');
+            const staticOverlay = oled.querySelector('.crt-static-overlay');
+            const osd = oled.querySelector('.screen-mode-osd');
+            
+            // Increment mode index
+            currentMonitorModeIdx = (currentMonitorModeIdx + 1) % monitorModes.length;
+            const targetMode = monitorModes[currentMonitorModeIdx];
+            
+            // 1. Trigger glitch transition
+            oled.classList.add('oled-glitch');
+            if (staticOverlay) {
+                // snowy noise static
+                staticOverlay.style.background = 'repeating-radial-gradient(circle, #eff6ff, #000 2px, #eff6ff 4px)';
+                staticOverlay.style.opacity = '0.95';
+            }
+            if (oledPhoto) {
+                oledPhoto.style.opacity = '0';
+            }
+            
+            // 2. Change the classes while screen is glitched
+            setTimeout(() => {
+                if (oledPhoto) {
+                    // Remove all mode classes
+                    monitorModes.forEach(m => oledPhoto.classList.remove(m.className));
+                    // Add new mode class
+                    oledPhoto.classList.add(targetMode.className);
+                    // Clear custom filters set by reset sweep
+                    oledPhoto.style.filter = '';
+                }
+                
+                // Show OSD (On-Screen Display) text
+                if (osd) {
+                    osd.textContent = `MODE: ${targetMode.name}`;
+                    osd.style.color = targetMode.labelColor;
+                    osd.style.textShadow = `0 0 6px ${targetMode.labelColor}`;
+                    osd.classList.add('visible');
+                }
+            }, 250);
+            
+            // 3. Recover screen from glitch
+            setTimeout(() => {
+                if (staticOverlay) {
+                    staticOverlay.style.opacity = '0';
+                }
+                if (oledPhoto) {
+                    oledPhoto.style.opacity = targetMode.name === 'COLOUR' ? '1' : '0.92';
+                }
+                oled.classList.remove('oled-glitch');
+            }, 550);
+            
+            // 4. Hide OSD after a delay
+            setTimeout(() => {
+                if (osd && osd.textContent.includes(targetMode.name)) {
+                    osd.classList.remove('visible');
+                }
+            }, 1800);
+        }
+
+        // Local Monitor Reset (resets only the display, not the whole page)
         function triggerMonitorReset() {
             const oled = document.querySelector('.oled-display');
             if (oled) {
                 oled.classList.add('oled-glitch');
                 const oledPhoto = oled.querySelector('.oled-photo');
                 const staticOverlay = oled.querySelector('.crt-static-overlay');
+                const osd = oled.querySelector('.screen-mode-osd');
                 
                 // Stage 1: Display color bars at full opacity, shake screen, hide photo
                 if (staticOverlay) {
@@ -983,25 +1048,47 @@
                         staticOverlay.style.background = 'repeating-radial-gradient(circle, #eff6ff, #000 2px, #eff6ff 4px)';
                     }
                     oled.classList.remove('oled-glitch');
+                    
+                    // Reset mode class to default mode-green
+                    if (oledPhoto) {
+                        monitorModes.forEach(m => oledPhoto.classList.remove(m.className));
+                        oledPhoto.classList.add('mode-green');
+                    }
+                    currentMonitorModeIdx = 0; // back to green
+                    
+                    if (osd) {
+                        osd.textContent = 'SYSTEM RESET';
+                        osd.style.color = '#4ade80';
+                        osd.style.textShadow = '0 0 6px #4ade80';
+                        osd.classList.add('visible');
+                    }
                 }, 500);
 
-                // Stage 3: Fade static out, sweep picture back in with high contrast reconstruction
+                // Stage 3: Fade static out, sweep picture back in
                 setTimeout(() => {
                     if (staticOverlay) {
                         staticOverlay.style.opacity = '0';
                     }
                     if (oledPhoto) {
-                        oledPhoto.style.opacity = '1';
-                        oledPhoto.style.filter = 'grayscale(100%) contrast(3) brightness(1.8)';
+                        oledPhoto.style.opacity = '0.92';
+                        // Sweep filter
+                        oledPhoto.style.filter = 'grayscale(100%) contrast(3) brightness(1.8) sepia(100%) hue-rotate(85deg) saturate(1000%)';
                     }
                 }, 900);
 
-                // Stage 4: Settle back to stable monochrome I2C cyan pixels
+                // Stage 4: Settle back to stable green phosphor
                 setTimeout(() => {
                     if (oledPhoto) {
-                        oledPhoto.style.filter = ''; // returns to CSS default filter
+                        oledPhoto.style.filter = ''; // returns to class default
                     }
                 }, 1400);
+                
+                // Hide OSD
+                setTimeout(() => {
+                    if (osd && osd.textContent === 'SYSTEM RESET') {
+                        osd.classList.remove('visible');
+                    }
+                }, 1800);
             }
         }
 
@@ -1046,83 +1133,127 @@
         }
 
         // Data movement on scroll - sets page-level scroll-y and per-section progress
+        // Throttled scroll handler using requestAnimationFrame for better performance
+        let ticking = false;
         document.addEventListener('scroll', function() {
-            const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-            document.documentElement.style.setProperty('--scroll-y', scrollPosition + 'px');
+            if (!ticking) {
+                window.requestAnimationFrame(function() {
+                    const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+                    document.documentElement.style.setProperty('--scroll-y', scrollPosition + 'px');
 
-            // Update floating LCD progress meter
-            const totalScrollable = document.documentElement.scrollHeight - window.innerHeight;
-            const scrollPct = totalScrollable > 0 ? Math.round((scrollPosition / totalScrollable) * 100) : 0;
-            const lcdScrollVal = document.getElementById('lcd-scroll');
-            if (lcdScrollVal) {
-                lcdScrollVal.textContent = String(scrollPct).padStart(2, '0');
+                    // Update floating LCD progress meter
+                    const totalScrollable = document.documentElement.scrollHeight - window.innerHeight;
+                    const scrollPct = totalScrollable > 0 ? Math.round((scrollPosition / totalScrollable) * 100) : 0;
+                    const lcdScrollVal = document.getElementById('lcd-scroll');
+                    if (lcdScrollVal) {
+                        lcdScrollVal.textContent = String(scrollPct).padStart(2, '0');
+                    }
+
+                    const lcdTemp = document.getElementById('lcd-temp');
+                    if (lcdTemp) {
+                        const tempVal = (24.8 + Math.sin(scrollPosition / 350) * 0.7).toFixed(1);
+                        lcdTemp.textContent = tempVal;
+                    }
+
+                    const sections = document.querySelectorAll('.section');
+                    sections.forEach((section) => {
+                        const sectionTop = section.offsetTop;
+                        const sectionHeight = section.offsetHeight;
+
+                        // Triggers pulse exactly when section passes viewport center
+                        const scrollProgress = (scrollPosition - sectionTop + window.innerHeight / 1.5) / sectionHeight;
+
+                        if (scrollProgress > 0 && scrollProgress < 1) {
+                            section.style.setProperty('--scroll-progress', scrollProgress);
+                        } else {
+                            section.style.removeProperty('--scroll-progress');
+                        }
+                    });
+
+                    ticking = false;
+                });
+                ticking = true;
             }
-
-            const lcdTemp = document.getElementById('lcd-temp');
-            if (lcdTemp) {
-                const tempVal = (24.8 + Math.sin(scrollPosition / 350) * 0.7).toFixed(1);
-                lcdTemp.textContent = tempVal;
-            }
-
-            const sections = document.querySelectorAll('.section');
-            sections.forEach((section) => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-                
-                // Triggers pulse exactly when section passes viewport center
-                const scrollProgress = (scrollPosition - sectionTop + window.innerHeight / 1.5) / sectionHeight;
-
-                if (scrollProgress > 0 && scrollProgress < 1) {
-                    section.style.setProperty('--scroll-progress', scrollProgress);
-                } else {
-                    section.style.removeProperty('--scroll-progress');
-                }
-            });
         });
 
         // Background power hiccup monitoring loop (loose breadboard jumper wire simulation)
+        let hiccupInterval = null;
+        let cachedCards = null;
+
+        function updateCachedCards() {
+            cachedCards = document.querySelectorAll('.project-card, .spotlight-card, .skill-group, .m2-module');
+        }
+
         function startPowerHiccups() {
-            setInterval(() => {
+            // Clear any existing interval
+            if (hiccupInterval) {
+                clearInterval(hiccupInterval);
+            }
+
+            // Initial cache
+            updateCachedCards();
+
+            // Set up interval for power hiccups
+            hiccupInterval = setInterval(() => {
                 // Only trigger if the overlay is hidden (system is running)
                 const overlay = document.getElementById('power-on-overlay');
                 if (overlay && overlay.style.display !== 'none') return;
-                
+
                 // 35% chance of hiccup every 14 seconds
                 if (Math.random() > 0.35) return;
-                
-                const cards = document.querySelectorAll('.project-card, .spotlight-card, .skill-group, .m2-module');
-                if (cards.length === 0) return;
-                
+
+                if (!cachedCards || cachedCards.length === 0) return;
+
                 // Pick a random card component
-                const randomCard = cards[Math.floor(Math.random() * cards.length)];
-                
+                const randomIndex = Math.floor(Math.random() * cachedCards.length);
+                const randomCard = cachedCards[randomIndex];
+
                 // Trigger power hiccup: lose VCC, shake, and scramble logic registers
                 randomCard.classList.remove('powered-on');
                 randomCard.classList.add('short-circuit-active');
-                
+
                 const texts = randomCard.querySelectorAll('h3, p, span, strong, a, .m2-title, .m2-desc, .project-desc');
                 const originalTexts = [];
                 texts.forEach((el, idx) => {
                     originalTexts[idx] = el.textContent;
                     el.textContent = scrambleText(el.textContent);
                 });
-                
+
                 // 40% chance the main OLED monitor also flickers in sympathy with the voltage drop
                 const oled = document.querySelector('.oled-display');
                 const triggerOled = (Math.random() > 0.6);
                 if (triggerOled && oled) oled.classList.add('oled-glitch');
-                
+
                 // Auto-recover after 850ms (VCC power rail settles back to 5V)
                 setTimeout(() => {
                     randomCard.classList.remove('short-circuit-active');
                     randomCard.classList.add('powered-on');
                     if (triggerOled && oled) oled.classList.remove('oled-glitch');
-                    
+
                     texts.forEach((el, idx) => {
                         el.textContent = originalTexts[idx];
                     });
                 }, 850);
             }, 14000); // Check power stability every 14 seconds
+
+            // Update card cache when DOM might have changed (though unlikely in this app)
+            document.addEventListener('DOMContentLoaded', updateCachedCards);
+        }
+
+        // Pause power hiccups when page is hidden to save performance
+        if ('hidden' in document) {
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    // Pause the interval when page is hidden
+                    if (hiccupInterval) {
+                        clearInterval(hiccupInterval);
+                        hiccupInterval = null;
+                    }
+                } else {
+                    // Resume when page becomes visible again
+                    startPowerHiccups();
+                }
+            });
         }
     </script>
 

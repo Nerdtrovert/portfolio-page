@@ -2,14 +2,37 @@
     --bg: #f6f4ee;
     --card: #faf8f5;
     --card-border: #2a323d;
-    --text: #2a323d;
-    --muted: #5c6775;
+    --text: #1e293b; /* sharper dark slate */
+    --muted: #475569; /* higher contrast slate gray */
     --accent: #c2410c; /* red pen accent */
     --secondary: #2563eb; /* ballpoint blue ink accent */
     --shadow: 4px 4px 0px #2a323d;
     --radius: 5px 9px 5px 11px / 8px 6px 9px 6px; /* organic hand-drawn edges */
     --transition: all .24s cubic-bezier(.4, 0, .2, 1);
     --power-on-color: rgba(194, 65, 12, 0.85);
+
+    /* Spacing scale */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 16px;
+    --space-4: 24px;
+    --space-5: 32px;
+
+    /* Animation timing */
+    --duration-fast: 150ms;
+    --duration-normal: 300ms;
+    --duration-slow: 500ms;
+    --duration-complex: 800ms;
+
+    /* Easing functions */
+    --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+    --ease-out: cubic-bezier(0, 0, .2, 1);
+    --ease-in: cubic-bezier(.4, 0, 1, 1);
+
+    /* Border widths */
+    --border-width-thin: 1px;
+    --border-width-medium: 2px;
+    --border-width-thick: 3px;
 }
 
 * {
@@ -26,12 +49,61 @@ h1, h2, h3, h4, h5, h6,
     font-family: 'Share Tech Mono', monospace !important;
 }
 
+/* Utility Classes - extracted patterns for reuse */
+
+/* Transition utilities */
+.transition-smooth { transition: var(--transition); }
+.transition-fast { transition: all var(--duration-fast) var(--ease-in-out); }
+
+/* Shadow utilities */
+.shadow-sm { box-shadow: 2px 2px 0px var(--card-border); }
+.shadow-md { box-shadow: var(--shadow); }
+.shadow-lg { box-shadow: 6px 6px 0px var(--card-border); }
+
+/* Border utilities */
+.border-card { border: 2px solid var(--card-border); }
+.border-accent { border: 2px solid var(--accent); }
+.border-thin { border-width: var(--border-width-thin); }
+.border-medium { border-width: var(--border-width-medium); }
+.border-thick { border-width: var(--border-width-thick); }
+
+/* Radius utilities */
+.radius-organic { border-radius: var(--radius); }
+.radius-sm { border-radius: 4px; }
+.radius-lg { border-radius: 8px; }
+.radius-pill { border-radius: 999px; }
+
+/* Power state utilities */
+.powered-on {
+    opacity: 1;
+    background-color: var(--card);
+    border-color: var(--card-border);
+    box-shadow: var(--shadow), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--card-border);
+}
+.short-circuit-active {
+    animation: shake 0.12s infinite !important;
+    background-color: #fef08a !important;
+    border-color: #dc2626 !important;
+    box-shadow: 2px 2px 0px #dc2626 !important;
+}
+
+/* Hover utilities */
+.hover-lift {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--card-border);
+}
+
+/* Display utilities */
+.inline-flex { display: inline-flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; justify-content: space-between; }
+
 .lcd-boot-screen, .floating-lcd-meter, .oled-display, .cpu-markings {
     font-family: 'VT323', monospace !important;
 }
 
 html {
-    font-size: 86%;
+    font-size: 74.8%; /* scaled up by 10% all over */
     scroll-behavior: smooth;
     scroll-padding-top: 4rem;
     overflow-x: hidden;
@@ -103,6 +175,21 @@ footer,
 
 @keyframes blink {
     to { visibility: hidden; }
+}
+
+/* Animation performance optimizations */
+.animated-element {
+    will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+    .oled-glitch { animation: none !important; }
+    .short-circuit-active { animation: none !important; }
+    .powered-on { transition: none !important; }
 }
 
 .boot-progress-bar {
@@ -185,8 +272,7 @@ footer,
 
 .cpu-socket:hover {
     border-color: var(--accent);
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px var(--card-border);
+    @apply hover-lift;
 }
 
 .cpu-pin1-indicator {
@@ -285,6 +371,25 @@ a {
     box-shadow: var(--shadow);
 }
 
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 32px;
+    width: 32px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 2px solid var(--card-border);
+}
+
+.logo-text {
+    font-weight: 700;
+}
+
 .nav-links {
     display: flex;
     align-items: center;
@@ -312,7 +417,7 @@ a {
     width: 24px;
     height: 2px;
     background: var(--text);
-    transition: var(--transition);
+    @apply transition-smooth;
 }
 
 /* HERO */
@@ -345,7 +450,7 @@ a {
     height: 100%;
     pointer-events: none;
     z-index: 1;
-    opacity: 0.75;
+    opacity: 0.45; /* lowered to prevent text contrast competition */
 }
 
 .availability-badge {
@@ -367,16 +472,17 @@ a {
 }
 
 .hero h1 {
-    font-size: clamp(2.7rem, 5.6vw, 4.8rem);
-    line-height: 1.03;
-    letter-spacing: -2px;
-    margin-bottom: 1rem;
+    font-size: clamp(2.5rem, 5.2vw, 4.4rem); /* slightly scaled down to avoid crampiness */
+    line-height: 1.15; /* cleaner spacing */
+    letter-spacing: -0.5px; /* less compressed letter spacing */
+    margin-bottom: 1.2rem;
     font-family: "Space Grotesk", sans-serif;
 }
 
 .hero-description {
     color: var(--muted);
     font-size: 1.05rem;
+    line-height: 1.65; /* more comfortable reading line-height */
     max-width: 620px;
     margin-bottom: 1.7rem;
 }
@@ -425,102 +531,57 @@ a {
     position: relative;
 }
 
-/* SSD1306 OLED DISPLAY PANEL MODULE (Scaled up 20% to 332px) */
+/* SSD1306 OLED DISPLAY PANEL MODULE (Redesigned as Retro Vintage CRT Monitor) */
 .oled-display {
     position: relative;
-    padding: 24px 14px 14px 14px;
-    background: #1d4ed8; /* Blue PCB Board */
-    border: 3.5px solid var(--card-border);
-    border-radius: 6px;
-    box-shadow: var(--shadow);
-    width: 332px;
+    width: 320px;
     max-width: 100%;
     margin: 0 auto;
     z-index: 2;
     transition: var(--transition);
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    /* Inner double line trace around PCB */
-    box-shadow: var(--shadow), inset 0 0 0 2px #1d4ed8, inset 0 0 0 3.5px #93c5fd;
+    gap: 12px;
 }
 
 .oled-display:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px var(--card-border), inset 0 0 0 2px #1d4ed8, inset 0 0 0 3.5px #93c5fd;
 }
 
-/* 4 I2C Gold Pinheaders at the top */
-.oled-pcb-header {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    position: absolute;
-    top: 4px;
-    left: 20px;
-    right: 20px;
-    height: 16px;
-}
-
-.oled-pin {
-    width: 7px;
-    height: 7px;
-    background: #f59e0b; /* Gold solder joint */
-    border-radius: 50%;
-    border: 1px solid var(--card-border);
-    position: relative;
-}
-
-.oled-pin::after {
-    content: "";
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: #000; /* pin hole */
-    border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.pin-lbl {
-    position: absolute;
-    top: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.44rem;
-    font-weight: 700;
-    color: #eff6ff;
-    letter-spacing: 0.2px;
-}
-
-/* The screen frame bezel (usually black on SSD1306 panels) */
-.oled-screen-frame {
-    position: relative;
-    background: #000;
-    border: 2.5px solid var(--card-border);
-    border-radius: 4px;
-    padding: 4px;
-    aspect-ratio: 128 / 64; /* 128x64 display proportion */
-    overflow: hidden;
-    box-shadow: inset 0 0 8px rgba(0,0,0,0.85);
-}
-
-.oled-screen-glass {
+.retro-monitor-wrapper {
     position: relative;
     width: 100%;
+    aspect-ratio: 699 / 746;
+}
+
+.retro-monitor-casing {
+    width: 100%;
     height: 100%;
-    border-radius: 2px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(4px 4px 0px var(--card-border));
+}
+
+.retro-monitor-wrapper .oled-screen-glass {
+    position: absolute;
+    left: 11.4%;
+    top: 21.7%;
+    width: 76.7%;
+    height: 55.1%;
+    border-radius: 12% / 15%;
     overflow: hidden;
+    background: #000;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .oled-photo {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* Cyan/Blue monochrome OLED pixel glow filter */
-    filter: grayscale(100%) brightness(1.05) contrast(1.4) sepia(100%) hue-rotate(185deg) saturate(500%);
-    opacity: 0.95;
+    /* Retro green phosphorous CRT glow filter */
+    filter: grayscale(100%) brightness(1.15) contrast(1.5) sepia(100%) hue-rotate(85deg) saturate(600%);
+    opacity: 0.92;
     display: block;
     transition: transform 0.6s ease;
 }
@@ -529,14 +590,66 @@ a {
     transform: scale(1.06);
 }
 
-/* PCB Footer & Mt Holes */
+/* On-Screen Display (OSD) for monitor modes */
+.screen-mode-osd {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: 'VT323', monospace;
+    font-size: 1.1rem;
+    color: #4ade80;
+    text-shadow: 0 0 6px #4ade80;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 2px 6px;
+    border-radius: 3px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 5;
+    letter-spacing: 0.5px;
+}
+
+.screen-mode-osd.visible {
+    opacity: 1;
+}
+
+/* Display Mode Filters */
+.oled-photo.mode-green {
+    filter: grayscale(100%) brightness(1.15) contrast(1.5) sepia(100%) hue-rotate(85deg) saturate(600%);
+}
+
+.oled-photo.mode-negative {
+    filter: invert(100%) contrast(1.25) brightness(1.1) grayscale(10%) hue-rotate(180deg);
+}
+
+.oled-photo.mode-color {
+    filter: none;
+    opacity: 1;
+}
+
+.oled-photo.mode-artist {
+    /* Retro future amber glow */
+    filter: grayscale(100%) contrast(2.2) brightness(1.2) sepia(100%) hue-rotate(15deg) saturate(800%);
+}
+
+.oled-photo.mode-bw {
+    filter: grayscale(100%) contrast(1.6) brightness(1.1);
+}
+
+/* Footer & Mt Holes */
 .oled-pcb-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 0.58rem;
-    color: #eff6ff;
+    color: var(--text);
     padding: 0 4px;
+}
+
+.oled-display .pcb-tactile-switch {
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    color: var(--text);
 }
 
 .oled-info {
@@ -663,8 +776,7 @@ a {
 
 .m2-module:hover {
     border-color: var(--accent);
-    box-shadow: 6px 6px 0px var(--card-border);
-    transform: translate(-2px, -2px);
+    @apply hover-lift;
 }
 
 .m2-connector {
@@ -720,7 +832,9 @@ a {
 .m2-sticker {
     display: flex;
     flex-direction: column;
-    width: calc(100% - 24px); /* Leave room for screw */
+    width: 100%;
+    padding-right: 64px; /* Leave room for screw and test pad */
+    box-sizing: border-box;
     position: relative;
     z-index: 2;
 }
@@ -750,6 +864,20 @@ a {
     font-size: 0.85rem;
     color: var(--muted);
     line-height: 1.2;
+}
+
+.margin-pencil-note {
+    font-family: 'Courier Prime', Courier, monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    opacity: 0.7;
+    margin-top: 12px;
+    padding-left: 8px;
+    border-left: 2px solid var(--accent);
+    transform: rotate(-1deg); /* slight hand-drawn annotation tilt */
+    transform-origin: left center;
+    user-select: none;
+    pointer-events: none;
 }
 
 /* Page shell vertical bus lines (Desktop only) */
@@ -931,8 +1059,10 @@ a {
 }
 
 .project-card:hover {
-    transform: translate(-2px, -2px);
+    @apply hover-lift;
     box-shadow: 6px 6px 0px var(--card-border), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--card-border);
+    background-color: var(--card);
+    border-color: var(--card-border);
 }
 
 .project-card:hover::after {
@@ -948,7 +1078,9 @@ a {
     box-shadow: 4px 4px 0px var(--accent), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--accent);
 }
 .featured-project.powered-on:hover {
+    @apply hover-lift;
     box-shadow: 6px 6px 0px var(--accent), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--accent);
+    border-color: var(--accent);
 }
 
 /* 2. SPOTLIGHT / ABOUT CARDS - Integrated Circuit (IC) Package style */
@@ -1010,8 +1142,10 @@ a {
 }
 
 .spotlight-card:hover {
-    transform: translate(-2px, -2px);
+    @apply hover-lift;
     box-shadow: 6px 6px 0px var(--card-border), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--card-border);
+    background-color: var(--card);
+    border-color: var(--card-border);
 }
 
 .spotlight-card:hover::before,
@@ -1060,8 +1194,10 @@ a {
 }
 
 .skill-group:hover {
-    transform: translate(-2px, -2px);
+    @apply hover-lift;
     box-shadow: 6px 6px 0px var(--card-border), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--card-border);
+    background-color: var(--card);
+    border-color: var(--card-border);
 }
 
 .skill-group:hover::after {
@@ -1351,10 +1487,9 @@ a {
 }
 
 .contact-card:hover {
-    transform: translate(-2px, -2px);
+    @apply hover-lift;
     border-color: var(--card-border);
     border-bottom-color: var(--accent);
-    box-shadow: 6px 6px 0px var(--card-border);
 }
 
 .contact-card:hover::before {
