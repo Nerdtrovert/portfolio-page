@@ -109,6 +109,92 @@ html {
     overflow-x: hidden;
 }
 
+/* Fullscreen Glitch Overlay */
+#fullscreen-glitch-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000; /* above everything, including BIOS overlay */
+    pointer-events: none;
+    opacity: 0;
+    background: transparent;
+}
+
+body.global-glitch-active #fullscreen-glitch-overlay {
+    opacity: 1;
+    animation: fullscreenGlitchAnim 0.25s linear forwards;
+}
+
+body.global-glitch-active .page-shell,
+body.global-glitch-active #power-on-overlay {
+    animation: bodyShake 0.25s steps(2) infinite;
+}
+
+@keyframes bodyShake {
+    0% { transform: translate(3px, 2px) skewX(1deg); }
+    10% { transform: translate(-2px, -3px) skewX(-2deg); }
+    20% { transform: translate(-5px, 0px) skewX(3deg); }
+    30% { transform: translate(0px, 4px) skewX(-1deg); }
+    40% { transform: translate(2px, -2px) skewX(2deg); }
+    50% { transform: translate(-2px, 3px) skewX(-3deg); }
+    60% { transform: translate(-4px, 2px) skewX(1deg); }
+    70% { transform: translate(3px, 2px) skewX(-2deg); }
+    80% { transform: translate(-2px, -2px) skewX(3deg); }
+    90% { transform: translate(3px, 3px) skewX(-1deg); }
+    100% { transform: translate(2px, -3px) skewX(0deg); }
+}
+
+@keyframes fullscreenGlitchAnim {
+    0% {
+        background: repeating-linear-gradient(
+            0deg,
+            rgba(74, 222, 128, 0.3),
+            rgba(74, 222, 128, 0.3) 2px,
+            transparent 2px,
+            transparent 4px
+        ), rgba(0, 0, 0, 0.8);
+        clip-path: inset(10% 0 85% 0);
+    }
+    15% {
+        background: rgba(239, 68, 68, 0.4);
+        clip-path: inset(80% 0 5% 0);
+    }
+    30% {
+        background: repeating-radial-gradient(circle, #4ade80, #000 3px, #4ade80 6px);
+        opacity: 0.9;
+        clip-path: inset(35% 0 55% 0);
+    }
+    45% {
+        background: rgba(37, 99, 235, 0.5);
+        clip-path: inset(5% 0 90% 0);
+    }
+    60% {
+        background: rgba(0, 0, 0, 0.95);
+        clip-path: inset(0 0 0 0);
+    }
+    75% {
+        background: repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.25),
+            rgba(255, 255, 255, 0.25) 3px,
+            transparent 3px,
+            transparent 6px
+        );
+        clip-path: inset(50% 0 10% 0);
+    }
+    90% {
+        background: rgba(239, 68, 68, 0.5);
+        clip-path: inset(15% 0 75% 0);
+    }
+    100% {
+        background: transparent;
+        clip-path: inset(0 0 0 0);
+        opacity: 0;
+    }
+}
+
 /* Power on overlay styled as a green character LCD screen */
 #power-on-overlay {
     position: fixed;

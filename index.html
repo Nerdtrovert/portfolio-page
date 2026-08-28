@@ -10,17 +10,18 @@
     <meta property="og:title" content="Prajwal Navada G P | Software Engineer | Systems & Embedded Developer" />
     <meta property="og:description"
         content="Software Engineer | Systems & Embedded Developer building distributed systems, embedded applications, intelligent edge systems, and scalable software." />
-    <meta property="og:image" content="profile.jpg" />
+    <meta property="og:image" content="images/profile.jpg" />
     <meta property="og:type" content="website" />
 
     <link rel="stylesheet" href="styles.css" />
-    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
     <link
         href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Share+Tech+Mono&family=VT323&display=swap"
         rel="stylesheet" />
 </head>
 
 <body class="boot-hidden">
+    <div id="fullscreen-glitch-overlay"></div>
     <div id="power-on-overlay">
         <div class="lcd-boot-screen">
             <div class="lcd-line-1">> PN-BIOS V3.00</div>
@@ -33,7 +34,7 @@
         <!-- NAVBAR -->
         <nav class="navbar">
             <a href="#home" class="logo">
-                <img src="logo.png" class="logo-img" alt="Logo" />
+                <img src="images/logo.png" class="logo-img" alt="Logo" />
                 <span class="logo-text">Prajwal Navada G P</span>
             </a>
 
@@ -77,7 +78,7 @@
                 <div class="hero-actions">
                     <a href="#projects" class="btn btn-primary">View Projects</a>
                     <a href="Prajwal_Navada_Resume.pdf" class="btn btn-secondary" target="_blank" rel="noreferrer">
-                        Download Resume
+                        View Resume
                     </a>
                 </div>
             </div>
@@ -88,12 +89,12 @@
                     <!-- Retro Vintage CRT Monitor -->
                     <div class="oled-display cpu-socket">
                         <div class="retro-monitor-wrapper">
-                            <img src="retro_monitor.png" alt="Retro Monitor" class="retro-monitor-casing" />
+                            <img src="images/retro_monitor.png" alt="Retro Monitor" class="retro-monitor-casing" />
                             <div class="oled-screen-glass">
                                 <div class="screen-mode-osd">MODE: CRT-GREEN</div>
                                 <div class="crt-scanlines"></div>
                                 <div class="crt-static-overlay"></div>
-                                <img src="profile.jpg" alt="Prajwal Navada G P" class="oled-photo mode-green" loading="eager" />
+                                <img src="images/profile.jpg" alt="Prajwal Navada G P" class="oled-photo mode-green" loading="eager" />
                             </div>
                         </div>
                         <div class="oled-pcb-footer">
@@ -253,6 +254,25 @@
                 <p class="section-tag">Projects</p>
                 <h2>Systems, software, and embedded solutions built from idea to deployment.</h2>
                    <div class="project-grid">
+                
+                <!-- 1. DegradeWatch -->
+                <article class="project-card featured-project">
+                    <div class="project-topline">
+                        <span class="project-badge">Featured</span>
+                        <span class="project-stack">FastAPI · PostgreSQL · Razorpay API · LLM</span>
+                    </div>
+                    <h3>DegradeWatch — Payment Incident Response</h3>
+                    <p class="project-desc">
+                        An automated payment-incident response system that detects statistically significant degradation, evaluates incidents using confidence-aware decision logic, and triggers recovery actions automatically when confidence is high. Low-confidence incidents are routed for human approval, while customer-caused or insignificant degradation is blocked from unnecessary intervention.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/nerdtrovert/degrade-watch" target="_blank" rel="noreferrer">View on GitHub →</a>
+                    </div>
+                    <span class="silkscreen-label">PRJ-DGRD-WTCH-01</span>
+                    <div class="test-pad" >TP_DGRD</div>
+                </article>
+
+                <!-- 2. Mini-Redis -->
                 <article class="project-card featured-project">
                     <div class="project-topline">
                         <span class="project-badge">Featured</span>
@@ -260,31 +280,16 @@
                     </div>
                     <h3>Mini-Redis — In-Memory Key-Value Store</h3>
                     <p class="project-desc">
-                        I built a simplified key-value server in C++17 over raw TCP sockets. The main goal was to understand storage serialization, crash recovery (custom SAVE/LOAD persistence), and how database servers handle commands concurrently without third-party frameworks.
+                        A simplified key-value server in C++17 over raw TCP sockets. I built the storage, persistence, command handling, and concurrency layers from scratch, including custom SAVE/LOAD persistence and crash-recovery handling.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/mini-redis" target="_blank" rel="noreferrer">View on GitHub →</a>
                     </div>
-                    <span class="silkscreen-label">PRJ-MN-REDIS-01</span>
+                    <span class="silkscreen-label">PRJ-MN-REDIS-02</span>
                     <div class="test-pad" >TP_REDIS</div>
                 </article>
- 
-                <article class="project-card featured-project">
-                    <div class="project-topline">
-                        <span class="project-badge">Featured</span>
-                        <span class="project-stack">C · Linux · POSIX · Process Management</span>
-                    </div>
-                    <h3>Mini Shell — Unix-Like Shell</h3>
-                    <p class="project-desc">
-                        A custom Unix shell written in C. It handles process creation (fork), execution (execvp), redirection (<, >), and multi-stage pipe cascades (|). Building this taught me exactly how Linux handles file descriptors and job isolation.
-                    </p>
-                    <div class="project-links">
-                        <a href="https://github.com/Nerdtrovert/mini-shell" target="_blank" rel="noreferrer">View on GitHub →</a>
-                    </div>
-                    <span class="silkscreen-label">PRJ-MN-SHELL-02</span>
-                    <div class="test-pad" >TP_SHELL</div>
-                </article>
- 
+
+                <!-- 3. Mini-HTTP -->
                 <article class="project-card featured-project">
                     <div class="project-topline">
                         <span class="project-badge">Featured</span>
@@ -292,7 +297,7 @@
                     </div>
                     <h3>Mini-HTTP — Concurrent HTTP Server</h3>
                     <p class="project-desc">
-                        A concurrent HTTP/1.1 server written in C using select() for non-blocking I/O multiplexing. It handles request parsing, persistent keep-alive connections, and serves static files without spawning a thread per client. I built it incrementally to understand event loops and partial TCP reads.
+                        A concurrent HTTP/1.1 server written in C using select() for non-blocking I/O multiplexing. It handles HTTP request parsing, persistent keep-alive connections, static file serving, and partial TCP reads without a thread per client. Built incrementally from blocking I/O toward event-driven networking.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/http-server" target="_blank" rel="noreferrer">View on GitHub →</a>
@@ -300,7 +305,25 @@
                     <span class="silkscreen-label">PRJ-MN-HTTP-03</span>
                     <div class="test-pad" >TP_HTTP</div>
                 </article>
- 
+
+                <!-- 4. Mini Shell -->
+                <article class="project-card featured-project">
+                    <div class="project-topline">
+                        <span class="project-badge">Featured</span>
+                        <span class="project-stack">C · Linux · POSIX · Process Management</span>
+                    </div>
+                    <h3>Mini Shell — Unix-Like Shell</h3>
+                    <p class="project-desc">
+                        A custom Unix shell written in C. It handles process creation (fork), execution (execvp), redirection (<, >), and multi-stage pipe cascades (|). It gave me hands-on experience with Linux process management, file descriptors, and job isolation.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/Nerdtrovert/mini-shell" target="_blank" rel="noreferrer">View on GitHub →</a>
+                    </div>
+                    <span class="silkscreen-label">PRJ-MN-SHELL-04</span>
+                    <div class="test-pad" >TP_SHELL</div>
+                </article>
+
+                <!-- 5. EdgeAI-Predict -->
                 <article class="project-card featured-project">
                     <div class="project-topline">
                         <span class="project-badge">Featured</span>
@@ -308,18 +331,53 @@
                     </div>
                     <h3>EdgeAI-Predict — TinyML Predictive Maintenance</h3>
                     <p class="project-desc">
-                        A TinyML predictive maintenance pipeline deployed on an ESP32. It captures raw vibration sensor data, runs anomaly detection models directly on-device, and reports warnings via MQTT. Built to explore low-power edge compute limitations.
+                        A TinyML predictive-maintenance pipeline deployed on an ESP32. It captures raw vibration data, runs anomaly detection directly on-device, and reports warnings via MQTT. Built to explore low-power edge-compute and on-device inference constraints.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/esp32-predictive-maintenance" target="_blank" rel="noreferrer">GitHub →</a>
                     </div>
-                    <span class="silkscreen-label">PRJ-EDGE-AI-04</span>
+                    <span class="silkscreen-label">PRJ-EDGE-AI-05</span>
                     <div class="test-pad" >TP_EDGE</div>
                 </article>
 
-                <article class="project-card featured-project">
+                <!-- 6. Base -->
+                <article class="project-card">
                     <div class="project-topline">
-                        <span class="project-badge">Featured</span>
+                        <span class="project-stack">React · IndexedDB · PWA</span>
+                    </div>
+                    <h3>Base — Local-First Student Workspace</h3>
+                    <p class="project-desc">
+                        An offline-first student workspace running entirely in the browser with IndexedDB. It uses user-owned local storage rather than a centralized backend, keeping notes and task boards available without server connectivity.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/Nerdtrovert/base" target="_blank" rel="noreferrer">GitHub →</a>
+                        <a href="https://base-workspace.onrender.com" target="_blank" rel="noreferrer">Live Demo →</a>
+                    </div>
+                    <span class="silkscreen-label">PRJ-BASE-WRK-06</span>
+                    <div class="test-pad" >TP_BASE</div>
+                </article>
+
+                <!-- 7. QuizLive -->
+                <article class="project-card">
+                    <div class="project-topline">
+                        <span class="project-badge">Real-Time</span>
+                        <span class="project-stack">React · Socket.IO · MySQL · JWT</span>
+                    </div>
+                    <h3>QuizLive — Multiplayer Quiz Platform</h3>
+                    <p class="project-desc">
+                        A real-time multiplayer quiz game using Socket.IO for sub-100ms synchronization. It features anti-cheat checks on the server-side, JWT authentication, and MySQL database modeling.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/Nerdtrovert/quiz-platform" target="_blank" rel="noreferrer">GitHub →</a>
+                        <a href="https://qurio-nhol.onrender.com/" target="_blank" rel="noreferrer">Live Demo →</a>
+                    </div>
+                    <span class="silkscreen-label">PRJ-QUIZ-LIVE-07</span>
+                    <div class="test-pad" >TP_QUIZ</div>
+                </article>
+
+                <!-- 8. Auditorium Booking System -->
+                <article class="project-card">
+                    <div class="project-topline">
                         <span class="project-stack">React · Node.js · MySQL · Firebase · PWA</span>
                     </div>
                     <h3>Auditorium Booking System</h3>
@@ -329,41 +387,8 @@
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/multimedia-hall" target="_blank" rel="noreferrer">GitHub →</a>
                     </div>
-                    <span class="silkscreen-label">PRJ-AUDIT-SYS-05</span>
+                    <span class="silkscreen-label">PRJ-AUDIT-SYS-08</span>
                     <div class="test-pad" >TP_HALL</div>
-                </article>
- 
-                <article class="project-card featured-project">
-                    <div class="project-topline">
-                        <span class="project-stack">React · IndexedDB · PWA</span>
-                    </div>
-                    <h3>Base — Local-First Student Workspace</h3>
-                    <p class="project-desc">
-                        An offline-first student organizer running entirely inside the browser's IndexedDB database. It syncs data through user-owned storage rather than centralized servers. I built it to keep my notes and task boards fast, private, and independent of external server downtimes.
-                    </p>
-                    <div class="project-links">
-                        <a href="https://github.com/Nerdtrovert/base" target="_blank" rel="noreferrer">GitHub →</a>
-                        <a href="https://base-workspace.onrender.com" target="_blank" rel="noreferrer">Live Demo →</a>
-                    </div>
-                    <span class="silkscreen-label">PRJ-BASE-WRK-06</span>
-                    <div class="test-pad" >TP_BASE</div>
-                </article>
- 
-                <article class="project-card">
-                    <div class="project-topline">
-                        <span class="project-badge">Real-Time</span>
-                        <span class="project-stack">React · Socket.IO · MySQL · JWT</span>
-                    </div>
-                    <h3>QuizLive — Multiplayer Quiz Platform</h3>
-                    <p class="project-desc">
-                        A real-time multiplayer quiz game using Socket.IO for sub-100ms synchronization. It features anti-cheat checks on the server-side, JWT authentication, and MySQL database modeling for user score tracking.
-                    </p>
-                    <div class="project-links">
-                        <a href="https://github.com/Nerdtrovert/quiz-platform" target="_blank" rel="noreferrer">GitHub →</a>
-                        <a href="https://qurio-nhol.onrender.com/" target="_blank" rel="noreferrer">Live Demo →</a>
-                    </div>
-                    <span class="silkscreen-label">PRJ-QUIZ-LIVE-07</span>
-                    <div class="test-pad" >TP_QUIZ</div>
                 </article>
 
             </div>
@@ -558,11 +583,11 @@
         if (powerOnOverlay && lcdLine1 && lcdLine2) {
             const phases = [
                 { l1: "> POWER: SUCCESSFUL", l2: "> INITIALIZING...", delay: 50 },
-                { l1: "> CONNECTING BUS..", l2: "> WIRES: ROUTING", delay: 500 },
-                { l1: "> CONNECTED TO HOST", l2: "> RX_DATA: 4096B..", delay: 1000 },
-                { l1: "> DECOMPRESSING DATA", l2: "> DATA PACKETS OK", delay: 1500 },
-                { l1: "> ROUTING SCHEMATIC", l2: "> TRACES: ENABLING", delay: 2000 },
-                { l1: "> CORES ENABLED: 4/4", l2: "> BOOT COMPLETED!", delay: 2700 }
+                { l1: "> CONNECTING BUS..", l2: "> WIRES: ROUTING", delay: 450 },
+                { l1: "> CONNECTED TO HOST", l2: "> RX_DATA: 4096B..", delay: 900 },
+                { l1: "> DECOMPRESSING DATA", l2: "> DATA PACKETS OK", delay: 1350 },
+                { l1: "> ROUTING SCHEMATIC", l2: "> TRACES: ENABLING", delay: 1800 },
+                { l1: "> CORES ENABLED: 4/4", l2: "> BOOT COMPLETED!", delay: 2500 }
             ];
             
             phases.forEach(phase => {
@@ -579,18 +604,25 @@
  
             // Remove overlay after power on animation completes
             setTimeout(() => {
-                powerOnOverlay.style.opacity = '0';
-                document.body.classList.remove('boot-hidden'); // Fade page text/cards in!
-                
-                // Surge power to cards now that connection is established
-                triggerCardPowerSurge();
+                // Trigger fullscreen glitch once for 250ms
+                document.body.classList.add('global-glitch-active');
                 
                 setTimeout(() => {
-                    powerOnOverlay.style.display = 'none';
-                    // Start background power hiccup monitoring loop
-                    startPowerHiccups();
-                }, 1200); // Match the 1.2s CSS transition
-            }, 3200); // ~3.2s total boot sequence
+                    document.body.classList.remove('global-glitch-active');
+                    
+                    powerOnOverlay.style.opacity = '0';
+                    document.body.classList.remove('boot-hidden'); // Fade page text/cards in!
+                    
+                    // Surge power to cards now that connection is established
+                    triggerCardPowerSurge();
+                    
+                    setTimeout(() => {
+                        powerOnOverlay.style.display = 'none';
+                        // Start background power hiccup monitoring loop
+                        startPowerHiccups();
+                    }, 1200); // Match the 1.2s CSS transition
+                }, 250);
+            }, 3000); // ~3.0s total boot sequence (reduced from 3.2s)
         }
 
         // Hand-drawn circuit schematic simulation in hero section
@@ -923,32 +955,39 @@
                 setTimeout(() => {
                     lcdLine1.textContent = "> CONNECTED TO HOST";
                     lcdLine2.textContent = "> RX_DATA: 4096B..";
-                }, 500);
+                }, 450);
 
                 setTimeout(() => {
                     lcdLine1.textContent = "> ROUTING SCHEMATIC";
                     lcdLine2.textContent = "> TRACES: ENABLING";
                     // Trigger canvas wire drawing while reboot overlay is still on screen!
                     startSchematicAnimation();
-                }, 1000);
+                }, 900);
 
                 setTimeout(() => {
                     lcdLine1.textContent = "> CORES ENABLED: 4/4";
                     lcdLine2.textContent = "> BOOT COMPLETED!";
-                }, 1600);
+                }, 1400);
 
                 setTimeout(() => {
-                    overlay.style.opacity = '0';
-                    if (oled) oled.classList.remove('oled-glitch');
-                    document.body.classList.remove('boot-hidden'); // Reveal layout!
-                    
-                    // Surge power to cards
-                    triggerCardPowerSurge();
+                    // Trigger fullscreen glitch once for 250ms
+                    document.body.classList.add('global-glitch-active');
                     
                     setTimeout(() => {
-                        overlay.style.display = 'none';
-                    }, 1200); // Match CSS transition
-                }, 2100);
+                        document.body.classList.remove('global-glitch-active');
+                        
+                        overlay.style.opacity = '0';
+                        if (oled) oled.classList.remove('oled-glitch');
+                        document.body.classList.remove('boot-hidden'); // Reveal layout!
+                        
+                        // Surge power to cards
+                        triggerCardPowerSurge();
+                        
+                        setTimeout(() => {
+                            overlay.style.display = 'none';
+                        }, 1200); // Match CSS transition
+                    }, 250);
+                }, 1900);
             }
         }
 
@@ -1096,6 +1135,9 @@
         function triggerShortCircuit(btn) {
             const card = btn.closest('.project-card, .spotlight-card, .skill-group, .m2-module');
             if (card) {
+                // Prevent multiple clicks from permanently destroying text
+                if (card.classList.contains('short-circuit-active')) return;
+
                 card.classList.add('short-circuit-active');
                 
                 // Trigger OLED display screen glitch
@@ -1106,10 +1148,13 @@
                 
                 // Jumble the text contents temporarily
                 const texts = card.querySelectorAll('h3, p, span, strong, a, .m2-title, .m2-desc, .project-desc');
-                const originalTexts = [];
+                const originalHTMLs = [];
                 texts.forEach((el, idx) => {
-                    originalTexts[idx] = el.textContent;
-                    el.textContent = scrambleText(el.textContent);
+                    originalHTMLs[idx] = el.innerHTML;
+                    // Only scramble leaf nodes to prevent destroying nested tags
+                    if (el.children.length === 0) {
+                        el.textContent = scrambleText(el.textContent);
+                    }
                 });
                 
                 setTimeout(() => {
@@ -1117,8 +1162,9 @@
                     if (oled) {
                         oled.classList.remove('oled-glitch');
                     }
+                    // Restore original HTML perfectly
                     texts.forEach((el, idx) => {
-                        el.textContent = originalTexts[idx];
+                        el.innerHTML = originalHTMLs[idx];
                     });
                 }, 850);
             }
