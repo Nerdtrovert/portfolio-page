@@ -1074,6 +1074,19 @@ a {
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 }
 
+/* Featured Projects 2-Column Balanced Grid */
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+}
+
+@media (max-width: 840px) {
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .contact-grid {
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
@@ -1120,6 +1133,7 @@ a {
     flex-direction: column;
     gap: .9rem;
     border-radius: 4px 10px 4px 9px / 7px 5px 8px 6px; /* slightly hand-drawn look */
+    height: 100%;
 }
 
 /* Sketched connection pins at the bottom */
@@ -1257,6 +1271,19 @@ a {
     background-position: 8px 8px;
 }
 
+/* Primary Discipline Highlight for Systems Engineering & Embedded */
+.skill-group.primary-discipline {
+    border-color: rgba(194, 65, 12, 0.35);
+}
+.skill-group.primary-discipline.powered-on {
+    border-color: var(--accent);
+    box-shadow: 4px 4px 0px var(--accent), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--accent);
+}
+.skill-group.primary-discipline .skill-group-label {
+    color: var(--accent);
+    font-weight: 700;
+}
+
 /* Connection strip at the bottom */
 .skill-group::after {
     content: "";
@@ -1367,9 +1394,158 @@ a {
     font-size: .82rem;
     font-weight: 700;
     margin-bottom: .4rem;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.05em;
     position: relative;
     z-index: 2;
+}
+
+/* Subtle Active Experiment Indicator */
+.active-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(194, 65, 12, 0.7);
+    animation: activeExperimentPulse 2s infinite ease-in-out;
+}
+
+@keyframes activeExperimentPulse {
+    0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(194, 65, 12, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 5px rgba(194, 65, 12, 0); }
+    100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(194, 65, 12, 0); }
+}
+
+/* V-Core Dedicated Workbench Card */
+.vcore-workbench-card {
+    width: 100%;
+    padding: 1.8rem;
+    border-color: var(--accent) !important;
+}
+
+.vcore-workbench-card.powered-on {
+    border-color: var(--accent);
+    box-shadow: 4px 4px 0px var(--accent), inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--accent);
+}
+
+.vcore-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 768px) {
+    .vcore-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.vcore-subpanel {
+    background: rgba(42, 50, 61, 0.03);
+    border: 1.5px dashed rgba(42, 50, 61, 0.4);
+    border-radius: 4px;
+    padding: 1.25rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.vcore-subpanel-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--secondary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+}
+
+.vcore-subpanel ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.vcore-subpanel li {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.48;
+    position: relative;
+    padding-left: 1.2rem;
+}
+
+.vcore-subpanel li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 1.1rem;
+    line-height: 1.2;
+}
+
+.vcore-subpanel li strong {
+    color: var(--text);
+}
+
+/* Architecture Spec Box for Exhibition Subsystems */
+.architecture-spec-box {
+    background: rgba(42, 50, 61, 0.04);
+    border: 1px dashed rgba(42, 50, 61, 0.3);
+    border-radius: 3px;
+    padding: 0.65rem 0.85rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.82rem;
+    margin-top: auto;
+    margin-bottom: 0.4rem;
+    position: relative;
+    z-index: 2;
+}
+
+.spec-label {
+    display: block;
+    color: var(--secondary);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.35rem;
+}
+
+.spec-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.9rem;
+    color: var(--muted);
+}
+
+.spec-nodes span {
+    display: inline-flex;
+    align-items: center;
+}
+
+.lab-status-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.35rem 0.65rem;
+    background: rgba(42, 50, 61, 0.04);
+    border: 1px dashed rgba(42, 50, 61, 0.25);
+    border-radius: 3px;
 }
 
 .project-desc {

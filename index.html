@@ -40,11 +40,13 @@
 
             <div class="nav-controls">
                 <ul class="nav-links" id="navLinks">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#journey">Journey</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#focus">Focus</a></li>
+                    <li><a href="#current-work">Current Work</a></li>
+                    <li><a href="#projects">Featured</a></li>
+                    <li><a href="#other-projects">Projects</a></li>
+                    <li><a href="#skills">Toolkit</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#learning">Learning</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
                 <div class="pcb-tactile-switch" onclick="triggerGlobalReset()" title="Global Reset (ESP32 style)" style="margin-left: 10px;">
@@ -125,8 +127,8 @@
                             <div class="m2-connector"></div>
                             <div class="m2-sticker">
                                 <span class="m2-label">CURRENT_BUILD // ACTIVE</span>
-                                <strong class="m2-title">Currently Building</strong>
-                                <p class="m2-desc">Mini Redis + Unix Shell</p>
+                                <strong class="m2-title">Current Experiment</strong>
+                                <p class="m2-desc">V-Core Dual-Core ESP32</p>
                             </div>
                             <div class="m2-screw"></div>
                             <div class="test-pad" >TP1</div>
@@ -137,7 +139,7 @@
                             <div class="m2-sticker">
                                 <span class="m2-label">CORE_FOCUS // SYSTEM</span>
                                 <strong class="m2-title">Focused On</strong>
-                                <p class="m2-desc">Linux · Networking · Embedded</p>
+                                <p class="m2-desc">Linux · Systems · Embedded</p>
                             </div>
                             <div class="m2-screw"></div>
                             <div class="test-pad" >TP2</div>
@@ -152,37 +154,8 @@
             </div>
         </section>
 
-        <!-- QUICK FACTS -->
-        <section class="section">
-            <div class="spotlight-grid">
-                <article class="spotlight-card">
-                    <span class="spotlight-label">SYSTEMS</span>
-                    <h3>Distributed + real-time applications</h3>
-                    <p>Built synchronized platforms, low-latency communication systems, and scalable backend architectures.</p>
-                    <span class="silkscreen-label">SYS-MOD-01</span>
-                    <div class="test-pad" >TP_VCC</div>
-                </article>
-
-                <article class="spotlight-card">
-                    <span class="spotlight-label">EMBEDDED</span>
-                    <h3>ESP32 + TinyML engineering</h3>
-                    <p>Designed embedded intelligence pipelines involving sensor fusion, MQTT telemetry, and on-device inference.</p>
-                    <span class="silkscreen-label">SYS-MOD-02</span>
-                    <div class="test-pad" >TP_GND</div>
-                </article>
-
-                <article class="spotlight-card">
-                    <span class="spotlight-label">SOFTWARE ENGINEERING</span>
-                    <h3>Strong engineering foundations</h3>
-                    <p>C/C++, Linux, Networking, Operating Systems, database design, APIs, and scalable software architecture.</p>
-                    <span class="silkscreen-label">SYS-MOD-03</span>
-                    <div class="test-pad" >TP_CLK</div>
-                </article>
-            </div>
-        </section>
-
-        <!-- ABOUT -->
-        <section id="about" class="section">
+        <!-- 2. ENGINEERING FOCUS -->
+        <section id="focus" class="section">
             <div class="margin-rst-switch" onclick="triggerGlobalReset()" title="Reset ESP32 board">
                 <span class="switch-metal-base">
                     <span class="switch-plunger"></span>
@@ -190,59 +163,107 @@
                 <span class="switch-label">RST</span>
             </div>
             <div class="section-heading">
-                <p class="section-tag">About</p>
-                <h2>
-                    I write clean, low-level software, program microcontrollers, and build network apps that run fast and don't break.
-                </h2>
+                <p class="section-tag">Engineering Focus</p>
+                <h2>Low-level systems software, bare-metal microcontrollers, and verifiable design.</h2>
             </div>
 
             <div class="spotlight-grid">
                 <article class="spotlight-card">
-                    <h3>Software + Embedded Systems</h3>
+                    <h3>Systems Programming &amp; Concurrency</h3>
                     <p>
-                        Writing system utilities, debugging TCP/UDP sockets, routing breadboard wires, and compiling TinyML models for low-power edge microchips.
+                        Building network daemons, POSIX command interpreters, and I/O multiplexed servers in C/C++. Writing single-process event loops with <code>select()</code>/<code>poll()</code> and debugging socket lifecycles down to raw file descriptors.
                     </p>
-                    <span class="silkscreen-label">CORE-SEM-01</span>
-                    <div class="test-pad" >TP_TX</div>
+                    <span class="silkscreen-label">FOCUS-SYS-01</span>
+                    <div class="test-pad">TP_SYS</div>
                 </article>
 
                 <article class="spotlight-card">
-                    <h3>Practical Engineering</h3>
+                    <h3>Constrained Embedded &amp; Multiprocessing</h3>
                     <p>
-                        I focus on tools that solve actual bottlenecks—like concurrency patterns, custom database caches, and local-first platforms that work offline.
+                        Developing firmware on ESP32 Xtensa silicon using ESP-IDF and FreeRTOS. Interfacing I2C/SPI sensors, evaluating asymmetric dual-core task affinity, and fitting TinyML models into tight SRAM limits.
                     </p>
-                    <span class="silkscreen-label">CORE-PRC-02</span>
-                    <div class="test-pad" >TP_RX</div>
+                    <span class="silkscreen-label">FOCUS-EMB-02</span>
+                    <div class="test-pad">TP_EMB</div>
                 </article>
 
                 <article class="spotlight-card">
-                    <h3>Academic Foundation</h3>
+                    <h3>Verification &amp; Systems Debugging</h3>
                     <p>
-                        Third-year CSE student (CGPA 9.2). I spend class time studying operating systems, internet routing layers, and SQL query compilers.
+                        Isolating defects with GDB, Valgrind, AddressSanitizer (ASan), and <code>strace</code>. Verifying zero memory leaks, diagnosing file descriptor exhaustion on abrupt disconnects, and validating cycle-accurate timing.
                     </p>
-                    <span class="silkscreen-label">CORE-ACA-03</span>
-                    <div class="test-pad" >TP_RST</div>
+                    <span class="silkscreen-label">FOCUS-DBG-03</span>
+                    <div class="test-pad">TP_DBG</div>
                 </article>
             </div>
         </section>
 
-        <!-- EDUCATION -->
-        <section id="education" class="section">
-            <div class="section-heading">
-                <p class="section-tag">Education</p>
-                <h2>Where I study and build system-level experiments.</h2>
+        <!-- 3. CURRENT WORK — V-CORE -->
+        <section id="current-work" class="section">
+            <div class="margin-rst-switch" onclick="triggerGlobalReset()" title="Reset ESP32 board">
+                <span class="switch-metal-base">
+                    <span class="switch-plunger"></span>
+                </span>
+                <span class="switch-label">RST</span>
             </div>
-            <article class="spotlight-card">
-                <h3>Dr. H.N. National College of Engineering</h3>
-                <p>Bachelor of Engineering in Computer Science & Engineering (affiliated to VTU)</p>
-                <br>
-                <p>Class of 2028 · CGPA: 9.2</p>
-                <span class="silkscreen-label">EDU-VTU-01</span>
-                <div class="test-pad" >TP_EDU</div>
+            <div class="section-heading">
+                <p class="section-tag">Current Work</p>
+                <h2>V-Core — Dual-Core Asymmetric Multiprocessing &amp; Benchmarking</h2>
+            </div>
+
+            <article class="project-card vcore-workbench-card featured-project">
+                <div class="project-topline">
+                    <span class="project-badge"><span class="active-pulse-dot"></span> CURRENT EXPERIMENT</span>
+                    <span class="project-stack">ESP32 (Xtensa LX6) · C / ESP-IDF · FreeRTOS · Hardware Cycle Counter</span>
+                </div>
+                <h3>V-Core — Asymmetric Multiprocessing &amp; Execution Latency</h3>
+                <p class="project-desc">
+                    An ESP32 dual-core engineering experiment exploring asymmetric multiprocessing, task affinity and execution latency under FreeRTOS.
+                </p>
+
+                <div class="vcore-grid">
+                    <div class="vcore-subpanel">
+                        <span class="vcore-subpanel-title">Implemented Functionality</span>
+                        <ul>
+                            <li>
+                                <strong>Dual-Core Task Pinning:</strong> Explicitly binding computational workloads to Core 1 while keeping Core 0 allocated for background system tasks and event handling.
+                            </li>
+                            <li>
+                                <strong>Cycle-Accurate Benchmarks:</strong> Hardware cycle counting via <code>esp_cpu_get_cycle_count()</code> across 64-element and 1024-element integer dot-product workloads.
+                            </li>
+                            <li>
+                                <strong>Frequency Scaling Cross-Check:</strong> Verifying median cycle count consistency and ~33% wall-clock latency reduction when transitioning CPU frequency between 160 MHz and 240 MHz.
+                            </li>
+                            <li>
+                                <strong>Cross-Core Latency Benchmarking:</strong> Measuring end-to-end request/acknowledgment elapsed time comparing same-core vs cross-core execution under polling and FreeRTOS task notifications (<code>xTaskNotifyGive</code> / <code>ulTaskNotifyTake</code>).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="vcore-subpanel">
+                        <span class="vcore-subpanel-title">Ongoing Investigations</span>
+                        <ul>
+                            <li>
+                                <strong>Bus &amp; SRAM Contention:</strong> Profiling memory bus arbitration overhead when both Xtensa cores access shared internal SRAM simultaneously.
+                            </li>
+                            <li>
+                                <strong>Inter-Core Jitter Analysis:</strong> Measuring timing variance and latency distribution under asymmetric computational loads.
+                            </li>
+                            <li>
+                                <strong>Lightweight IPC Models:</strong> Evaluating deterministic shared-memory signaling mechanisms to minimize RTOS queue overhead.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-links vcore-links">
+                    <span class="lab-status-tag"><span class="active-pulse-dot"></span> CURRENTLY WORKING</span>
+                </div>
+                <span class="silkscreen-label">EXP-ESP32-VCORE-08</span>
+                <div class="test-pad">TP_VCORE</div>
             </article>
         </section>
 
-        <!-- PROJECTS -->
+        <!-- 4. FEATURED ENGINEERING PROJECTS -->
         <section id="projects" class="section">
             <div class="margin-rst-switch" onclick="triggerGlobalReset()" title="Reset ESP32 board">
                 <span class="switch-metal-base">
@@ -251,99 +272,143 @@
                 <span class="switch-label">RST</span>
             </div>
             <div class="section-heading">
-                <p class="section-tag">Projects</p>
-                <h2>Systems, software, and embedded solutions built from idea to deployment.</h2>
-                   <div class="project-grid">
-                
-                <!-- 1. DegradeWatch -->
-                <article class="project-card featured-project">
-                    <div class="project-topline">
-                        <span class="project-badge">Featured</span>
-                        <span class="project-stack">FastAPI · PostgreSQL · Razorpay API · LLM</span>
-                    </div>
-                    <h3>DegradeWatch — Payment Incident Response</h3>
-                    <p class="project-desc">
-                        An automated payment-incident response system that detects statistically significant degradation, evaluates incidents using confidence-aware decision logic, and triggers recovery actions automatically when confidence is high. Low-confidence incidents are routed for human approval, while customer-caused or insignificant degradation is blocked from unnecessary intervention.
-                    </p>
-                    <div class="project-links">
-                        <a href="https://github.com/nerdtrovert/degrade-watch" target="_blank" rel="noreferrer">View on GitHub →</a>
-                    </div>
-                    <span class="silkscreen-label">PRJ-DGRD-WTCH-01</span>
-                    <div class="test-pad" >TP_DGRD</div>
-                </article>
+                <p class="section-tag">Featured Projects</p>
+                <h2>Systems software, networking servers, and embedded platforms built from scratch.</h2>
+            </div>
 
-                <!-- 2. Mini-Redis -->
+            <div class="featured-grid">
+
+                <!-- 1. Mini-Redis -->
                 <article class="project-card featured-project">
                     <div class="project-topline">
-                        <span class="project-badge">Featured</span>
-                        <span class="project-stack">C++17 · POSIX Sockets · RAII · File I/O</span>
+                        <span class="project-badge">V5 IMPLEMENTATION</span>
+                        <span class="project-stack">C++17 · POSIX Sockets · RESP Protocol · WAL Persistence · Valgrind</span>
                     </div>
                     <h3>Mini-Redis — In-Memory Key-Value Store</h3>
                     <p class="project-desc">
-                        A simplified key-value server in C++17 over raw TCP sockets. I built the storage, persistence, command handling, and concurrency layers from scratch, including custom SAVE/LOAD persistence and crash-recovery handling.
+                        A Redis-inspired in-memory key-value database server in modern C++17 over raw TCP sockets. Features a modular architecture separating socket networking, custom RESP protocol parsing, command dispatching, and hash-based storage (<code>std::unordered_map</code>). Reached a substantial V5 milestone including write-ahead logging (WAL) for file persistence (<code>SAVE</code>/<code>LOAD</code>) and crash recovery. Diagnosed and resolved socket file descriptor exhaustion under abrupt client disconnects (<code>ECONNRESET</code>/<code>EPIPE</code>) using Valgrind and <code>/proc/[pid]/fd</code>.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/mini-redis" target="_blank" rel="noreferrer">View on GitHub →</a>
                     </div>
-                    <span class="silkscreen-label">PRJ-MN-REDIS-02</span>
-                    <div class="test-pad" >TP_REDIS</div>
+                    <span class="silkscreen-label">PRJ-MN-REDIS-V5</span>
+                    <div class="test-pad">TP_REDIS</div>
                 </article>
 
-                <!-- 3. Mini-HTTP -->
+                <!-- 2. Mini-HTTP -->
                 <article class="project-card featured-project">
                     <div class="project-topline">
-                        <span class="project-badge">Featured</span>
-                        <span class="project-stack">C · POSIX · select() · Non-blocking I/O · Linux</span>
+                        <span class="project-badge">HTTP/1.1 · EVENT-DRIVEN</span>
+                        <span class="project-stack">C · POSIX Sockets · I/O Multiplexing · poll() / select() · ASan</span>
                     </div>
                     <h3>Mini-HTTP — Concurrent HTTP Server</h3>
                     <p class="project-desc">
-                        A concurrent HTTP/1.1 server written in C using select() for non-blocking I/O multiplexing. It handles HTTP request parsing, persistent keep-alive connections, static file serving, and partial TCP reads without a thread per client. Built incrementally from blocking I/O toward event-driven networking.
+                        A concurrent HTTP/1.1 server written in C, systematically evolved across five versions: single-client blocking baseline (V1) → static file serving with MIME detection and path-traversal security (V2) → multi-process concurrency via <code>fork()</code> (V3) → event-driven I/O multiplexing with <code>select()</code> (V4) → single-process event loop using <code>poll()</code> with O(1) connection compaction (V5). Validated memory-safe and leak-free using AddressSanitizer (ASan) and Valgrind.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/http-server" target="_blank" rel="noreferrer">View on GitHub →</a>
                     </div>
-                    <span class="silkscreen-label">PRJ-MN-HTTP-03</span>
-                    <div class="test-pad" >TP_HTTP</div>
+                    <span class="silkscreen-label">PRJ-MN-HTTP-V5</span>
+                    <div class="test-pad">TP_HTTP</div>
                 </article>
 
-                <!-- 4. Mini Shell -->
+                <!-- 3. Mars Mission Control -->
                 <article class="project-card featured-project">
                     <div class="project-topline">
-                        <span class="project-badge">Featured</span>
+                        <span class="project-badge">EXHIBITION SYSTEM</span>
+                        <span class="project-stack">ESP32 · Raspberry Pi · C++ · Python · WebSocket · HTML5</span>
+                    </div>
+                    <h3>Mars Mission Control — Distributed Exhibition Telemetry</h3>
+                    <p class="project-desc">
+                        Mars Mission Control was a collaborative distributed telemetry system developed for a Mars-themed science exhibition. I developed the ESP32 lander controller and contributed the Raspberry Pi Mission Control integration, backend communication services and real-time WebSocket telemetry dashboard, integrating data from the lander, rover and drone subsystems.
+                    </p>
+                    <div class="architecture-spec-box">
+                        <span class="spec-label">ARCHITECTURE / PORTS:</span>
+                        <div class="spec-nodes">
+                            <span>• Lander: TCP port 5006</span>
+                            <span>• Rover: UDP port 5005 (laptop relay)</span>
+                            <span>• Drone: UDP port 5007</span>
+                            <span>• Gateway: HTTP &amp; WebSocket dashboard</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Nerdtrovert/mars-mission-control" target="_blank" rel="noreferrer">View on GitHub →</a>
+                    </div>
+                    <span class="silkscreen-label">SYS-MARS-EXHIB-01</span>
+                    <div class="test-pad">TP_MARS</div>
+                </article>
+
+                <!-- 4. EdgeAI-Predict -->
+                <article class="project-card featured-project">
+                    <div class="project-topline">
+                        <span class="project-badge">ON-DEVICE TINYML</span>
+                        <span class="project-stack">ESP32 (Xtensa LX6) · C++ · Edge Impulse · MPU6050 · MQTT</span>
+                    </div>
+                    <h3>EdgeAI-Predict — TinyML Predictive Maintenance</h3>
+                    <p class="project-desc">
+                        An edge predictive maintenance pipeline running on an ESP32 microcontroller. Samples continuous triaxial vibration from an MPU6050 accelerometer over I2C, buffers time-domain features, and executes an on-device quantized K-Means TinyML model for real-time vibration classification. Eliminated stack overflow and heap corruption by enforcing static buffer allocation and tuning the tensor arena, verified via <code>ESP.getFreeHeap()</code>. Transmits anomaly alerts over MQTT.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/Nerdtrovert/machine-hawk-esp32" target="_blank" rel="noreferrer">View on GitHub →</a>
+                    </div>
+                    <span class="silkscreen-label">PRJ-EDGE-AI-05</span>
+                    <div class="test-pad">TP_EDGE</div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 5. OTHER PROJECTS -->
+        <section id="other-projects" class="section">
+            <div class="margin-rst-switch" onclick="triggerGlobalReset()" title="Reset ESP32 board">
+                <span class="switch-metal-base">
+                    <span class="switch-plunger"></span>
+                </span>
+                <span class="switch-label">RST</span>
+            </div>
+            <div class="section-heading">
+                <p class="section-tag">Other Projects</p>
+                <h2>Systems utilities, real-time web applications, and production software.</h2>
+            </div>
+
+            <div class="project-grid">
+
+                <!-- 1. Mini Shell -->
+                <article class="project-card">
+                    <div class="project-topline">
                         <span class="project-stack">C · Linux · POSIX · Process Management</span>
                     </div>
                     <h3>Mini Shell — Unix-Like Shell</h3>
                     <p class="project-desc">
-                        A custom Unix shell written in C. It handles process creation (fork), execution (execvp), redirection (<, >), and multi-stage pipe cascades (|). It gave me hands-on experience with Linux process management, file descriptors, and job isolation.
+                        A custom Unix shell written in C. Implements process creation and execution via <code>fork()</code> and <code>execvp()</code>, multi-stage pipe cascades (<code>pipe()</code>, <code>dup2()</code>) with strict descriptor closure in parent and child to prevent read blocking, I/O redirection (<code>&lt;</code>, <code>&gt;</code>), and foreground process signal isolation (<code>SIGINT</code> ignored by shell, restored in child).
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/mini-shell" target="_blank" rel="noreferrer">View on GitHub →</a>
                     </div>
                     <span class="silkscreen-label">PRJ-MN-SHELL-04</span>
-                    <div class="test-pad" >TP_SHELL</div>
+                    <div class="test-pad">TP_SHELL</div>
                 </article>
 
-                <!-- 5. EdgeAI-Predict -->
-                <article class="project-card featured-project">
-                    <div class="project-topline">
-                        <span class="project-badge">Featured</span>
-                        <span class="project-stack">ESP32 · TinyML · MQTT · ThingsBoard</span>
-                    </div>
-                    <h3>EdgeAI-Predict — TinyML Predictive Maintenance</h3>
-                    <p class="project-desc">
-                        A TinyML predictive-maintenance pipeline deployed on an ESP32. It captures raw vibration data, runs anomaly detection directly on-device, and reports warnings via MQTT. Built to explore low-power edge-compute and on-device inference constraints.
-                    </p>
-                    <div class="project-links">
-                        <a href="https://github.com/Nerdtrovert/esp32-predictive-maintenance" target="_blank" rel="noreferrer">GitHub →</a>
-                    </div>
-                    <span class="silkscreen-label">PRJ-EDGE-AI-05</span>
-                    <div class="test-pad" >TP_EDGE</div>
-                </article>
-
-                <!-- 6. Base -->
+                <!-- 2. DegradeWatch -->
                 <article class="project-card">
                     <div class="project-topline">
-                        <span class="project-stack">React · IndexedDB · PWA</span>
+                        <span class="project-stack">Python · FastAPI · PostgreSQL · Razorpay API · LLM</span>
+                    </div>
+                    <h3>DegradeWatch — Payment Incident Response</h3>
+                    <p class="project-desc">
+                        An automated payment-incident response system that detects statistically significant transaction degradation, evaluates incident severity using confidence-aware decision logic, and triggers automated remediation when confidence is high while routing ambiguous anomalies for human operator approval.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/nerdtrovert/degrade-watch" target="_blank" rel="noreferrer">View on GitHub →</a>
+                    </div>
+                    <span class="silkscreen-label">PRJ-DGRD-WTCH-01</span>
+                    <div class="test-pad">TP_DGRD</div>
+                </article>
+
+                <!-- 3. Base -->
+                <article class="project-card">
+                    <div class="project-topline">
+                        <span class="project-stack">React · IndexedDB · Dexie · Zustand · PWA</span>
                     </div>
                     <h3>Base — Local-First Student Workspace</h3>
                     <p class="project-desc">
@@ -354,47 +419,46 @@
                         <a href="https://base-workspace.onrender.com" target="_blank" rel="noreferrer">Live Demo →</a>
                     </div>
                     <span class="silkscreen-label">PRJ-BASE-WRK-06</span>
-                    <div class="test-pad" >TP_BASE</div>
+                    <div class="test-pad">TP_BASE</div>
                 </article>
 
-                <!-- 7. QuizLive -->
+                <!-- 4. QuizLive -->
                 <article class="project-card">
                     <div class="project-topline">
-                        <span class="project-badge">Real-Time</span>
-                        <span class="project-stack">React · Socket.IO · MySQL · JWT</span>
+                        <span class="project-stack">React · Node.js · Socket.IO · MySQL · JWT</span>
                     </div>
                     <h3>QuizLive — Multiplayer Quiz Platform</h3>
                     <p class="project-desc">
-                        A real-time multiplayer quiz game using Socket.IO for sub-100ms synchronization. It features anti-cheat checks on the server-side, JWT authentication, and MySQL database modeling.
+                        A real-time multiplayer quiz game using Socket.IO for sub-100ms synchronization. It features server-side timestamp validation to counter client timing manipulation, JWT authentication, and MySQL database modeling.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/quiz-platform" target="_blank" rel="noreferrer">GitHub →</a>
                         <a href="https://qurio-nhol.onrender.com/" target="_blank" rel="noreferrer">Live Demo →</a>
                     </div>
                     <span class="silkscreen-label">PRJ-QUIZ-LIVE-07</span>
-                    <div class="test-pad" >TP_QUIZ</div>
+                    <div class="test-pad">TP_QUIZ</div>
                 </article>
 
-                <!-- 8. Auditorium Booking System -->
+                <!-- 5. Auditorium Booking System -->
                 <article class="project-card">
                     <div class="project-topline">
-                        <span class="project-stack">React · Node.js · MySQL · Firebase · PWA</span>
+                        <span class="project-stack">React · Node.js · Express · MySQL · Cron</span>
                     </div>
                     <h3>Auditorium Booking System</h3>
                     <p class="project-desc">
-                        A database-backed hall booking system I built for three colleges to replace a manual slip-based process. It handles reservations with automatic double-booking prevention, automated email notifications via scheduled crons, and distinct flows for students and administrators.
+                        A database-backed hall booking system built for three colleges to replace a manual slip-based process. It handles reservations with automatic double-booking prevention, automated email notifications via scheduled crons, and distinct flows for students and administrators.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/multimedia-hall" target="_blank" rel="noreferrer">GitHub →</a>
                     </div>
                     <span class="silkscreen-label">PRJ-AUDIT-SYS-08</span>
-                    <div class="test-pad" >TP_HALL</div>
+                    <div class="test-pad">TP_HALL</div>
                 </article>
 
             </div>
         </section>
 
-        <!-- SKILLS -->
+        <!-- 6. TECHNICAL TOOLKIT -->
         <section id="skills" class="section">
             <div class="margin-rst-switch" onclick="triggerGlobalReset()" title="Reset ESP32 board">
                 <span class="switch-metal-base">
@@ -403,114 +467,143 @@
                 <span class="switch-label">RST</span>
             </div>
             <div class="section-heading">
-                <p class="section-tag">Skills</p>
+                <p class="section-tag">Technical Toolkit</p>
                 <h2>Systems, embedded, and software technologies I build with.</h2>
             </div>
             <div class="skill-categories">
-                <div class="skill-group">
+                <!-- A. Systems Engineering (Core Focus) -->
+                <div class="skill-group primary-discipline">
                     <p class="skill-group-label">Systems Engineering</p>
                     <div class="skill-list">
                         <span>C</span>
                         <span>C++17</span>
                         <span>Linux</span>
-                        <span>Computer Networks</span>
                         <span>Operating Systems</span>
-                        <span>POSIX Sockets</span>
+                        <span>POSIX APIs</span>
+                        <span>Memory Management</span>
                     </div>
-                    <span class="silkscreen-label">MEM-BANK-00</span>
+                    <span class="silkscreen-label">CORE-SYS-01</span>
+                    <div class="test-pad">TP_SYS_SK</div>
                 </div>
 
+                <!-- B. Networking -->
                 <div class="skill-group">
-                    <p class="skill-group-label">Embedded &amp; Edge AI</p>
+                    <p class="skill-group-label">Networking</p>
+                    <div class="skill-list">
+                        <span>TCP/IP</span>
+                        <span>UDP</span>
+                        <span>Socket Programming</span>
+                        <span>I/O Multiplexing</span>
+                        <span>Computer Networks</span>
+                    </div>
+                    <span class="silkscreen-label">NET-MOD-02</span>
+                    <div class="test-pad">TP_NET_SK</div>
+                </div>
+
+                <!-- C. Embedded & Multiprocessing (Core Focus) -->
+                <div class="skill-group primary-discipline">
+                    <p class="skill-group-label">Embedded &amp; Multiprocessing</p>
                     <div class="skill-list">
                         <span>ESP32</span>
+                        <span>ESP-IDF</span>
+                        <span>FreeRTOS</span>
+                        <span>I2C</span>
                         <span>TinyML</span>
                         <span>MQTT</span>
-                        <span>Sensor Fusion</span>
-                        <span>ThingsBoard</span>
                     </div>
-                    <span class="silkscreen-label">MEM-BANK-01</span>
+                    <span class="silkscreen-label">CORE-EMB-03</span>
+                    <div class="test-pad">TP_EMB_SK</div>
                 </div>
 
+                <!-- D. Backend & Storage -->
                 <div class="skill-group">
-                    <p class="skill-group-label">Backend &amp; Real-Time</p>
+                    <p class="skill-group-label">Backend &amp; Storage</p>
                     <div class="skill-list">
+                        <span>Python</span>
+                        <span>FastAPI</span>
                         <span>Node.js</span>
                         <span>Express</span>
+                        <span>PostgreSQL</span>
                         <span>MySQL</span>
-                        <span>REST APIs</span>
-                        <span>Socket.IO</span>
-                        <span>JWT</span>
+                        <span>WAL Persistence</span>
                     </div>
-                    <span class="silkscreen-label">MEM-BANK-02</span>
-                </div>
-
-                <div class="skill-group">
-                    <p class="skill-group-label">Local-First Web Apps</p>
-                    <div class="skill-list">
-                        <span>React</span>
-                        <span>IndexedDB</span>
-                        <span>Dexie</span>
-                        <span>Zustand</span>
-                        <span>Fuse.js</span>
-                        <span>PWA</span>
-                    </div>
-                    <span class="silkscreen-label">MEM-BANK-03</span>
+                    <span class="silkscreen-label">DAT-MOD-04</span>
+                    <div class="test-pad">TP_DAT_SK</div>
                 </div>
             </div>
         </section>
 
-        <!--Journey-->
-        <section id="journey" class="section">
-            <div class="section-heading">
-                <p class="section-tag">Journey</p>
-                <h2>What I'm hacking on and what's on my study desk next.</h2>
+        <!-- 7. EDUCATION AND ACHIEVEMENTS -->
+        <section id="education" class="section">
+            <div class="margin-rst-switch" onclick="triggerGlobalReset()" title="Reset ESP32 board">
+                <span class="switch-metal-base">
+                    <span class="switch-plunger"></span>
+                </span>
+                <span class="switch-label">RST</span>
             </div>
- 
+            <div class="section-heading">
+                <p class="section-tag">Education &amp; Achievements</p>
+                <h2>Academic foundation, credentials, and technical milestones.</h2>
+            </div>
             <div class="spotlight-grid">
                 <article class="spotlight-card">
-                    <h3>Current Focus</h3>
-                    <p>
-                        Getting deep into Linux kernel interactions, debugging network packets with tcpdump, writing socket-level protocols, and keeping system memory footprints tiny.
-                    </p>
-                    <span class="silkscreen-label">EXEC-FOCUS</span>
+                    <h3>Dr. H.N. National College of Engineering</h3>
+                    <p>Bachelor of Engineering in Computer Science &amp; Engineering (affiliated to VTU)</p>
+                    <br>
+                    <p>Class of 2028 · CGPA: 9.2</p>
+                    <p style="margin-top: 0.5rem; color: var(--muted); font-size: 0.88rem;">Focus on Operating Systems, Computer Architecture, Networks, and Database Systems.</p>
+                    <span class="silkscreen-label">EDU-VTU-01</span>
+                    <div class="test-pad">TP_EDU</div>
                 </article>
- 
-                <article class="spotlight-card">
-                    <h3>Exploring Next</h3>
-                    <p>
-                        Writing custom device drivers, experimenting with Real-Time Operating Systems (RTOS), and eventually flashing a custom minimal Linux kernel on a development board.
-                    </p>
-                    <span class="silkscreen-label">EXEC-NEXT</span>
-                </article>
-            </div>
-        </section>
- 
-        <!-- ACHIEVEMENTS -->
-        <section id="achievements" class="section">
-            <div class="section-heading">
-                <p class="section-tag">Achievements</p>
-                <h2>Milestones and benchmarks I've met.</h2>
-            </div>
-            <div class="spotlight-grid">
+
                 <article class="spotlight-card">
                     <h3>NPTEL Elite + Gold</h3>
                     <p>Earned Elite + Gold credentials in NPTEL's Java programming course, administered by IIT Kharagpur.</p>
                     <span class="silkscreen-label">ACH-NPTEL-01</span>
+                    <div class="test-pad">TP_ACH1</div>
                 </article>
+
                 <article class="spotlight-card">
                     <h3>Project Leadership</h3>
                     <p>
-                        Guided three project teams through building, testing, and debugging software/embedded board prototypes.
+                        Guided three project teams through architecture decisions, interface contracts, and hardware/software debugging.
                     </p>
                     <span class="silkscreen-label">ACH-LEAD-02</span>
+                    <div class="test-pad">TP_ACH2</div>
                 </article>
+            </div>
+        </section>
+
+        <!-- 8. LEARNING AND EXPLORATION -->
+        <section id="learning" class="section">
+            <div class="margin-rst-switch" onclick="triggerGlobalReset()" title="Reset ESP32 board">
+                <span class="switch-metal-base">
+                    <span class="switch-plunger"></span>
+                </span>
+                <span class="switch-label">RST</span>
+            </div>
+            <div class="section-heading">
+                <p class="section-tag">Learning &amp; Exploration</p>
+                <h2>Technical domains under active study and systems prototyping.</h2>
+            </div>
+
+            <div class="spotlight-grid">
                 <article class="spotlight-card">
-                    <h3>Technical Competitions</h3>
+                    <h3>Current Exploration</h3>
                     <p>
-                        Hacking in student hackathons and technical contests, focusing on building working prototypes under tight deadlines.
+                        Investigating Linux userspace-kernel interfaces, analyzing network packets with <code>tcpdump</code>, writing socket protocols, and analyzing low-level memory footprints.
                     </p>
-                    <span class="silkscreen-label">ACH-COMP-03</span>
+                    <span class="silkscreen-label">EXEC-FOCUS</span>
+                    <div class="test-pad">TP_EX1</div>
+                </article>
+
+                <article class="spotlight-card">
+                    <h3>Exploring Next</h3>
+                    <p>
+                        Prototyping minimal Linux device drivers, analyzing FreeRTOS scheduler internals, and flashing custom minimal embedded Linux kernels on development boards.
+                    </p>
+                    <span class="silkscreen-label">EXEC-NEXT</span>
+                    <div class="test-pad">TP_EX2</div>
                 </article>
             </div>
         </section>
