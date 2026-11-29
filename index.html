@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Prajwal Navada G P | Software Engineer | Systems & Embedded Developer</title>
     <meta name="description"
-    content="Software engineering student building distributed systems, embedded applications, intelligent edge systems, and scalable software." />
+    content="Third-year CSE student building bare-metal embedded C/C++ firmware, Linux/POSIX systems software, and computer architecture verification labs." />
     <meta property="og:title" content="Prajwal Navada G P | Software Engineer | Systems & Embedded Developer" />
     <meta property="og:description"
-        content="Software Engineer | Systems & Embedded Developer building distributed systems, embedded applications, intelligent edge systems, and scalable software." />
+        content="Third-year CSE student building bare-metal embedded C/C++ firmware, Linux/POSIX systems software, and computer architecture verification labs." />
     <meta property="og:image" content="images/profile.jpg" />
     <meta property="og:type" content="website" />
 
@@ -75,7 +75,7 @@
                     I build systems software and embedded projects from scratch — mostly to understand how they actually work.
                 </h1>
                 <p class="hero-description">
-                    Third-year CSE student (CGPA 9.2). I spend most of my time on Linux, systems programming, and embedded work — writing things like a Mini-Redis, a Unix shell, and a concurrent HTTP server in C, plus some TinyML on ESP32. I like understanding why something works, not just making it work.
+                    Third-year CSE student (CGPA 9.2). I spend most of my time on Linux, systems programming, and embedded work — writing things like a Mini-Redis, a Unix shell, and a concurrent HTTP server in C, and doing bare-metal dual-core RTOS benchmarking on ESP32. I like understanding why something works, not just making it work.
                 </p>
                 <div class="hero-actions">
                     <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -180,7 +180,7 @@
                 <article class="spotlight-card">
                     <h3>Constrained Embedded &amp; Multiprocessing</h3>
                     <p>
-                        Developing firmware on ESP32 Xtensa silicon using ESP-IDF and FreeRTOS. Interfacing I2C/SPI sensors, evaluating asymmetric dual-core task affinity, and fitting TinyML models into tight SRAM limits.
+                        Developing firmware on ESP32 Xtensa silicon using ESP-IDF and FreeRTOS. Interfacing I2C/SPI sensors, benchmarking dual-core execution and synchronization, and fitting TinyML models into tight SRAM limits.
                     </p>
                     <span class="silkscreen-label">FOCUS-EMB-02</span>
                     <div class="test-pad">TP_EMB</div>
@@ -207,34 +207,27 @@
             </div>
             <div class="section-heading">
                 <p class="section-tag">Current Work</p>
-                <h2>V-Core — Dual-Core Asymmetric Multiprocessing &amp; Benchmarking</h2>
+                <h2>V-Core — Dual-Core Parallel Computing &amp; Execution Latency Characterization</h2>
             </div>
 
             <article class="project-card vcore-workbench-card featured-project">
                 <div class="project-topline">
-                    <span class="project-badge"><span class="active-pulse-dot"></span> CURRENT EXPERIMENT</span>
+                    <span class="project-badge">PHASE 1 COMPLETE</span>
                     <span class="project-stack">ESP32 (Xtensa LX6) · C / ESP-IDF · FreeRTOS · Hardware Cycle Counter</span>
                 </div>
-                <h3>V-Core — Asymmetric Multiprocessing &amp; Execution Latency</h3>
                 <p class="project-desc">
-                    An ESP32 dual-core engineering experiment exploring asymmetric multiprocessing, task affinity and execution latency under FreeRTOS.
+                    An ongoing ESP32 research project measuring compute and synchronization costs under FreeRTOS to understand when splitting work across both Xtensa LX6 cores pays off. There is no public repository while the research is underway.
                 </p>
 
                 <div class="vcore-grid">
                     <div class="vcore-subpanel">
-                        <span class="vcore-subpanel-title">Implemented Functionality</span>
+                        <span class="vcore-subpanel-title">Phase 1 Benchmark Results</span>
                         <ul>
                             <li>
-                                <strong>Dual-Core Task Pinning:</strong> Explicitly binding computational workloads to Core 1 while keeping Core 0 allocated for background system tasks and event handling.
+                                <strong>Cycle-Accurate Benchmarks:</strong> Integer dot products scaled linearly at about 30 cycles per element on both cores across five workload sizes, measured with <code>CCOUNT</code>.
                             </li>
                             <li>
-                                <strong>Cycle-Accurate Benchmarks:</strong> Hardware cycle counting via <code>esp_cpu_get_cycle_count()</code> across 64-element and 1024-element integer dot-product workloads.
-                            </li>
-                            <li>
-                                <strong>Frequency Scaling Cross-Check:</strong> Verifying median cycle count consistency and ~33% wall-clock latency reduction when transitioning CPU frequency between 160 MHz and 240 MHz.
-                            </li>
-                            <li>
-                                <strong>Cross-Core Latency Benchmarking:</strong> Measuring end-to-end request/acknowledgment elapsed time comparing same-core vs cross-core execution under polling and FreeRTOS task notifications (<code>xTaskNotifyGive</code> / <code>ulTaskNotifyTake</code>).
+                                <strong>Synchronization Benchmarks:</strong> Compared same-core and cross-core signaling under FreeRTOS. Cross-core polling had lower latency than task notifications in the baseline tests.
                             </li>
                         </ul>
                     </div>
@@ -243,13 +236,13 @@
                         <span class="vcore-subpanel-title">Ongoing Investigations</span>
                         <ul>
                             <li>
-                                <strong>Bus &amp; SRAM Contention:</strong> Profiling memory bus arbitration overhead when both Xtensa cores access shared internal SRAM simultaneously.
+                                <strong>Dual-Core Workload Partitioning:</strong> Testing when parallel execution starts to outperform a single core.
                             </li>
                             <li>
-                                <strong>Inter-Core Jitter Analysis:</strong> Measuring timing variance and latency distribution under asymmetric computational loads.
+                                <strong>Crossbar / SRAM Bus Contention Analysis:</strong> Profiling the cost of simultaneous access to shared internal SRAM by both Xtensa cores.
                             </li>
                             <li>
-                                <strong>Lightweight IPC Models:</strong> Evaluating deterministic shared-memory signaling mechanisms to minimize RTOS queue overhead.
+                                <strong>Inter-Core Jitter Analysis:</strong> Measuring timing variance and latency distribution across workload sizes and core placements.
                             </li>
                         </ul>
                     </div>
@@ -273,7 +266,7 @@
             </div>
             <div class="section-heading">
                 <p class="section-tag">Featured Projects</p>
-                <h2>Systems software, networking servers, and embedded platforms built from scratch.</h2>
+                <h2>Systems software, embedded platforms, and computer architecture labs.</h2>
             </div>
 
             <div class="featured-grid">
@@ -312,30 +305,21 @@
                     <div class="test-pad">TP_HTTP</div>
                 </article>
 
-                <!-- 3. Mars Mission Control -->
+                <!-- 3. Mini Shell -->
                 <article class="project-card featured-project">
                     <div class="project-topline">
-                        <span class="project-badge">EXHIBITION SYSTEM</span>
-                        <span class="project-stack">ESP32 · Raspberry Pi · C++ · Python · WebSocket · HTML5</span>
+                        <span class="project-badge">UNIX PROCESS CONTROL</span>
+                        <span class="project-stack">C · Linux · POSIX · Process Management</span>
                     </div>
-                    <h3>Mars Mission Control — Distributed Exhibition Telemetry</h3>
+                    <h3>Mini Shell — Unix-Like Shell</h3>
                     <p class="project-desc">
-                        Mars Mission Control was a collaborative distributed telemetry system developed for a Mars-themed science exhibition. I developed the ESP32 lander controller and contributed the Raspberry Pi Mission Control integration, backend communication services and real-time WebSocket telemetry dashboard, integrating data from the lander, rover and drone subsystems.
+                        A custom Unix shell written in C. Implements process creation and execution via <code>fork()</code> and <code>execvp()</code>, multi-stage pipe cascades (<code>pipe()</code>, <code>dup2()</code>) with strict descriptor closure in parent and child to prevent read blocking, I/O redirection (<code>&lt;</code>, <code>&gt;</code>), and foreground process signal isolation (<code>SIGINT</code> ignored by shell, restored in child).
                     </p>
-                    <div class="architecture-spec-box">
-                        <span class="spec-label">ARCHITECTURE / PORTS:</span>
-                        <div class="spec-nodes">
-                            <span>• Lander: TCP port 5006</span>
-                            <span>• Rover: UDP port 5005 (laptop relay)</span>
-                            <span>• Drone: UDP port 5007</span>
-                            <span>• Gateway: HTTP &amp; WebSocket dashboard</span>
-                        </div>
-                    </div>
                     <div class="project-links">
-                        <a href="https://github.com/Nerdtrovert/mars-mission-control" target="_blank" rel="noreferrer">View on GitHub →</a>
+                        <a href="https://github.com/Nerdtrovert/mini-shell" target="_blank" rel="noreferrer">View on GitHub →</a>
                     </div>
-                    <span class="silkscreen-label">SYS-MARS-EXHIB-01</span>
-                    <div class="test-pad">TP_MARS</div>
+                    <span class="silkscreen-label">PRJ-MN-SHELL-04</span>
+                    <div class="test-pad">TP_SHELL</div>
                 </article>
 
                 <!-- 4. EdgeAI-Predict -->
@@ -353,6 +337,26 @@
                     </div>
                     <span class="silkscreen-label">PRJ-EDGE-AI-05</span>
                     <div class="test-pad">TP_EDGE</div>
+                </article>
+
+                <article class="project-card featured-project architecture-labs">
+                    <div class="project-topline">
+                        <span class="project-badge">ACTIVE LABS</span>
+                        <span class="project-stack">C / C++ · RISC-V ISA · gem5 Ruby · herd7</span>
+                    </div>
+                    <h3>Hardware &amp; Architecture Labs</h3>
+                    <p class="project-desc">
+                        <strong>RISC-V CPU Simulator.</strong> Implemented a working fetch, decode, and execute pipeline in C/C++ that decodes RISC-V ISA instructions and tracks register-file state as instructions execute.
+                    </p>
+                    <p class="project-desc">
+                        <strong>Multicore Cache Coherence Verification Lab.</strong> Configuring gem5 with <code>PROTOCOL=MESI_Two_Level</code> and <code>RUBY=y</code> to inspect cache state transitions, and using herd7 litmus tests to check allowed outcomes under multicore memory consistency models.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/Nerdtrovert/rv32i-iss" target="_blank" rel="noreferrer">RISC-V simulator on GitHub →</a>
+                        <a href="https://github.com/sudhanva1608/MESI_Cache_Verification" target="_blank" rel="noreferrer">MESI verification on GitHub →</a>
+                    </div>
+                    <span class="silkscreen-label">LAB-ARCH-01</span>
+                    <div class="test-pad">TP_ARCH</div>
                 </article>
 
             </div>
@@ -373,20 +377,20 @@
 
             <div class="project-grid">
 
-                <!-- 1. Mini Shell -->
+                <!-- 1. Mars Mission Control -->
                 <article class="project-card">
                     <div class="project-topline">
-                        <span class="project-stack">C · Linux · POSIX · Process Management</span>
+                        <span class="project-stack">ESP32 · Raspberry Pi · C++ · Python · WebSocket · HTML5</span>
                     </div>
-                    <h3>Mini Shell — Unix-Like Shell</h3>
+                    <h3>Mars Mission Control — Distributed Exhibition Telemetry</h3>
                     <p class="project-desc">
-                        A custom Unix shell written in C. Implements process creation and execution via <code>fork()</code> and <code>execvp()</code>, multi-stage pipe cascades (<code>pipe()</code>, <code>dup2()</code>) with strict descriptor closure in parent and child to prevent read blocking, I/O redirection (<code>&lt;</code>, <code>&gt;</code>), and foreground process signal isolation (<code>SIGINT</code> ignored by shell, restored in child).
+                        A distributed telemetry system for a Mars-themed science exhibition. I built the ESP32 lander controller and helped integrate the Raspberry Pi gateway and its real-time WebSocket dashboard for lander, rover, and drone telemetry.
                     </p>
                     <div class="project-links">
-                        <a href="https://github.com/Nerdtrovert/mini-shell" target="_blank" rel="noreferrer">View on GitHub →</a>
+                        <a href="https://github.com/Nerdtrovert/mars-mission-control" target="_blank" rel="noreferrer">View on GitHub →</a>
                     </div>
-                    <span class="silkscreen-label">PRJ-MN-SHELL-04</span>
-                    <div class="test-pad">TP_SHELL</div>
+                    <span class="silkscreen-label">SYS-MARS-EXHIB-01</span>
+                    <div class="test-pad">TP_MARS</div>
                 </article>
 
                 <!-- 2. DegradeWatch -->
@@ -468,7 +472,7 @@
             </div>
             <div class="section-heading">
                 <p class="section-tag">Technical Toolkit</p>
-                <h2>Systems, embedded, and software technologies I build with.</h2>
+                <h2>Tools for systems programming, embedded development, and architecture verification.</h2>
             </div>
             <div class="skill-categories">
                 <!-- A. Systems Engineering (Core Focus) -->
@@ -515,6 +519,23 @@
                     <div class="test-pad">TP_EMB_SK</div>
                 </div>
 
+                <div class="skill-group primary-discipline">
+                    <p class="skill-group-label">Computer Architecture &amp; Verification</p>
+                    <div class="skill-list">
+                        <span>RISC-V ISA</span>
+                        <span>Cache Coherence (MESI)</span>
+                        <span>gem5</span>
+                        <span>herd7</span>
+                        <span>Cycle-Accurate Profiling (CCOUNT)</span>
+                        <span>GDB</span>
+                        <span>Valgrind</span>
+                        <span>ASan</span>
+                        <span>strace</span>
+                    </div>
+                    <span class="silkscreen-label">CORE-ARCH-05</span>
+                    <div class="test-pad">TP_ARCH_SK</div>
+                </div>
+
                 <!-- D. Backend & Storage -->
                 <div class="skill-group">
                     <p class="skill-group-label">Backend &amp; Storage</p>
@@ -547,8 +568,9 @@
             </div>
             <div class="spotlight-grid">
                 <article class="spotlight-card">
-                    <h3>Dr. H.N. National College of Engineering</h3>
-                    <p>Bachelor of Engineering in Computer Science &amp; Engineering (affiliated to VTU)</p>
+                    <h3>H N N College of Engineering</h3>
+                    <p>Bachelor of Engineering in Computer Science &amp; Engineering</p>
+                    <p>Affiliated to VTU</p>
                     <br>
                     <p>Class of 2028 · CGPA: 9.2</p>
                     <p style="margin-top: 0.5rem; color: var(--muted); font-size: 0.88rem;">Focus on Operating Systems, Computer Architecture, Networks, and Database Systems.</p>
@@ -591,7 +613,7 @@
                 <article class="spotlight-card">
                     <h3>Current Exploration</h3>
                     <p>
-                        Investigating Linux userspace-kernel interfaces, analyzing network packets with <code>tcpdump</code>, writing socket protocols, and analyzing low-level memory footprints.
+                        Analyzing RISC-V microarchitecture pipelines, verifying MESI cache coherence protocols in gem5, and characterizing dual-core RTOS synchronization latency on Xtensa LX6.
                     </p>
                     <span class="silkscreen-label">EXEC-FOCUS</span>
                     <div class="test-pad">TP_EX1</div>
@@ -600,7 +622,7 @@
                 <article class="spotlight-card">
                     <h3>Exploring Next</h3>
                     <p>
-                        Prototyping minimal Linux device drivers, analyzing FreeRTOS scheduler internals, and flashing custom minimal embedded Linux kernels on development boards.
+                        Exploring dynamic fault recovery and work stealing on dual-core microcontrollers, SystemVerilog assertions (SVA) with Verilator, and the internals of Linux kernel modules and character drivers.
                     </p>
                     <span class="silkscreen-label">EXEC-NEXT</span>
                     <div class="test-pad">TP_EX2</div>
@@ -620,7 +642,7 @@
                     <strong>prajwalnavada74@gmail.com</strong>
                     <span class="silkscreen-label">PORT-SMTP</span>
                 </a>
-                <a class="contact-card" href="https://www.linkedin.com/in/prajwal-navada-g-p-387891292/"
+                <a class="contact-card" href="https://www.linkedin.com/in/prajwalnavadagp/"
                     target="_blank">
                     <span>LinkedIn</span>
                     <strong>Prajwal Navada G P</strong>
@@ -636,9 +658,14 @@
  
         <footer>
             <p>
-                Hacking on systems, networks, and low-level code. Dr. H.N. National College of Engineering (affiliated to VTU).
+                I build firmware and Linux systems software, and explore how processors behave under the hood.
             </p>
-            <p>Designed & built by Prajwal Navada G P.</p>
+            <p>
+                Open to opportunities ·
+                <a href="https://github.com/Nerdtrovert/" target="_blank" rel="noreferrer">Prajwal Navada G P</a> ·
+                <a href="mailto:prajwalnavada74@gmail.com">Email</a> ·
+                <a href="https://www.linkedin.com/in/prajwalnavadagp/" target="_blank" rel="noreferrer">LinkedIn</a>
+            </p>
         </footer>
     </div>
 
@@ -680,7 +707,7 @@
                 { l1: "> CONNECTED TO HOST", l2: "> RX_DATA: 4096B..", delay: 900 },
                 { l1: "> DECOMPRESSING DATA", l2: "> DATA PACKETS OK", delay: 1350 },
                 { l1: "> ROUTING SCHEMATIC", l2: "> TRACES: ENABLING", delay: 1800 },
-                { l1: "> CORES ENABLED: 4/4", l2: "> BOOT COMPLETED!", delay: 2500 }
+                { l1: "> CORES ENABLED: 2/2", l2: "> BOOT COMPLETED!", delay: 2500 }
             ];
             
             phases.forEach(phase => {
@@ -1058,7 +1085,7 @@
                 }, 900);
 
                 setTimeout(() => {
-                    lcdLine1.textContent = "> CORES ENABLED: 4/4";
+                    lcdLine1.textContent = "> CORES ENABLED: 2/2";
                     lcdLine2.textContent = "> BOOT COMPLETED!";
                 }, 1400);
 
@@ -1239,28 +1266,32 @@
                     oled.classList.add('oled-glitch');
                 }
                 
-                // Jumble the text contents temporarily
-                const texts = card.querySelectorAll('h3, p, span, strong, a, .m2-title, .m2-desc, .project-desc');
-                const originalHTMLs = [];
-                texts.forEach((el, idx) => {
-                    originalHTMLs[idx] = el.innerHTML;
-                    // Only scramble leaf nodes to prevent destroying nested tags
-                    if (el.children.length === 0) {
-                        el.textContent = scrambleText(el.textContent);
-                    }
-                });
+                const restoreText = scrambleCardText(card);
                 
                 setTimeout(() => {
                     card.classList.remove('short-circuit-active');
                     if (oled) {
                         oled.classList.remove('oled-glitch');
                     }
-                    // Restore original HTML perfectly
-                    texts.forEach((el, idx) => {
-                        el.innerHTML = originalHTMLs[idx];
-                    });
+                    restoreText();
                 }, 850);
             }
+        }
+
+        function scrambleCardText(card) {
+            const elements = card.querySelectorAll('h3, p, span, strong, a, .m2-title, .m2-desc, .project-desc');
+            const originalHTML = new Map();
+            for (const element of elements) {
+                // Leave containers intact so their child nodes and handlers survive.
+                if (element.children.length !== 0) continue;
+                originalHTML.set(element, element.innerHTML);
+                element.textContent = scrambleText(element.textContent);
+            }
+            return () => {
+                for (const [element, markup] of originalHTML) {
+                    element.innerHTML = markup;
+                }
+            };
         }
 
         function scrambleText(text) {
@@ -1346,17 +1377,13 @@
                 // Pick a random card component
                 const randomIndex = Math.floor(Math.random() * cachedCards.length);
                 const randomCard = cachedCards[randomIndex];
+                if (randomCard.classList.contains('short-circuit-active')) return;
 
                 // Trigger power hiccup: lose VCC, shake, and scramble logic registers
                 randomCard.classList.remove('powered-on');
                 randomCard.classList.add('short-circuit-active');
 
-                const texts = randomCard.querySelectorAll('h3, p, span, strong, a, .m2-title, .m2-desc, .project-desc');
-                const originalTexts = [];
-                texts.forEach((el, idx) => {
-                    originalTexts[idx] = el.textContent;
-                    el.textContent = scrambleText(el.textContent);
-                });
+                const restoreText = scrambleCardText(randomCard);
 
                 // 40% chance the main OLED monitor also flickers in sympathy with the voltage drop
                 const oled = document.querySelector('.oled-display');
@@ -1369,9 +1396,7 @@
                     randomCard.classList.add('powered-on');
                     if (triggerOled && oled) oled.classList.remove('oled-glitch');
 
-                    texts.forEach((el, idx) => {
-                        el.textContent = originalTexts[idx];
-                    });
+                    restoreText();
                 }, 850);
             }, 14000); // Check power stability every 14 seconds
 

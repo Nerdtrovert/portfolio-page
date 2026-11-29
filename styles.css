@@ -665,6 +665,8 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 43%;
+    transform: rotate(-2deg) scale(1.05);
     /* Retro green phosphorous CRT glow filter */
     filter: grayscale(100%) brightness(1.15) contrast(1.5) sepia(100%) hue-rotate(85deg) saturate(600%);
     opacity: 0.92;
@@ -673,7 +675,7 @@ a {
 }
 
 .oled-display:hover .oled-photo {
-    transform: scale(1.06);
+    transform: rotate(-2deg) scale(1.11);
 }
 
 /* On-Screen Display (OSD) for monitor modes */
@@ -1079,6 +1081,10 @@ a {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.2rem;
+}
+
+.architecture-labs {
+    grid-column: 1 / -1;
 }
 
 @media (max-width: 840px) {
@@ -1497,41 +1503,6 @@ a {
 
 .vcore-subpanel li strong {
     color: var(--text);
-}
-
-/* Architecture Spec Box for Exhibition Subsystems */
-.architecture-spec-box {
-    background: rgba(42, 50, 61, 0.04);
-    border: 1px dashed rgba(42, 50, 61, 0.3);
-    border-radius: 3px;
-    padding: 0.65rem 0.85rem;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 0.82rem;
-    margin-top: auto;
-    margin-bottom: 0.4rem;
-    position: relative;
-    z-index: 2;
-}
-
-.spec-label {
-    display: block;
-    color: var(--secondary);
-    font-weight: 700;
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.35rem;
-}
-
-.spec-nodes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem 0.9rem;
-    color: var(--muted);
-}
-
-.spec-nodes span {
-    display: inline-flex;
-    align-items: center;
 }
 
 .lab-status-tag {
