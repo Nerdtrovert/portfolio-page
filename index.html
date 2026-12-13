@@ -55,6 +55,12 @@
                     </span>
                     <span class="switch-label">RST</span>
                 </div>
+                    <div class="pcb-tactile-switch theme-switch" onclick="toggleTheme()" title="Toggle dark mode" style="margin-left: 8px;">
+                        <span class="switch-metal-base">
+                            <span class="switch-plunger" style="background: #d58a57;"></span>
+                        </span>
+                        <span class="switch-label" id="theme-switch-label">NIGHT</span>
+                    </div>
             </div>
 
             <div class="hamburger" id="hamburger">
@@ -72,7 +78,7 @@
                 </div>
                 <p class="eyebrow">Software Engineer · Systems & Embedded Developer</p>
                 <h1>
-                    I build systems software and embedded projects from scratch — mostly to understand how they actually work.
+                    I build systems software and embedded projects.
                 </h1>
                 <p class="hero-description">
                     Third-year CSE student (CGPA 9.2). I spend most of my time on Linux, systems programming, and embedded work — writing things like a Mini-Redis, a Unix shell, and a concurrent HTTP server in C, and doing bare-metal dual-core RTOS benchmarking on ESP32. I like understanding why something works, not just making it work.
@@ -89,11 +95,10 @@
                 <canvas id="networkCanvas" class="network-canvas"></canvas>
                 <div class="board-layout">
                     <!-- Retro Vintage CRT Monitor -->
-                    <div class="oled-display cpu-socket">
+                    <div class="oled-display cpu-socket crt-booting">
                         <div class="retro-monitor-wrapper">
                             <img src="images/retro_monitor.png" alt="Retro Monitor" class="retro-monitor-casing" />
                             <div class="oled-screen-glass">
-                                <div class="screen-mode-osd">MODE: CRT-GREEN</div>
                                 <div class="crt-scanlines"></div>
                                 <div class="crt-static-overlay"></div>
                                 <img src="images/profile.png" alt="Prajwal Navada G P" class="oled-photo mode-green" loading="eager" />
@@ -103,14 +108,15 @@
                             <div class="oled-info">
                                 <span>VINTAGE CRT</span>
                                 <span>SYSTEMS CORE</span>
+                                <span class="screen-mode-osd" id="screen-mode-osd" role="status" aria-live="polite" aria-atomic="true">GREEN PHOSPHOR</span>
                             </div>
                             <div class="pcb-buttons" style="display: flex; gap: 8px; align-items: center;">
-                                <div class="pcb-tactile-switch" onclick="cycleMonitorMode()" title="Cycle Display Mode">
+                                <button class="pcb-tactile-switch" id="crt-mode-control" type="button" onclick="cycleMonitorMode()" aria-label="Cycle CRT display mode. Current mode: GREEN PHOSPHOR" title="Cycle CRT display mode">
                                     <span class="switch-metal-base">
                                         <span class="switch-plunger" style="background: #2563eb;"></span>
                                     </span>
                                     <span class="switch-label">MODE</span>
-                                </div>
+                                </button>
                                 <div class="pcb-tactile-switch" onclick="triggerMonitorReset()" title="Reset Monitor">
                                     <span class="switch-metal-base">
                                         <span class="switch-plunger"></span>
@@ -197,7 +203,7 @@
             </div>
         </section>
 
-        <!-- 3. CURRENT WORK — V-CORE -->
+        <!-- 3. CURRENT WORK — V-CORE & MESI -->
         <section id="current-work" class="section">
             <div class="margin-rst-switch" onclick="triggerGlobalReset()" title="Reset ESP32 board">
                 <span class="switch-metal-base">
@@ -207,52 +213,99 @@
             </div>
             <div class="section-heading">
                 <p class="section-tag">Current Work</p>
-                <h2>V-Core — Dual-Core Parallel Computing &amp; Execution Latency Characterization</h2>
+                <h2>Current Research — Multicore Embedded Systems &amp; Hardware Verification</h2>
             </div>
 
             <article class="project-card vcore-workbench-card featured-project">
                 <div class="project-topline">
-                    <span class="project-badge">PHASE 1 COMPLETE</span>
-                    <span class="project-stack">ESP32 (Xtensa LX6) · C / ESP-IDF · FreeRTOS · Hardware Cycle Counter</span>
+                    <div class="vcore-statuses">
+                        <span class="project-badge">MANUSCRIPT SUBMITTED</span>
+                    </div>
+                    <span class="project-stack">ESP32-WROOM-32 · Xtensa LX6 · C · ESP-IDF · FreeRTOS · Hardware Cycle Counter</span>
                 </div>
+                <h3>V-Core — Dual-Core Execution &amp; Real-Time Responsiveness Characterization</h3>
                 <p class="project-desc">
-                    An ongoing ESP32 research project measuring compute and synchronization costs under FreeRTOS to understand when splitting work across both Xtensa LX6 cores pays off. There is no public repository while the research is underway.
+                    An experimental study of dual-core execution on the ESP32, investigating when parallelising embedded workloads becomes beneficial and how execution configurations affect concurrent real-time task responsiveness.
                 </p>
 
                 <div class="vcore-grid">
                     <div class="vcore-subpanel">
-                        <span class="vcore-subpanel-title">Phase 1 Benchmark Results</span>
+                        <span class="vcore-subpanel-title">RESEARCH FINDINGS</span>
                         <ul>
                             <li>
-                                <strong>Cycle-Accurate Benchmarks:</strong> Integer dot products scaled linearly at about 30 cycles per element on both cores across five workload sizes, measured with <code>CCOUNT</code>.
+                                <strong>Workload-Dependent Parallelization</strong>
+                                <p>Compared identical compiled integer dot-product kernels across 15 workload sizes. Dual-core execution became advantageous between 384 and 512 elements, reaching a 1.805× median-based speedup at 4096 elements.</p>
                             </li>
                             <li>
-                                <strong>Synchronization Benchmarks:</strong> Compared same-core and cross-core signaling under FreeRTOS. Cross-core polling had lower latency than task notifications in the baseline tests.
+                                <strong>Periodic Task Responsiveness</strong>
+                                <p>Evaluated execution mode, synchronization, task priority, core placement and nominal release-phase offsets. Measured system-task response latencies ranged from 72 µs to 739 µs at a nominal 0 µs phase offset across the evaluated configurations.</p>
                             </li>
                         </ul>
                     </div>
 
                     <div class="vcore-subpanel">
-                        <span class="vcore-subpanel-title">Ongoing Investigations</span>
+                        <span class="vcore-subpanel-title">RESEARCH OUTPUT</span>
                         <ul>
                             <li>
-                                <strong>Dual-Core Workload Partitioning:</strong> Testing when parallel execution starts to outperform a single core.
-                            </li>
-                            <li>
-                                <strong>Crossbar / SRAM Bus Contention Analysis:</strong> Profiling the cost of simultaneous access to shared internal SRAM by both Xtensa cores.
-                            </li>
-                            <li>
-                                <strong>Inter-Core Jitter Analysis:</strong> Measuring timing variance and latency distribution across workload sizes and core placements.
+                                <strong>Manuscript Submitted</strong>
+                                <p>Research manuscript submitted to IEEE Embedded Systems Letters for publication consideration.</p>
+                                <p>The study demonstrates why computational speedup alone is insufficient to characterise multicore effectiveness in timing-sensitive embedded systems.</p>
                             </li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="project-links vcore-links">
-                    <span class="lab-status-tag"><span class="active-pulse-dot"></span> CURRENTLY WORKING</span>
+                    <span class="lab-status-tag"><span class="active-pulse-dot"></span> RESEARCH PHASE COMPLETE · MANUSCRIPT SUBMITTED</span>
                 </div>
                 <span class="silkscreen-label">EXP-ESP32-VCORE-08</span>
                 <div class="test-pad">TP_VCORE</div>
+            </article>
+
+            <article class="project-card vcore-workbench-card featured-project">
+                <div class="project-topline">
+                    <div class="vcore-statuses">
+                        <span class="project-badge">MANUSCRIPT IN PROGRESS</span>
+                    </div>
+                    <span class="project-stack">C++ · Google Test · Fault Injection · Reference-Model Checking</span>
+                </div>
+                <h3>MESI Cache Coherence Verification</h3>
+                <p class="project-desc">
+                    A collaborative cache-coherence verification project investigating the detection capabilities and blind spots of complementary verification checks for MESI protocol behaviour.
+                </p>
+                <p class="project-desc">
+                    <em>Developed collaboratively; simulator implementation by a project teammate.</em>
+                </p>
+
+                <div class="vcore-grid">
+                    <div class="vcore-subpanel">
+                        <span class="vcore-subpanel-title">MY CONTRIBUTION — VERIFICATION &amp; RESEARCH</span>
+                        <ul>
+                            <li>Developed the C++ verification engine and checking mechanisms.</li>
+                            <li>Implemented fault-injection experiments across eight deterministic fault classes.</li>
+                            <li>Evaluated seven combinations of invariant (I), reference-data (D) and transition-conformance (T) checking.</li>
+                            <li>Analysed detection coverage, blind spots and verification overhead.</li>
+                            <li>Led the experimental analysis and research manuscript preparation.</li>
+                        </ul>
+                    </div>
+
+                    <div class="vcore-subpanel">
+                        <span class="vcore-subpanel-title">RESEARCH FINDINGS</span>
+                        <ul>
+                            <li>D+T detected all activated campaigns in the evaluated fault set.</li>
+                            <li>I identified structural ownership violations that data checking could miss.</li>
+                            <li>Identified observation-dependent detection gaps involving skipped downgrades and invalidations.</li>
+                            <li>All-tracked-address verification averaged 4.16× the execution time of accessed-address verification.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-links vcore-links">
+                    <span class="lab-status-tag"><span class="active-pulse-dot"></span> CURRENT STATUS: MANUSCRIPT IN PROGRESS · SystemVerilog RTL integration and Verilator-based co-simulation are planned as a subsequent phase.</span>
+                    <a href="https://github.com/Nerdtrovert/MESI_Cache_Verification" target="_blank" rel="noreferrer">View on GitHub →</a>
+                </div>
+                <span class="silkscreen-label">RES-MESI-02</span>
+                <div class="test-pad">TP_MESI</div>
             </article>
         </section>
 
@@ -291,12 +344,18 @@
                 <!-- 2. Mini-HTTP -->
                 <article class="project-card featured-project">
                     <div class="project-topline">
-                        <span class="project-badge">HTTP/1.1 · EVENT-DRIVEN</span>
-                        <span class="project-stack">C · POSIX Sockets · I/O Multiplexing · poll() / select() · ASan</span>
+                        <span class="project-badge">EVENT-DRIVEN I/O</span>
+                        <span class="project-stack">C · POSIX Sockets · TCP/IP · poll() · Nonblocking I/O</span>
                     </div>
-                    <h3>Mini-HTTP — Concurrent HTTP Server</h3>
+                    <h3>Mini HTTP Server — Event-Driven Static File Server</h3>
                     <p class="project-desc">
-                        A concurrent HTTP/1.1 server written in C, systematically evolved across five versions: single-client blocking baseline (V1) → static file serving with MIME detection and path-traversal security (V2) → multi-process concurrency via <code>fork()</code> (V3) → event-driven I/O multiplexing with <code>select()</code> (V4) → single-process event loop using <code>poll()</code> with O(1) connection compaction (V5). Validated memory-safe and leak-free using AddressSanitizer (ASan) and Valgrind.
+                        A hand-built HTTP/1.1 static-file server in C, built directly on POSIX TCP sockets without an HTTP framework. The current implementation uses a single-process <code>poll()</code> event loop to manage multiple client connections, nonblocking accepted sockets, and per-client request and response state.
+                    </p>
+                    <p class="project-desc">
+                        Supports GET and HEAD requests, MIME-type selection, partial response writes, and 4 KiB file streaming. The project also explores the evolution from an earlier <code>select()</code>-based implementation to the current <code>poll()</code>-based event loop.
+                    </p>
+                    <p class="project-desc">
+                        <strong>Engineering focus:</strong> File-descriptor management, event-driven networking, TCP stream handling, partial I/O and connection lifecycle management.
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/http-server" target="_blank" rel="noreferrer">View on GitHub →</a>
@@ -342,18 +401,14 @@
                 <article class="project-card featured-project architecture-labs">
                     <div class="project-topline">
                         <span class="project-badge">ACTIVE LABS</span>
-                        <span class="project-stack">C / C++ · RISC-V ISA · gem5 Ruby · herd7</span>
+                        <span class="project-stack">C / C++ · RISC-V ISA</span>
                     </div>
                     <h3>Hardware &amp; Architecture Labs</h3>
                     <p class="project-desc">
                         <strong>RISC-V CPU Simulator.</strong> Implemented a working fetch, decode, and execute pipeline in C/C++ that decodes RISC-V ISA instructions and tracks register-file state as instructions execute.
                     </p>
-                    <p class="project-desc">
-                        <strong>Multicore Cache Coherence Verification Lab.</strong> Configuring gem5 with <code>PROTOCOL=MESI_Two_Level</code> and <code>RUBY=y</code> to inspect cache state transitions, and using herd7 litmus tests to check allowed outcomes under multicore memory consistency models.
-                    </p>
                     <div class="project-links">
                         <a href="https://github.com/Nerdtrovert/rv32i-iss" target="_blank" rel="noreferrer">RISC-V simulator on GitHub →</a>
-                        <a href="https://github.com/sudhanva1608/MESI_Cache_Verification" target="_blank" rel="noreferrer">MESI verification on GitHub →</a>
                     </div>
                     <span class="silkscreen-label">LAB-ARCH-01</span>
                     <div class="test-pad">TP_ARCH</div>
@@ -677,6 +732,40 @@
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('navLinks');
 
+        function readPreference(key) {
+            try {
+                return localStorage.getItem(key);
+            } catch (error) {
+                console.warn(`Unable to read saved preference "${key}".`, error);
+                return null;
+            }
+        }
+
+        function writePreference(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch (error) {
+                console.warn(`Unable to save preference "${key}".`, error);
+            }
+        }
+
+        // Persist the visual theme without changing the CRT's tactile identity.
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.body.classList.toggle('dark', isDark);
+            const label = document.getElementById('theme-switch-label');
+            if (label) label.textContent = isDark ? 'DAY' : 'NIGHT';
+            writePreference('portfolio-theme', isDark ? 'dark' : 'light');
+        }
+
+        function toggleTheme() {
+            applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+            applyMonitorMode(currentMonitorModeIdx);
+        }
+
+        const savedTheme = readPreference('portfolio-theme');
+        applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
         hamburger.addEventListener('click', () => {
             navLinks.classList.toggle('active');
             hamburger.classList.toggle('active');
@@ -696,53 +785,14 @@
             }
         });
 
-        // Power on sequence
+        // Keep the full-page reset overlay out of the initial page render.
         const powerOnOverlay = document.getElementById('power-on-overlay');
-        const lcdLine1 = document.querySelector('.lcd-line-1');
-        const lcdLine2 = document.querySelector('.lcd-line-2');
-        if (powerOnOverlay && lcdLine1 && lcdLine2) {
-            const phases = [
-                { l1: "> POWER: SUCCESSFUL", l2: "> INITIALIZING...", delay: 50 },
-                { l1: "> CONNECTING BUS..", l2: "> WIRES: ROUTING", delay: 450 },
-                { l1: "> CONNECTED TO HOST", l2: "> RX_DATA: 4096B..", delay: 900 },
-                { l1: "> DECOMPRESSING DATA", l2: "> DATA PACKETS OK", delay: 1350 },
-                { l1: "> ROUTING SCHEMATIC", l2: "> TRACES: ENABLING", delay: 1800 },
-                { l1: "> CORES ENABLED: 2/2", l2: "> BOOT COMPLETED!", delay: 2500 }
-            ];
-            
-            phases.forEach(phase => {
-                setTimeout(() => {
-                    lcdLine1.textContent = phase.l1;
-                    lcdLine2.textContent = phase.l2;
-                    
-                    // Trigger canvas wire drawing while the BIOS screen is still active!
-                    if (phase.l1 === "> ROUTING SCHEMATIC") {
-                        startSchematicAnimation();
-                    }
-                }, phase.delay);
-            });
- 
-            // Remove overlay after power on animation completes
-            setTimeout(() => {
-                // Trigger fullscreen glitch once for 250ms
-                document.body.classList.add('global-glitch-active');
-                
-                setTimeout(() => {
-                    document.body.classList.remove('global-glitch-active');
-                    
-                    powerOnOverlay.style.opacity = '0';
-                    document.body.classList.remove('boot-hidden'); // Fade page text/cards in!
-                    
-                    // Surge power to cards now that connection is established
-                    triggerCardPowerSurge();
-                    
-                    setTimeout(() => {
-                        powerOnOverlay.style.display = 'none';
-                        // Start background power hiccup monitoring loop
-                        startPowerHiccups();
-                    }, 1200); // Match the 1.2s CSS transition
-                }, 250);
-            }, 3000); // ~3.0s total boot sequence (reduced from 3.2s)
+        if (powerOnOverlay) {
+            powerOnOverlay.style.display = 'none';
+            powerOnOverlay.style.opacity = '0';
+            document.body.classList.remove('boot-hidden');
+            document.querySelectorAll('.project-card, .spotlight-card, .skill-group, .contact-card, .m2-module')
+                .forEach(card => card.classList.add('powered-on'));
         }
 
         // Hand-drawn circuit schematic simulation in hero section
@@ -1051,6 +1101,24 @@
         function triggerGlobalReset() {
             const overlay = document.getElementById('power-on-overlay');
             if (overlay) {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    overlay.style.display = 'none';
+                    overlay.style.opacity = '0';
+                    document.body.classList.remove('boot-hidden', 'global-glitch-active');
+                    document.querySelectorAll('.project-card, .spotlight-card, .skill-group, .contact-card, .m2-module')
+                        .forEach(card => card.classList.add('powered-on'));
+
+                    const oled = document.querySelector('.oled-display');
+                    const staticOverlay = oled?.querySelector('.crt-static-overlay');
+                    if (oled) oled.classList.remove('oled-glitch');
+                    if (staticOverlay) {
+                        staticOverlay.style.background = '';
+                        staticOverlay.style.opacity = '';
+                    }
+                    applyMonitorMode(0, true);
+                    return;
+                }
+
                 const lcdLine1 = document.querySelector('.lcd-line-1');
                 const lcdLine2 = document.querySelector('.lcd-line-2');
                 if (lcdLine1 && lcdLine2) {
@@ -1113,193 +1181,87 @@
 
         // Display Modes configuration for Vintage Monitor
         const monitorModes = [
-            { name: 'CRT-GREEN', className: 'mode-green', labelColor: '#4ade80' },
-            { name: 'NEGATIVE', className: 'mode-negative', labelColor: '#f43f5e' },
-            { name: 'COLOUR', className: 'mode-color', labelColor: '#a855f7' },
-            { name: 'ARTIST', className: 'mode-artist', labelColor: '#f97316' },
-            { name: 'B&W', className: 'mode-bw', labelColor: '#cbd5e1' }
+            { id: 'green', label: 'GREEN PHOSPHOR', className: 'mode-green', lightColor: '#15803d', darkColor: '#4ade80' },
+            { id: 'colour', label: 'COLOUR', className: 'mode-color', lightColor: '#6d28d9', darkColor: '#a855f7' },
+            { id: 'amber', label: 'AMBER PHOSPHOR', className: 'mode-amber', lightColor: '#92400e', darkColor: '#fbbf24' },
+            { id: 'bw', label: 'B&W', className: 'mode-bw', lightColor: '#475569', darkColor: '#cbd5e1' }
         ];
-        let currentMonitorModeIdx = 0;
+        const savedMonitorMode = readPreference('portfolio-crt-mode');
+        const savedMonitorModeIdx = monitorModes.findIndex(mode => mode.id === savedMonitorMode);
+        let currentMonitorModeIdx = savedMonitorModeIdx >= 0 ? savedMonitorModeIdx : 0;
+
+        function applyMonitorMode(modeIndex, persist = false) {
+            currentMonitorModeIdx = modeIndex;
+            const mode = monitorModes[currentMonitorModeIdx];
+            const oled = document.querySelector('.oled-display');
+            const oledPhoto = oled?.querySelector('.oled-photo');
+            const osd = document.getElementById('screen-mode-osd');
+            const modeControl = document.getElementById('crt-mode-control');
+            const staticOverlay = oled?.querySelector('.crt-static-overlay');
+
+            if (oledPhoto) {
+                monitorModes.forEach(item => oledPhoto.classList.remove(item.className));
+                oledPhoto.classList.add(mode.className);
+                oledPhoto.style.filter = '';
+                oledPhoto.style.opacity = '';
+            }
+            if (staticOverlay) {
+                staticOverlay.style.background = '';
+                staticOverlay.style.opacity = '';
+            }
+
+            if (osd) {
+                osd.textContent = mode.label;
+                osd.style.color = document.body.classList.contains('dark') ? mode.darkColor : mode.lightColor;
+            }
+            if (modeControl) {
+                modeControl.setAttribute('aria-label', `Cycle CRT display mode. Current mode: ${mode.label}`);
+            }
+            if (persist) writePreference('portfolio-crt-mode', mode.id);
+        }
+
+        applyMonitorMode(currentMonitorModeIdx);
+
+        const oledDisplay = document.querySelector('.oled-display');
+        if (oledDisplay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setTimeout(() => oledDisplay.classList.remove('crt-booting'), 320);
+        } else {
+            oledDisplay?.classList.remove('crt-booting');
+        }
 
         function cycleMonitorMode() {
-            const oled = document.querySelector('.oled-display');
-            if (!oled) return;
-            
-            const oledPhoto = oled.querySelector('.oled-photo');
-            const staticOverlay = oled.querySelector('.crt-static-overlay');
-            const osd = oled.querySelector('.screen-mode-osd');
-            
-            // Increment mode index
-            currentMonitorModeIdx = (currentMonitorModeIdx + 1) % monitorModes.length;
-            const targetMode = monitorModes[currentMonitorModeIdx];
-            
-            // 1. Trigger glitch transition
-            oled.classList.add('oled-glitch');
-            if (staticOverlay) {
-                // snowy noise static
-                staticOverlay.style.background = 'repeating-radial-gradient(circle, #eff6ff, #000 2px, #eff6ff 4px)';
-                staticOverlay.style.opacity = '0.95';
-            }
-            if (oledPhoto) {
-                oledPhoto.style.opacity = '0';
-            }
-            
-            // 2. Change the classes while screen is glitched
-            setTimeout(() => {
-                if (oledPhoto) {
-                    // Remove all mode classes
-                    monitorModes.forEach(m => oledPhoto.classList.remove(m.className));
-                    // Add new mode class
-                    oledPhoto.classList.add(targetMode.className);
-                    // Clear custom filters set by reset sweep
-                    oledPhoto.style.filter = '';
-                }
-                
-                // Show OSD (On-Screen Display) text
-                if (osd) {
-                    osd.textContent = `MODE: ${targetMode.name}`;
-                    osd.style.color = targetMode.labelColor;
-                    osd.style.textShadow = `0 0 6px ${targetMode.labelColor}`;
-                    osd.classList.add('visible');
-                }
-            }, 250);
-            
-            // 3. Recover screen from glitch
-            setTimeout(() => {
-                if (staticOverlay) {
-                    staticOverlay.style.opacity = '0';
-                }
-                if (oledPhoto) {
-                    oledPhoto.style.opacity = targetMode.name === 'COLOUR' ? '1' : '0.92';
-                }
-                oled.classList.remove('oled-glitch');
-            }, 550);
-            
-            // 4. Hide OSD after a delay
-            setTimeout(() => {
-                if (osd && osd.textContent.includes(targetMode.name)) {
-                    osd.classList.remove('visible');
-                }
-            }, 1800);
+            applyMonitorMode((currentMonitorModeIdx + 1) % monitorModes.length, true);
         }
 
         // Local Monitor Reset (resets only the display, not the whole page)
         function triggerMonitorReset() {
             const oled = document.querySelector('.oled-display');
-            if (oled) {
+            if (!oled) return;
+
+            const staticOverlay = oled.querySelector('.crt-static-overlay');
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 oled.classList.add('oled-glitch');
-                const oledPhoto = oled.querySelector('.oled-photo');
-                const staticOverlay = oled.querySelector('.crt-static-overlay');
-                const osd = oled.querySelector('.screen-mode-osd');
-                
-                // Stage 1: Display color bars at full opacity, shake screen, hide photo
-                if (staticOverlay) {
-                    staticOverlay.style.background = ''; // reset to color bars
-                    staticOverlay.style.opacity = '0.95';
-                }
-                if (oledPhoto) {
-                    oledPhoto.style.opacity = '0';
-                }
-                
-                // Stage 2: Stop major shake, switch color bars to snowy noise static
+                if (staticOverlay) staticOverlay.style.opacity = '0.45';
                 setTimeout(() => {
-                    if (staticOverlay) {
-                        staticOverlay.style.background = 'repeating-radial-gradient(circle, #eff6ff, #000 2px, #eff6ff 4px)';
-                    }
                     oled.classList.remove('oled-glitch');
-                    
-                    // Reset mode class to default mode-green
-                    if (oledPhoto) {
-                        monitorModes.forEach(m => oledPhoto.classList.remove(m.className));
-                        oledPhoto.classList.add('mode-green');
-                    }
-                    currentMonitorModeIdx = 0; // back to green
-                    
-                    if (osd) {
-                        osd.textContent = 'SYSTEM RESET';
-                        osd.style.color = '#4ade80';
-                        osd.style.textShadow = '0 0 6px #4ade80';
-                        osd.classList.add('visible');
-                    }
-                }, 500);
-
-                // Stage 3: Fade static out, sweep picture back in
-                setTimeout(() => {
-                    if (staticOverlay) {
-                        staticOverlay.style.opacity = '0';
-                    }
-                    if (oledPhoto) {
-                        oledPhoto.style.opacity = '0.92';
-                        // Sweep filter
-                        oledPhoto.style.filter = 'grayscale(100%) contrast(3) brightness(1.8) sepia(100%) hue-rotate(85deg) saturate(1000%)';
-                    }
-                }, 900);
-
-                // Stage 4: Settle back to stable green phosphor
-                setTimeout(() => {
-                    if (oledPhoto) {
-                        oledPhoto.style.filter = ''; // returns to class default
-                    }
-                }, 1400);
-                
-                // Hide OSD
-                setTimeout(() => {
-                    if (osd && osd.textContent === 'SYSTEM RESET') {
-                        osd.classList.remove('visible');
-                    }
-                }, 1800);
+                    if (staticOverlay) staticOverlay.style.opacity = '';
+                    applyMonitorMode(0, true);
+                }, 140);
+            } else {
+                applyMonitorMode(0, true);
             }
         }
 
         // Short-circuit interactive glitch logic (local component fault)
         function triggerShortCircuit(btn) {
             const card = btn.closest('.project-card, .spotlight-card, .skill-group, .m2-module');
-            if (card) {
-                // Prevent multiple clicks from permanently destroying text
-                if (card.classList.contains('short-circuit-active')) return;
+            if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-                card.classList.add('short-circuit-active');
-                
-                // Trigger OLED display screen glitch
-                const oled = document.querySelector('.oled-display');
-                if (oled) {
-                    oled.classList.add('oled-glitch');
-                }
-                
-                const restoreText = scrambleCardText(card);
-                
-                setTimeout(() => {
-                    card.classList.remove('short-circuit-active');
-                    if (oled) {
-                        oled.classList.remove('oled-glitch');
-                    }
-                    restoreText();
-                }, 850);
-            }
-        }
+            const oled = document.querySelector('.oled-display');
+            if (!oled || oled.classList.contains('oled-glitch')) return;
 
-        function scrambleCardText(card) {
-            const elements = card.querySelectorAll('h3, p, span, strong, a, .m2-title, .m2-desc, .project-desc');
-            const originalHTML = new Map();
-            for (const element of elements) {
-                // Leave containers intact so their child nodes and handlers survive.
-                if (element.children.length !== 0) continue;
-                originalHTML.set(element, element.innerHTML);
-                element.textContent = scrambleText(element.textContent);
-            }
-            return () => {
-                for (const [element, markup] of originalHTML) {
-                    element.innerHTML = markup;
-                }
-            };
-        }
-
-        function scrambleText(text) {
-            const chars = "10XZ_!?#$&%+=<>[]//";
-            return text.split('').map(c => {
-                if (c === ' ' || c === '\n') return c;
-                return Math.random() > 0.45 ? chars[Math.floor(Math.random() * chars.length)] : c;
-            }).join('');
+            oled.classList.add('oled-glitch');
+            setTimeout(() => oled.classList.remove('oled-glitch'), 100);
         }
 
         // Data movement on scroll - sets page-level scroll-y and per-section progress
@@ -1348,61 +1310,44 @@
 
         // Background power hiccup monitoring loop (loose breadboard jumper wire simulation)
         let hiccupInterval = null;
-        let cachedCards = null;
-
-        function updateCachedCards() {
-            cachedCards = document.querySelectorAll('.project-card, .spotlight-card, .skill-group, .m2-module');
-        }
 
         function startPowerHiccups() {
-            // Clear any existing interval
             if (hiccupInterval) {
                 clearInterval(hiccupInterval);
+                hiccupInterval = null;
             }
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-            // Initial cache
-            updateCachedCards();
-
-            // Set up interval for power hiccups
             hiccupInterval = setInterval(() => {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    clearInterval(hiccupInterval);
+                    hiccupInterval = null;
+                    return;
+                }
+
                 // Only trigger if the overlay is hidden (system is running)
                 const overlay = document.getElementById('power-on-overlay');
                 if (overlay && overlay.style.display !== 'none') return;
 
-                // 35% chance of hiccup every 14 seconds
                 if (Math.random() > 0.35) return;
 
-                if (!cachedCards || cachedCards.length === 0) return;
-
-                // Pick a random card component
-                const randomIndex = Math.floor(Math.random() * cachedCards.length);
-                const randomCard = cachedCards[randomIndex];
-                if (randomCard.classList.contains('short-circuit-active')) return;
-
-                // Trigger power hiccup: lose VCC, shake, and scramble logic registers
-                randomCard.classList.remove('powered-on');
-                randomCard.classList.add('short-circuit-active');
-
-                const restoreText = scrambleCardText(randomCard);
-
-                // 40% chance the main OLED monitor also flickers in sympathy with the voltage drop
                 const oled = document.querySelector('.oled-display');
-                const triggerOled = (Math.random() > 0.6);
-                if (triggerOled && oled) oled.classList.add('oled-glitch');
-
-                // Auto-recover after 850ms (VCC power rail settles back to 5V)
-                setTimeout(() => {
-                    randomCard.classList.remove('short-circuit-active');
-                    randomCard.classList.add('powered-on');
-                    if (triggerOled && oled) oled.classList.remove('oled-glitch');
-
-                    restoreText();
-                }, 850);
+                if (!oled || oled.classList.contains('oled-glitch')) return;
+                oled.classList.add('oled-glitch');
+                setTimeout(() => oled.classList.remove('oled-glitch'), 100);
             }, 14000); // Check power stability every 14 seconds
-
-            // Update card cache when DOM might have changed (though unlikely in this app)
-            document.addEventListener('DOMContentLoaded', updateCachedCards);
         }
+
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+        motionPreference.addEventListener('change', event => {
+            if (event.matches) {
+                if (hiccupInterval) clearInterval(hiccupInterval);
+                hiccupInterval = null;
+            } else if (!document.hidden) {
+                startPowerHiccups();
+            }
+        });
+        startPowerHiccups();
 
         // Pause power hiccups when page is hidden to save performance
         if ('hidden' in document) {
