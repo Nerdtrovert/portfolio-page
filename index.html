@@ -219,26 +219,30 @@
             <article class="project-card vcore-workbench-card featured-project">
                 <div class="project-topline">
                     <div class="vcore-statuses">
-                        <span class="project-badge">MANUSCRIPT SUBMITTED</span>
+                        <span class="project-badge">MANUSCRIPT IN PREPARATION</span>
                     </div>
-                    <span class="project-stack">ESP32-WROOM-32 · Xtensa LX6 · C · ESP-IDF · FreeRTOS · Hardware Cycle Counter</span>
+                    <span class="project-stack">C · ESP-IDF · FreeRTOS SMP · Xtensa LX6 · SPI/I2C</span>
                 </div>
-                <h3>V-Core — Dual-Core Execution &amp; Real-Time Responsiveness Characterization</h3>
+                <h3>V-Core — Coordination-Aware Dual-Core Execution &amp; Hardware Characterization</h3>
                 <p class="project-desc">
-                    An experimental study of dual-core execution on the ESP32, investigating when parallelising embedded workloads becomes beneficial and how execution configurations affect concurrent real-time task responsiveness.
+                    Developing a coordination-aware execution model for dual-core embedded systems relating workload size and synchronization protocol to compute cost, fixed coordination overhead and worker-core utilization break-even points.
                 </p>
 
                 <div class="vcore-grid">
                     <div class="vcore-subpanel">
-                        <span class="vcore-subpanel-title">RESEARCH FINDINGS</span>
+                        <span class="vcore-subpanel-title">EXPERIMENTAL WORK</span>
                         <ul>
                             <li>
-                                <strong>Workload-Dependent Parallelization</strong>
-                                <p>Compared identical compiled integer dot-product kernels across 15 workload sizes. Dual-core execution became advantageous between 384 and 512 elements, reaching a 1.805× median-based speedup at 4096 elements.</p>
+                                <strong>Sensor-Control Workload</strong>
+                                <p>Integrated execution modes with a physical MPU-6500 FIFO sensor-control workload on ESP32-WROOM-32.</p>
                             </li>
                             <li>
-                                <strong>Periodic Task Responsiveness</strong>
-                                <p>Evaluated execution mode, synchronization, task priority, core placement and nominal release-phase offsets. Measured system-task response latencies ranged from 72 µs to 739 µs at a nominal 0 µs phase offset across the evaluated configurations.</p>
+                                <strong>Hardware Instrumentation</strong>
+                                <p>Instrumented compute jobs, hardware timers, GPIO timing, task runtime and FIFO integrity to characterize execution and coordination behavior.</p>
+                            </li>
+                            <li>
+                                <strong>Concurrency Analysis</strong>
+                                <p>Evaluated active polling and RTOS task-priority interactions under concurrent sensor load.</p>
                             </li>
                         </ul>
                     </div>
@@ -247,16 +251,19 @@
                         <span class="vcore-subpanel-title">RESEARCH OUTPUT</span>
                         <ul>
                             <li>
-                                <strong>Manuscript Submitted</strong>
-                                <p>Research manuscript submitted to IEEE Embedded Systems Letters for publication consideration.</p>
-                                <p>The study demonstrates why computational speedup alone is insufficient to characterise multicore effectiveness in timing-sensitive embedded systems.</p>
+                                <strong>Fail-Closed Detection</strong>
+                                <p>Implemented fail-closed detection of a priority-dependent starvation condition observed during concurrent execution.</p>
+                            </li>
+                            <li>
+                                <strong>Manuscript in Preparation</strong>
+                                <p>Preparing a research manuscript for IEEE Computer Architecture Letters.</p>
                             </li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="project-links vcore-links">
-                    <span class="lab-status-tag"><span class="active-pulse-dot"></span> RESEARCH PHASE COMPLETE · MANUSCRIPT SUBMITTED</span>
+                    <span class="lab-status-tag"><span class="active-pulse-dot"></span> ACTIVE RESEARCH · MANUSCRIPT IN PREPARATION · PRIVATE REPOSITORY</span>
                 </div>
                 <span class="silkscreen-label">EXP-ESP32-VCORE-08</span>
                 <div class="test-pad">TP_VCORE</div>
